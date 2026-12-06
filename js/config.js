@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
       // { name: "Payme", url: "https://..." },
       // { name: "Click", url: "https://..." }
     ],
-    card: "",        // <-- karta raqamingizni shu qo'shtirnoq ichiga yozing
+    card: "9860 2301 0238 2945",        // <-- karta raqamingizni shu qo'shtirnoq ichiga yozing
     cardOwner: "Layloxon Anvarova"
   }
 };
