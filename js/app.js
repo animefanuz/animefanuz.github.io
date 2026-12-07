@@ -562,9 +562,8 @@
       adSlot("home") +
       (others.length ? `
       <section class="section others-zone">
-        <div class="section-head"><h2>${t("home.others")}</h2><a class="more" href="#/katalog?sort=new">${t("home.all")}</a></div>
+        <div class="section-head"><h2>${t("home.others")}</h2></div>
         <div class="row">${others.map((m) => card(m)).join("")}</div>
-        <div class="others-links"><a href="#/multfilm">${typeMany("multfilm")} →</a><a href="#/kino">${typeMany("kino")} →</a><a href="#/katalog?til=${encodeURIComponent("O'zbek tilida")}">${t("home.uzbek")} →</a></div>
       </section>` : "");
 
     mountHeroCarousel(heroList, start);
@@ -1069,7 +1068,7 @@
     if (player) { player.destroy(); player = null; }
     closeDD();
     suggest.hidden = true;
-    document.title = "AnimeFan — " + (I.lang === "ru" ? "аниме, мультфильмы, фильмы" : "anime, multfilmlar, kinolar");
+    document.title = "AnimeFan — " + (I.lang === "ru" ? "аниме с русской озвучкой" : "rus tilida anime");
     const { page, parts, params } = parseHash();
     const path = parts.join("/");
     const samePage = path === lastPath;

@@ -563,9 +563,6 @@ select:focus { border-color: var(--accent); }
 .acard p { color: var(--text2); font-size: 14px; line-height: 1.55; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .anime-genres { margin-top: 20px; }
 .others-zone .card { opacity: .92; }
-.others-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 4px; }
-.others-links a { color: var(--accent2); font-weight: 600; font-size: 14px; }
-.others-links a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .hero.hero-has-thumbs { padding-bottom: 84px; }
   .hero-thumbs { left: 16px; right: 16px; bottom: 18px; max-width: none; gap: 8px; }
