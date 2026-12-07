@@ -44,10 +44,10 @@ window.SITE_CONFIG = {
     measurementId ("G-...") — ixtiyoriy, Google Analytics uchun.
   */
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: "",
-    measurementId: ""
+    apiKey: "AIzaSyDU3omQbZRSN4C8TJWuMxSTitR7BEP_SMw",
+    authDomain: "animefan-93f77.firebaseapp.com",
+    projectId: "animefan-93f77",
+    appId: "1:696112316993:web:ee8f8fc70d98174634fcc0",
+    measurementId: "G-BPD5DN5MZN"
   }
 };
