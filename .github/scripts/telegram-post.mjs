@@ -13,7 +13,7 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
+const TOKEN = String(process.env.TELEGRAM_BOT_TOKEN || "").trim().replace(/^["']|["']$/g, "");
 const BEFORE = process.env.BEFORE_SHA || "";
 const MANUAL = (process.env.MANUAL_IDS || "").trim();
 const EVENT = process.env.EVENT || "push";
@@ -178,4 +178,15 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error("Xato:", e.message); process.exit(1); });
+// Xatoni sabab va yechimi bilan Actions sahifasining o'zida ko'rsatamiz
+function hintFor(msg) {
+  if (/unauthorized|404: not found/i.test(msg)) return "Token noto'g'ri. GitHub → Settings → Secrets → TELEGRAM_BOT_TOKEN ni BotFather bergan token bilan qayta saqlang (bo'sh joy va qo'shtirnoqsiz).";
+  if (/chat not found/i.test(msg)) return "Kanal topilmadi. Kanal ommaviy (public) ekanini, js/config.js dagi manzil to'g'riligini va bot kanalga admin qilinganini tekshiring.";
+  if (/not a member|not enough rights|have no rights|need administrator|forbidden/i.test(msg)) return "Botga kanalda xabar yozish huquqi yo'q. Kanal → Administratorlar → botni qo'shing va 'Post messages' huquqini yoqing.";
+  return "Kutilmagan xato. Shu matnni Claude'ga yuboring.";
+}
+main().catch((e) => {
+  const msg = String(e && e.message || e).split(TOKEN || "\u0000").join("***");
+  console.log(`::error title=Telegram xatosi::${msg} | ${hintFor(msg)}`);
+  process.exit(1);
+});
