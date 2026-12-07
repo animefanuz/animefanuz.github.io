@@ -165,6 +165,28 @@
     });
   }
 
+  /* ---------- Reklama joyi ---------- */
+  const ADS = (window.SITE_CONFIG && window.SITE_CONFIG.ads) || {};
+  function adSlot(place) {
+    const b = (ADS.banners || []).find((x) => x && x.image && (!x.place || x.place === place || x.place === "all"));
+    if (b) {
+      const link = /^https:\/\//i.test(b.link || "") ? b.link : "";
+      const img = `<img src="${esc(b.image)}" alt="${esc(b.alt || t("ad.label"))}" loading="lazy">`;
+      return `<div class="ad-wrap"><small class="ad-note">${t("ad.label")}</small>${link ? `<a class="ad-banner" href="${esc(link)}" target="_blank" rel="noopener sponsored">${img}</a>` : `<div class="ad-banner">${img}</div>`}</div>`;
+    }
+    if (!ADS.phone) return "";
+    const tel = String(ADS.phone).replace(/[^\d+]/g, "");
+    return `
+      <div class="ad-wrap">
+        <a class="ad-slot" href="tel:${esc(tel)}">
+          <span class="ad-badge">${t("ad.label")}</span>
+          <span class="ad-ico" aria-hidden="true">📢</span>
+          <span class="ad-body"><b>${t("ad.title")}</b><small>${t("ad.text")}</small></span>
+          <span class="ad-phone"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>${esc(ADS.phone)}</span>
+        </a>
+      </div>`;
+  }
+
   /* ---------- Sozlamalar oynasi ---------- */
   function openSettings() {
     const seg = (key, cur, opts) => `<div class="seg">${opts.map(([v, label]) => `<button type="button" class="${cur === v ? "on" : ""}" data-set="${key}" data-v="${v}">${label}</button>`).join("")}</div>`;
@@ -224,7 +246,7 @@
 
   /* ---------- Kartochkalar ---------- */
   function fmtLabel(m) {
-    if (m.format === "Film") return epCount(m) > 1 ? t("film") + " · " + epCount(m) : t("film");
+    if (m.format === "Film") return epCount(m) > 1 && !m.versions ? t("film") + " · " + epCount(m) : t("film");
     return epCount(m) + (m.total && m.total > epCount(m) ? "/" + m.total : "") + " " + t("eps");
   }
   function subLine(m) {
@@ -289,6 +311,7 @@
     const cont = M.filter((m) => { const p = progressOf(m); return p > 0.01 && p < 0.98; });
     app.innerHTML =
       hero(top) +
+      adSlot("home") +
       section(t("home.continue"), cont, "#/royxat/history") +
       section(t("home.new"), sortList(M.slice(), "new").slice(0, 12), "#/katalog?sort=new") +
       section(t("home.uzbek"), M.filter((m) => m.lang === "O'zbek tilida"), "#/katalog?til=" + encodeURIComponent("O'zbek tilida")) +
@@ -377,6 +400,7 @@
               <select data-sel="sort">${SORT_KEYS.map((k) => `<option value="${k}"${(p.sort || "new") === k ? " selected" : ""}>${t("sort." + k)}</option>`).join("")}</select>
             </div>
           </div>
+          ${adSlot("catalog")}
           ${list.length ? `<div class="grid">${list.map((m) => card(m)).join("")}</div>` : `<p class="empty">${t("cat.empty")} <a href="${buildHash(base, {})}">${t("cat.reset")}</a></p>`}
         </section>
       </div>`;
@@ -443,7 +467,7 @@
     const cur = listOf(m.id);
     const yearHtml = m.year ? `<a href="#/katalog?yildan=${m.year}&yilgacha=${m.year}">${m.year}</a>` + (m.season ? `, <a href="#/katalog?fasl=${m.season}">${seasonName(m.season).toLowerCase()}</a>` : "") : "";
     const epsHtml = m.format === "Film"
-      ? (epCount(m) > 1 ? t("w.eps.film", { n: epCount(m) }) : "")
+      ? (epCount(m) > 1 && !m.versions ? t("w.eps.film", { n: epCount(m) }) : "")
       : [m.total ? t("w.eps.total", { n: m.total }) : "", m.episodes ? t("w.eps.site", { n: epCount(m) }) : ""].filter(Boolean).join(", ");
     const prevHref = many && n > 1 ? `#/watch/${m.id}/${n - 1}` : "";
     const nextHref = many && n < m.episodes.length ? `#/watch/${m.id}/${n + 1}` : "";
@@ -486,6 +510,7 @@
               </div>
             </div>
             ${m.note ? `<div class="note">ℹ ${esc(I.w(m.note))}</div>` : ""}
+            <div class="rate" id="rateBox"></div>
             <dl class="info">
               ${infoRow(t("w.type"), typeOne(m.type) + (m.format ? " · " + t("format." + m.format) : ""))}
               ${infoRow(t("w.year"), yearHtml)}
@@ -502,6 +527,7 @@
                 <div><b>${t("donate.box.title")}</b><span>${t("donate.box.text")}</span></div>
                 <button class="btn btn-primary" data-donate>❤ ${t("donate.btn")}</button>
               </div>` : ""}
+            <section class="comments" id="comments"></section>
           </div>
         </div>
         <aside class="side">
@@ -531,6 +557,12 @@
       if (navigator.share) navigator.share({ title: titleOf(m) + " — AnimeFan", url: shareUrl }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).then(() => toast(t("w.copyLink")), () => {});
     });
+
+    const social = window.AnimeFanSocial;
+    if (social) {
+      social.mountRating(document.getElementById("rateBox"), m.id, { toast });
+      social.mountComments(document.getElementById("comments"), m.id, { toast, ep: many && m.format === "Serial" ? n : 0 });
+    }
 
     const source = ep ? Object.assign({ poster: m.poster, cc: m.cc }, ep, { id: epKey(m, n) }) : m;
     player = window.AnimeFanPlayer.create(document.getElementById("playerBox"), source, {

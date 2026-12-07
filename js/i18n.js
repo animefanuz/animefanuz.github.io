@@ -155,6 +155,42 @@
     "set.off": ["O'chirilgan", "Выкл."],
     "top": ["Tepaga", "Наверх"],
 
+    // Reyting
+    "r.title": ["Baholang:", "Оцените:"],
+    "r.votes": ["{n} ta baho", "оценок: {n}"],
+    "r.none": ["Hali baho yo'q — birinchi bo'ling!", "Оценок пока нет — будьте первым!"],
+    "r.mine": ["Sizning bahoingiz: {n} / 10", "Ваша оценка: {n} / 10"],
+    "r.thanks": ["Rahmat! Bahoingiz saqlandi", "Спасибо! Ваша оценка сохранена"],
+
+    // Izohlar
+    "c.title": ["Izohlar", "Комментарии"],
+    "c.name": ["Ismingiz", "Ваше имя"],
+    "c.ph": ["Fikringizni yozing...", "Напишите ваше мнение..."],
+    "c.spoiler": ["Spoyler bor", "Есть спойлер"],
+    "c.send": ["Yuborish", "Отправить"],
+    "c.empty": ["Hali izoh yo'q. Birinchi bo'lib yozing!", "Комментариев пока нет. Напишите первым!"],
+    "c.loading": ["Yuklanmoqda...", "Загрузка..."],
+    "c.error": ["Izohlarni yuklab bo'lmadi.", "Не удалось загрузить комментарии."],
+    "c.sendError": ["Saqlab bo'lmadi. Keyinroq urinib ko'ring", "Не удалось сохранить. Попробуйте позже"],
+    "c.sent": ["Izohingiz qo'shildi", "Комментарий добавлен"],
+    "c.short": ["Izoh juda qisqa", "Комментарий слишком короткий"],
+    "c.noLinks": ["Izohda havola bo'lishi mumkin emas", "Ссылки в комментариях запрещены"],
+    "c.wait": ["Biroz kuting: {n} soniyadan keyin yana yozishingiz mumkin", "Подождите: снова написать можно через {n} с"],
+    "c.showSpoiler": ["Spoyler — ko'rish uchun bosing", "Спойлер — нажмите, чтобы показать"],
+    "c.delete": ["O'chirish", "Удалить"],
+    "c.deleted": ["Izoh o'chirildi", "Комментарий удалён"],
+    "c.confirmDelete": ["Izohni o'chirasizmi?", "Удалить комментарий?"],
+    "c.local": ["(Hozircha izohlar faqat shu brauzerda saqlanadi.)", "(Пока комментарии сохраняются только в этом браузере.)"],
+    "c.guest": ["Mehmon", "Гость"],
+    "c.ep": ["{n}-qism", "{n} серия"],
+    "c.rules": ["Hurmat bilan yozing. Haqorat, reklama va havolalar o'chiriladi.", "Пишите уважительно. Оскорбления, реклама и ссылки удаляются."],
+    "c.more": ["Yana ko'rsatish", "Показать ещё"],
+
+    // Reklama joyi
+    "ad.label": ["Reklama", "Реклама"],
+    "ad.title": ["Bu yerga siz reklamangizni qo'yishingiz mumkin", "Здесь может быть ваша реклама"],
+    "ad.text": ["Mahsulot yoki xizmatingizni AnimeFan tomoshabinlariga ko'rsating. Qo'ng'iroq qiling:", "Покажите ваш товар или услугу зрителям AnimeFan. Звоните:"],
+
     // Pleer
     "p.speed": ["Tezlik", "Скорость"],
     "p.quality": ["Sifat", "Качество"],
@@ -186,11 +222,15 @@
     "Isekai": "Исекай", "Drama": "Драма", "Psixologik": "Психологический", "Romantika": "Романтика",
     "Oilaviy": "Семейный", "Ta'limiy": "Обучающий", "Jinoyat": "Криминал", "Tarixiy": "Исторический",
     "Detektiv": "Детектив", "Kundalik hayot": "Повседневность", "Mexa": "Меха", "Dahshat": "Ужасы", "Ertak": "Сказка",
+    "Sport": "Спорт", "Musiqiy": "Музыкальный",
     // tillar
     "Rus tilida": "На русском", "O'zbek tilida": "На узбекском", "Yaponcha, rus subtitrli": "Японский, русские субтитры",
+    "So'zsiz": "Без слов",
     // studiyalar
     "Mosfilm": "Мосфильм", "Gorkiy kinostudiyasi": "Киностудия Горького", "Soyuzmultfilm": "Союзмультфильм",
-    "Melnitsa": "Мельница", "Aeroplan": "Аэроплан", "Riki": "Рики",
+    "Melnitsa": "Мельница", "Aeroplan": "Аэроплан", "Riki": "Рики", "Lenfilm": "Ленфильм", "O'zbekfilm": "Узбекфильм",
+    "O'zbektelefilm": "Узбектелефильм", "Parovoz": "Паровоз",
+    "Rus subtitrlari avtomatik yoqiladi": "Русские субтитры включаются автоматически",
     // eslatmalar
     "Rasmiy kanalda bepul faqat 1-qism": "На официальном канале бесплатно только 1 серия",
     "Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "На официальном канале бесплатно только 1 серия (режиссёрская версия)",
@@ -208,6 +248,22 @@
     ["Oq toychoq", "Белый жеребёнок"], ["Qaysar jo'ja", "Упрямый цыплёнок"],
     ["Zumrad va Qimmat", "Зумрад и Киммат"], ["Echki va yetti uloqcha", "Волк и семеро козлят"],
     ["Irkit o'rdakcha", "Гадкий утёнок"], ["Qizil qalpoqcha", "Красная шапочка"],
+    // 2026-12-09 qo'shilganlar
+    ["Yana mahallada duv-duv gap (davomi)", "«Яна махаллада дув-дув гап» (продолжение)"],
+    ["O'zbek tilida", "На узбекском языке"], ["Rus tilida", "На русском языке"],
+    ["Tutqich bermaslarning yangi sarguzashtlari", "Новые приключения неуловимых"], ["Tutqich bermas qasoskorlar", "Неуловимые мстители"],
+    ["Rossiya imperiyasi toji", "Корона Российской империи"],
+    ["Alyosha Popovich va Tugarin Ilon", "Алёша Попович и Тугарин Змей"], ["Ilya Muromets va Bulbul-Qaroqchi", "Илья Муромец и Соловей-Разбойник"],
+    ["Oltin ajdaho afsonasi", "Легенда о Золотом Драконе"], ["Boshlanishi", "Начало"], ["Dejavyu", "ДежаВю"],
+    ["«Katta sir» filmi", "Фильм «Большой секрет»"], ["«Kratobotlarga qarshi» filmi", "Фильм «Фиксики против кработов»"],
+    ["Eng yaxshi 10 qism", "10 лучших серий"], ["Eng yaxshi qismlar", "Лучшие серии"], ["Birinchi qismlar", "Первые серии"],
+    ["Yangi qismlar", "Новые серии"], ["Quvnoq qismlar", "Весёлые серии"], ["Kulgili qismlar", "Забавные серии"], ["Qishki qismlar", "Зимние серии"],
+    ["Katta to'plam", "Большой сборник"], ["Yangi sarguzashtlar", "Новые приключения"], ["O'rmondagi sarguzashtlar", "Приключения в лесу"],
+    ["Maxsus son: London", "Спецвыпуск: Лондон"],
+    ["Do'stlar", "Друзья"], ["Birlashgan o'zar", "Вместе сильнее"], ["Ochko'z xo'roz", "Жадный петух"], ["Alpomish", "Алпамыш"],
+    ["Aqlli qizaloq", "Умная девочка"], ["Mirzo Ulug'bek bolaligi", "Детство Мирзо Улугбека"],
+    ["Ranglar", "Цвета"], ["Muzqaymoq", "Мороженое"], ["Badantarbiya", "Зарядка"], ["Vohu-voh", "Ух ты!"],
+    ["Toza qo'llar", "Чистые руки"], ["Ertaklar", "Сказки"], ["Qo'zichoq", "Ягнёнок"],
     ["(to'liq)", "(полностью)"], ["(to'plam)", "(сборник)"]
   ];
 
@@ -235,6 +291,7 @@
       .replace(/(\d+)\s*[–-]\s*(\d+)-qismlar/g, "серии $1–$2")
       .replace(/(\d+)-mavsum/g, "$1 сезон")
       .replace(/(\d+)-qism/g, "$1 серия")
+      .replace(/(\d+)-film/g, "Фильм $1")
       .replace(/(\d+)-son/g, "выпуск $1");
   }
 

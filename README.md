@@ -7,6 +7,8 @@ Anime, multfilm va kinolarni onlayn ko'rish uchun sayt.
 - Sayt tili: o'zbekcha / ruscha (tepadagi UZ/RU tugmasi), matnlar `js/i18n.js`, ruscha tavsiflar `js/data-ru.js`
 - Sozlamalar (⚙): til, tungi/kunduzgi mavzu, kartochka o'lchami, bolalar rejimi (16+/18+ yashirish), keyingi qismga avtomatik o'tish
 - Ko'rish tarixi, ulashish (Telegram), oldingi/keyingi qism tugmalari, qidiruv tavsiyalari ("/" tugmasi)
+- Reyting (1–10 yulduz) va izohlar (spoyler yashirish bilan) — `js/social.js`
+- Reklama joyi (bosh sahifa va katalog) — `js/config.js` → `ads`
 - Katalog: janr, yil, fasl, holat, format, yosh chegarasi, til bo'yicha filtrlar va saralash
 - Tepada "Janrlar" menyusi (janrlar, yillar, fasllar), tasodifiy anime tugmasi
 - "Mening ro'yxatim": Ko'ryapman / Rejada / Ko'rib bo'ldim / Tashlab ketdim / Sevimlilar
@@ -42,6 +44,28 @@ Zaxira variant (bepul): Netlify → `animefanuz.netlify.app`
 
 Keyinchalik pullik domen olish mumkin: `animefan.uz` yoki `animefan.com`
 va uni GitHub Pages'ga ulash mumkin (Settings → Pages → Custom domain).
+
+## Reklama
+`js/config.js` → `ads`:
+- `phone` — "Bu yerga siz reklamangizni qo'yishingiz mumkin" bannerida chiqadigan telefon raqami.
+- `banners` — reklama beruvchi topilganda uning rasmi (`img/ads/` papkasiga, taxminan 1200×200) va havolasi.
+  Rasm qo'yilgan joyda telefonli banner o'rniga shu reklama chiqadi.
+
+Reklama bosh sahifada va katalogda chiqadi. Video sahifasiga reklama qo'yilmaydi.
+
+## Izohlar va reyting
+Hozir izoh va baholar har bir tomoshabinning o'z brauzerida saqlanadi.
+Hamma bir-birining izohini ko'rishi uchun bepul **Firebase** ulang (bir marta, ~10 daqiqa):
+
+1. https://console.firebase.google.com ga Google akkauntingiz bilan kiring → **Create a project** → nomi `animefan` → Google Analytics shart emas → **Create**.
+2. Chap menyu: **Build → Authentication → Get started → Sign-in method → Anonymous → Enable → Save**.
+3. Chap menyu: **Build → Firestore Database → Create database** → joylashuv: `eur3 (europe)` → **production mode** → **Create**.
+4. Firestore'dagi **Rules** bo'limiga shu papkadagi `firestore.rules` faylining ichidagi matnni to'liq qo'ying → **Publish**.
+5. Tishli g'ildirak ⚙ → **Project settings** → pastda **Your apps** → `</>` (Web) belgisi → nom `animefan` → **Register app**.
+   Chiqqan `firebaseConfig` ichidagi `apiKey`, `authDomain`, `projectId`, `appId` qiymatlarini `js/config.js` → `firebase` ga yozing
+   (yoki Claude'ga yuboring — bu kalitlar maxfiy emas, ular saytda hammaga ko'rinadi).
+
+Yomon izohni o'chirish: Firebase → Firestore Database → `comments` → kerakli izoh → **Delete document**.
 
 ## Muhim
 Faqat huquqi sizda bo'lgan yoki rasmiy kanallardagi videolarni joylang.

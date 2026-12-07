@@ -20,5 +20,32 @@ window.SITE_CONFIG = {
     ],
     card: "9860 2301 0238 2945",        // <-- karta raqamingizni shu qo'shtirnoq ichiga yozing
     cardOwner: "Layloxon Anvarova"
+  },
+
+  /*
+    REKLAMA
+    phone   — reklama bo'yicha telefon raqami ("Bu yerga reklamangizni qo'yishingiz mumkin" bannerida chiqadi).
+    banners — reklama beruvchi topilganda shu yerga uning rasmi va havolasini yozing.
+              Rasm yo'q bo'lsa, o'rniga "Bu yerga siz reklamangizni qo'yishingiz mumkin" chiqadi.
+              place: "home" (bosh sahifa), "catalog" (katalog) yoki "all" (ikkalasi ham)
+              Rasm o'lchami: 1200×200 (yoki shunga o'xshash keng rasm), img/ads/ papkasiga qo'ying.
+  */
+  ads: {
+    phone: "+998 93 877 09 28",
+    banners: [
+      // { image: "img/ads/reklama1.jpg", link: "https://...", place: "home", alt: "Do'kon nomi" }
+    ]
+  },
+
+  /*
+    IZOHLAR VA REYTING — hamma tomoshabinlar bir-birining izohini ko'rishi uchun.
+    Firebase'dan olingan sozlamani shu yerga yozing (README.md → "Izohlar va reyting").
+    Bo'sh bo'lsa — izoh va baholar faqat har kimning o'z brauzerida saqlanadi.
+  */
+  firebase: {
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    appId: ""
   }
 };

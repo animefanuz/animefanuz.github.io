@@ -1,0 +1,35 @@
+rules_version = '2';
+// AnimeFan izohlar va reyting uchun xavfsizlik qoidalari.
+// Firebase → Firestore Database → Rules bo'limiga to'liq nusxalab qo'ying va "Publish" bosing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Izohlar: hamma o'qiy oladi, har kim faqat o'zinikini yozadi va o'chiradi
+    match /comments/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['movie', 'name', 'text', 'spoiler', 'ep', 'uid', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.movie is string && request.resource.data.movie.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string && request.resource.data.text.size() > 1 && request.resource.data.text.size() <= 1000
+        && !request.resource.data.text.matches('(?is).*(https?://|www[.]).*')
+        && request.resource.data.spoiler is bool
+        && request.resource.data.ep is int
+        && request.resource.data.at == request.time;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Baholar: har bir foydalanuvchi har bir videoga bitta baho (1–10) qo'yadi, keyin o'zgartirishi mumkin
+    match /ratings/{id} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && id == request.resource.data.movie + '_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['movie', 'uid', 'score', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.movie is string && request.resource.data.movie.size() <= 80
+        && request.resource.data.score is int && request.resource.data.score >= 1 && request.resource.data.score <= 10
+        && request.resource.data.at == request.time;
+    }
+  }
+}
