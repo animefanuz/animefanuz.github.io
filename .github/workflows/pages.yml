@@ -1,0 +1,49 @@
+# Har bir anime uchun alohida sahifa (Telegram ko'rinishi va Google uchun), sitemap.xml va robots.txt yasaydi.
+# js/data.js, js/data-ru.js yoki index.html o'zgarganda o'zi ishga tushadi.
+name: Anime sahifalari
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/data.js"
+      - "js/data-ru.js"
+      - "index.html"
+      - ".github/scripts/pages-lib.mjs"
+      - ".github/scripts/build-pages.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: anime-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sahifalarni yasash
+        run: node .github/scripts/build-pages.mjs
+      - name: Saqlash va yuklash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A anime multfilm kino sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "O'zgarish yo'q"
+            exit 0
+          fi
+          git commit -m "Anime sahifalari va sitemap yangilandi (avtomatik)"
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
+          echo "PUSHED=1" >> "$GITHUB_ENV"
+      - name: Saytni qayta yig'ishni so'rash
+        if: env.PUSHED == '1'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build so'rovi o'tmadi (sayt keyingi yangilanishda yig'iladi)"
+        env:
+          GH_TOKEN: ${{ github.token }}

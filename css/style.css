@@ -644,6 +644,49 @@ select:focus { border-color: var(--accent); }
   .acc-label { display: none; }
 }
 
+/* ---------- "Qaysi anime menga mos?" testi ---------- */
+.quiz { max-width: 760px; margin: 0 auto; }
+.quiz-card { padding: 24px 26px 26px; border-radius: 18px; background: var(--bg2); border: 1px solid var(--line); }
+.quiz-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--accent2); margin-bottom: 12px; }
+.quiz-top small { color: var(--muted); font-weight: 600; }
+.quiz-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 22px; }
+.quiz-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+.quiz-card h2 { font-size: clamp(21px, 3.4vw, 27px); margin-bottom: 18px; }
+.quiz-card h2::before { display: none; }
+.quiz-opts { display: grid; gap: 10px; }
+.quiz-opt { text-align: left; padding: 15px 18px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-size: 17px; font-weight: 600; transition: border-color .15s, transform .15s, background .15s; }
+.quiz-opt:hover, .quiz-opt:focus-visible { border-color: var(--accent); background: rgba(255,46,99,.08); transform: translateX(3px); }
+.quiz-back { margin-top: 16px; color: var(--muted); font-weight: 600; font-size: 14px; }
+.quiz-back:hover { color: var(--text); }
+.quiz-lead { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+.quiz-result .acard { margin-bottom: 18px; }
+.quiz-result h3 { font-size: 17px; margin: 6px 0 12px; }
+.quiz-more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-actions .btn { margin: 0; }
+.quiz-actions svg { flex-shrink: 0; }
+.quiz-cta { display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 16px; background: linear-gradient(120deg, rgba(124,77,255,.22), rgba(255,46,99,.16)); border: 1px solid rgba(124,77,255,.45); transition: transform .2s; }
+.quiz-cta:hover { transform: translateY(-2px); }
+.quiz-cta-ico { font-size: 40px; flex-shrink: 0; }
+.quiz-cta-body { flex: 1; min-width: 0; }
+.quiz-cta-body b { display: block; font-size: 19px; margin-bottom: 3px; }
+.quiz-cta-body small { display: block; color: var(--text2); font-size: 14px; line-height: 1.45; }
+.quiz-cta .btn { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .quiz-card { padding: 18px 16px 20px; }
+  .quiz-opt { font-size: 16px; padding: 13px 14px; }
+  .quiz-more { grid-template-columns: 1fr; }
+  .quiz-cta { flex-wrap: wrap; padding: 16px; gap: 12px; }
+  .quiz-cta-body { flex-basis: calc(100% - 56px); }
+  .quiz-cta .btn { width: 100%; justify-content: center; }
+  .quiz-actions .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Anime sahifasining oddiy matni (sayt yuklanguncha va JavaScript'siz ko'radiganlar uchun) */
+.seo-pre { max-width: 900px; padding: 30px 4vw; color: var(--text2); line-height: 1.6; }
+.seo-pre h1 { color: var(--text); font-size: 26px; margin-bottom: 10px; }
+.seo-pre p { margin-bottom: 8px; }
+
 /* ---------- Ilova (PWA) ---------- */
 .app-banner-wrap { padding-top: 18px; padding-bottom: 0; }
 .app-banner { position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 48px 16px 18px; border-radius: 16px; background: linear-gradient(120deg, rgba(255,46,99,.18), rgba(124,77,255,.14)); border: 1px solid rgba(255,46,99,.35); }

@@ -159,12 +159,12 @@ async function main() {
       await tg("sendMessage", { chat_id: "@" + CHAT, text: job.text, parse_mode: "HTML", reply_markup: button("🌐 Saytni ochish", SITE) });
     } else if (job.kind === "movie") {
       const m = job.m;
-      await postPhoto(await posterOf(m), movieCaption(m, "🆕 Saytga yangi qo'shildi!"), "▶️ Ko'rish", `${SITE}/#/watch/${m.id}`);
+      await postPhoto(await posterOf(m), movieCaption(m, "🆕 Saytga yangi qo'shildi!"), "▶️ Ko'rish", `${SITE}/${m.type}/${m.id}/`);
     } else if (job.kind === "episodes") {
       const m = job.m;
       const added = m.episodes.slice(job.from).map((e) => e.title).filter(Boolean);
       const head = added.length === 1 ? `🆕 Yangi qism: ${added[0]}` : `🆕 ${added.length} ta yangi qism qo'shildi`;
-      await postPhoto(await posterOf(m), movieCaption(m, head), "▶️ Ko'rish", `${SITE}/#/watch/${m.id}/${job.from + 1}`);
+      await postPhoto(await posterOf(m), movieCaption(m, head), "▶️ Ko'rish", `${SITE}/${m.type}/${m.id}/#/watch/${m.id}/${job.from + 1}`);
     } else if (job.kind === "article") {
       const a = job.a;
       const cover = nowMovies.find((x) => x.id === a.cover);

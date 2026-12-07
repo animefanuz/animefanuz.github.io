@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnimeFan</title>
+  <meta name="robots" content="noindex">
+  <style>html,body{margin:0;background:#0b0d12;color:#e6e8ef;font-family:Inter,Arial,sans-serif}p{padding:40px 20px;text-align:center}a{color:#ff6b91}</style>
+  <script>
+    // Topilmagan manzil: anime/<id>/ sahifasi hali yasalmagan bo'lsa — saytning o'zida shu animeni ochamiz
+    (function () {
+      var m = location.pathname.match(/^\/(anime|multfilm|kino)\/([\w-]+)\/?$/);
+      location.replace("/" + (location.hash.length > 1 ? location.hash : m ? "#/watch/" + m[2] : "#/"));
+    })();
+  </script>
+</head>
+<body><p>Sahifa ochilmoqda… <a href="/">AnimeFan</a></p></body>
+</html>

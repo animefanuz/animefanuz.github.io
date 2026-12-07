@@ -417,6 +417,113 @@
       </section>`;
   }
 
+  /* ---------- "Qaysi anime menga mos?" testi ---------- */
+  // Har bir javob janrlarga ball beradi; ba'zilari cheklov qo'yadi (bolalar bilan — faqat 0+/6+, qo'rqinchlisiz — 18+ va Dahshat yo'q)
+  const QUIZ = [
+    { q: ["Bugun qanday kayfiyatdasiz?", "Какое у вас сегодня настроение?"], a: [
+      [["😂 Kulgim kelyapti", "😂 Хочу посмеяться"], { "Komediya": 3, "Kundalik hayot": 1 }],
+      [["⚔️ Hayajon va janglar", "⚔️ Хочу экшена"], { "Jangari": 3, "Sport": 2, "Sarguzasht": 1 }],
+      [["🕵️ Sirli narsa", "🕵️ Что-то загадочное"], { "Mistika": 3, "Psixologik": 2, "Dahshat": 1 }],
+      [["💕 Romantika", "💕 Романтика"], { "Romantika": 3, "Drama": 1 }],
+      [["🍵 Sokin va iliq", "🍵 Спокойное и уютное"], { "Kundalik hayot": 3, "Komediya": 1, "Fantastika": 1 }]
+    ] },
+    { q: ["Qaysi dunyo sizga yoqadi?", "Какой мир вам ближе?"], a: [
+      [["🧙 Sehrli dunyo", "🧙 Волшебный мир"], { "Fantastika": 2, "Isekai": 2 }],
+      [["🏫 Maktab hayoti", "🏫 Школьная жизнь"], { "Maktab": 3 }],
+      [["🚀 Kelajak va texnika", "🚀 Будущее и технологии"], { "Ilmiy-fantastika": 3 }],
+      [["🗺️ Sarguzashtlar", "🗺️ Приключения"], { "Sarguzasht": 3 }]
+    ] },
+    { q: ["Kim bilan ko'rasiz?", "С кем будете смотреть?"], a: [
+      [["🙋 Yolg'iz", "🙋 Один / одна"], {}],
+      [["👫 Do'stlar bilan", "👫 С друзьями"], { "Komediya": 1, "Jangari": 1 }],
+      [["👨‍👩‍👧 Oila va bolalar bilan", "👨‍👩‍👧 С семьёй и детьми"], { "Bolalar": 3 }, { kids: true }]
+    ] },
+    { q: ["Qo'rqinchli yoki shafqatsiz sahnalar bo'lsa-chi?", "А если будут страшные или жестокие сцены?"], a: [
+      [["😎 Mayli, qo'rqmayman", "😎 Нормально, не боюсь"], { "Dahshat": 1, "Psixologik": 1 }],
+      [["🙈 Yo'q, yengilroq bo'lsin", "🙈 Нет, лучше полегче"], {}, { soft: true }]
+    ] },
+    { q: ["Qancha vaqtingiz bor?", "Сколько у вас времени?"], a: [
+      [["⏱️ 20–30 daqiqa", "⏱️ 20–30 минут"], {}, { short: true }],
+      [["🍿 Butun kecha", "🍿 Весь вечер"], {}, { long: true }]
+    ] }
+  ];
+  const qtr = (pair) => pair[I.lang === "ru" ? 1 : 0];
+  function quizPick(answers) {
+    const flags = {}, weights = {};
+    answers.forEach((ai, qi) => {
+      const [, w, f] = QUIZ[qi].a[ai];
+      Object.entries(w).forEach(([g, v]) => (weights[g] = (weights[g] || 0) + v));
+      Object.assign(flags, f || {});
+    });
+    const pool = M.filter((m) => m.type === "anime")
+      .filter((m) => !flags.kids || AGES.indexOf(m.age) <= 1)
+      .filter((m) => !flags.soft || (m.age !== "18+" && !m.genres.includes("Dahshat")));
+    return pool.map((m) => {
+      let s = m.genres.reduce((sum, g) => sum + (weights[g] || 0), 0);
+      const long = epCount(m) > 1 || (m.episodes || []).some((e) => /to'plam/.test(e.title || ""));
+      if (flags.long && long) s += 2;
+      if (flags.short && !long) s += 1;
+      return { m, s: s + Math.random() * 0.3 }; // teng ball bo'lsa — har safar biroz boshqacha tartib
+    }).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.m);
+  }
+  function renderQuiz() {
+    document.title = t("quiz.title") + " — AnimeFan";
+    let step = 0;
+    const answers = [];
+    const draw = () => {
+      if (step < QUIZ.length) {
+        const cur = QUIZ[step];
+        app.innerHTML = `
+          <section class="section quiz">
+            <div class="quiz-card">
+              <div class="quiz-top"><span>🎯 ${t("quiz.title")}</span><small>${step + 1} / ${QUIZ.length}</small></div>
+              <div class="quiz-bar"><i style="width:${(step / QUIZ.length) * 100}%"></i></div>
+              <h2>${qtr(cur.q)}</h2>
+              <div class="quiz-opts">${cur.a.map((a, i) => `<button type="button" class="quiz-opt" data-q="${i}">${qtr(a[0])}</button>`).join("")}</div>
+              ${step ? `<button type="button" class="quiz-back" data-qback>← ${t("quiz.back")}</button>` : ""}
+            </div>
+          </section>`;
+      } else {
+        const picks = quizPick(answers);
+        const top = picks[0];
+        const shareText = top ? t("quiz.shareText", { t: titleOf(top) }) : t("quiz.title");
+        const shareUrl = location.origin + "/#/test";
+        app.innerHTML = `
+          <section class="section quiz">
+            <div class="quiz-card quiz-result">
+              <div class="quiz-top"><span>🎯 ${t("quiz.title")}</span><small>${t("quiz.done")}</small></div>
+              ${top ? `
+                <p class="quiz-lead">${t("quiz.yours")}</p>
+                ${animeCard(top)}
+                ${picks.length > 1 ? `<h3>${t("quiz.also")}</h3><div class="quiz-more">${picks.slice(1).map((m) => card(m)).join("")}</div>` : ""}
+              ` : `<p class="quiz-lead">${t("quiz.none")}</p>`}
+              <div class="quiz-actions">
+                ${top ? `<a class="btn btn-primary" href="#/watch/${top.id}">▶ ${t("watch.btn")}</a>` : ""}
+                <a class="btn btn-ghost" href="https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener">${TG_ICON} ${t("quiz.share")}</a>
+                <button type="button" class="btn btn-ghost" data-qagain>↻ ${t("quiz.again")}</button>
+              </div>
+            </div>
+          </section>`;
+      }
+      const box = app.querySelector(".quiz");
+      box.addEventListener("click", (e) => {
+        const o = e.target.closest("[data-q]");
+        if (o) { answers[step] = +o.dataset.q; step++; draw(); window.scrollTo(0, 0); return; }
+        if (e.target.closest("[data-qback]")) { step = Math.max(0, step - 1); answers.length = step; draw(); return; }
+        if (e.target.closest("[data-qagain]")) { step = 0; answers.length = 0; draw(); window.scrollTo(0, 0); }
+      });
+    };
+    draw();
+  }
+  const quizCta = () => `
+      <section class="section">
+        <a class="quiz-cta" href="#/test">
+          <span class="quiz-cta-ico">🎯</span>
+          <span class="quiz-cta-body"><b>${t("quiz.ctaTitle")}</b><small>${t("quiz.ctaText")}</small></span>
+          <span class="btn btn-primary">${t("quiz.start")}</span>
+        </a>
+      </section>`;
+
   /* ---------- Janrlar menyusi ---------- */
   function renderMegaMenu() {
     const decades = uniq(ALL_YEARS.map((y) => Math.floor(y / 10) * 10)).sort((a, b) => b - a);
@@ -615,6 +722,7 @@
         <div class="anime-grid">${sortList(anime.slice(), "new").map(animeCard).join("")}</div>
         ${animeGenres.length ? `<div class="genre-cloud anime-genres">${animeGenres.map((g) => `<a href="#/anime?janr=${encodeURIComponent(g)}">${esc(I.w(g))}<small>${anime.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>` : ""}
       </section>` : "") +
+      (anime.length > 2 ? quizCta() : "") +
       (animeEps.length > 1 ? `
       <section class="section">
         <div class="section-head"><h2>📺 ${t("home.animeEps")} <small>${animeEps.length}</small></h2></div>
@@ -962,7 +1070,8 @@
       : [m.total ? t("w.eps.total", { n: m.total }) : "", m.episodes ? t("w.eps.site", { n: epCount(m) }) : ""].filter(Boolean).join(", ");
     const prevHref = many && n > 1 ? `#/watch/${m.id}/${n - 1}` : "";
     const nextHref = many && n < m.episodes.length ? `#/watch/${m.id}/${n + 1}` : "";
-    const shareUrl = location.href.split("#")[0] + "#/watch/" + m.id + (many ? "/" + n : "");
+    // Har bir animening o'z sahifasi bor (anime/<id>/) — Telegram'da rasmi va nomi bilan chiqadi
+    const shareUrl = location.origin + "/" + m.type + "/" + m.id + "/" + (many && n > 1 ? "#/watch/" + m.id + "/" + n : "");
 
     app.innerHTML = `
       <div class="watch">
@@ -1162,6 +1271,7 @@
     else if (page === "statistika") renderStats();
     else if (page === "reklama") renderAdsPage();
     else if (page === "ilova") renderAppPage();
+    else if (page === "test") renderQuiz();
     else if (page === "tasodifiy" && M.length) { location.replace("#/watch/" + M[Math.floor(Math.random() * M.length)].id); return; }
     else renderHome();
     if (page !== "watch" && !samePage) window.scrollTo(0, 0);

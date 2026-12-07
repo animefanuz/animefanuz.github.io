@@ -75,6 +75,15 @@ Statistikani ko'rish: saytda `#/statistika` sahifasi (pastki menyuda "Statistika
 batafsilroq — https://analytics.google.com (Google Analytics yoqilgan bo'lsa).
 Kompyuteringizda (localhost) ochganingiz sanalmaydi.
 
+## Har bir animening o'z sahifasi (Telegram va Google uchun)
+Har bir video uchun alohida manzil bor: `https://animefanuz.github.io/anime/<id>/` (multfilm/kino — `/multfilm/<id>/`, `/kino/<id>/`).
+Telegram'da ulashilganda rasmi, nomi va tavsifi chiqadi; Google har bir animeni alohida topadi.
+Bu sahifalar, `sitemap.xml` va `robots.txt` GitHub Actions'da **o'zi** yasaladi (`.github/workflows/pages.yml`) —
+`js/data.js` yoki `index.html` o'zgarganda. Qo'lda tegish shart emas.
+
+Google'ga saytni tezroq tanitish: https://search.google.com/search-console → saytni qo'shing →
+Sitemaps bo'limiga `sitemap.xml` deb yozing.
+
 ## Ilova (telefonga o'rnatish, bepul)
 Sayt PWA ilova sifatida ishlaydi: Google Play yoki App Store kerak emas.
 - **Android (Chrome):** saytdagi **«O'rnatish»** tugmasi yoki ⋮ menyu → **«Ilovani o'rnatish»**.
