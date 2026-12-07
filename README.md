@@ -11,6 +11,7 @@ Anime, multfilm va kinolarni onlayn ko'rish uchun sayt.
 - Reklama joyi (bosh sahifa va katalog) — `js/config.js` → `ads`; reklama beruvchilar uchun sahifa: `#/reklama`
 - Statistika: kunlik tashriflar, video ko'rishlari, "Eng ko'p ko'rilganlar" — `js/stats.js`, sahifa: `#/statistika`
 - Maqolalar va yangiliklar — `js/articles.js`, sahifa: `#/maqolalar`
+- Telegram kanalga avtomatik post (yangi video / qism / maqola) — `.github/workflows/telegram.yml`
 - Katalog: janr, yil, fasl, holat, format, yosh chegarasi, til bo'yicha filtrlar va saralash
 - Tepada "Janrlar" menyusi (janrlar, yillar, fasllar), tasodifiy anime tugmasi
 - "Mening ro'yxatim": Ko'ryapman / Rejada / Ko'rib bo'ldim / Tashlab ketdim / Sevimlilar
@@ -73,6 +74,23 @@ Yomon izohni o'chirish: Firebase → Firestore Database → `comments` → kerak
 Statistikani ko'rish: saytda `#/statistika` sahifasi (pastki menyuda "Statistika"),
 batafsilroq — https://analytics.google.com (Google Analytics yoqilgan bo'lsa).
 Kompyuteringizda (localhost) ochganingiz sanalmaydi.
+
+## Telegram kanal
+Saytga yangi video, yangi qism yoki maqola qo'shilganda (`js/data.js` / `js/articles.js` o'zgarganda)
+bot uni rasm, tavsif va "▶️ Ko'rish" tugmasi bilan kanalga o'zi joylaydi (`.github/workflows/telegram.yml`).
+Bir yuklashda ko'pi bilan 10 ta post, qolganlari bitta umumiy xabar bilan e'lon qilinadi.
+
+Sozlash (bir marta):
+1. Telegram'da **ommaviy kanal** oching (masalan `@animefanuz`).
+2. **@BotFather** → `/newbot` → bot nomi va username (oxiri `bot` bilan tugaydi) → BotFather **token** beradi.
+   Tokenni hech kimga yubormang.
+3. Kanal → Administratorlar → botni qo'shing, **"Post messages"** huquqi bilan.
+4. GitHub → repozitoriy → **Settings → Secrets and variables → Actions → New repository secret**:
+   Name: `TELEGRAM_BOT_TOKEN`, Secret: BotFather bergan token.
+5. `js/config.js` → `telegram.channel` ga kanal manzilini yozing (masalan `"animefanuz"`).
+
+Sinash: GitHub → **Actions → "Telegram kanalga post" → Run workflow** (id bo'sh qolsa — sinov xabari keladi,
+video id yozilsa — o'sha video post qilinadi, masalan `shum-bola`).
 
 ## Maqolalar
 Yangi maqola yoki yangilik qo'shish: `js/articles.js` dagi namunani nusxalang.

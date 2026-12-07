@@ -38,6 +38,16 @@ window.SITE_CONFIG = {
   },
 
   /*
+    TELEGRAM KANAL
+    channel — kanal manzili (@ belgisisiz), masalan "animefanuz".
+              Yozilsa: saytda "Telegram kanalimiz" havolasi chiqadi va yangi videolar kanalga avtomatik joylanadi
+              (README.md → "Telegram kanal").
+  */
+  telegram: {
+    channel: ""
+  },
+
+  /*
     IZOHLAR, REYTING VA STATISTIKA
     Firebase'dan olingan sozlamani shu yerga yozing (README.md → "Izohlar, reyting va statistika").
     Bo'sh bo'lsa — izoh va baholar faqat har kimning o'z brauzerida saqlanadi, statistika sanalmaydi.

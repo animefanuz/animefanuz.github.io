@@ -219,6 +219,12 @@
     "art.watch": ["Ko'rish", "Смотреть"],
     "art.notfound": ["Maqola topilmadi.", "Статья не найдена."],
 
+    // Telegram kanal
+    "tg.link": ["Telegram kanalimiz", "Наш Telegram-канал"],
+    "tg.title": ["Yangi videolarni birinchi bo'lib ko'ring!", "Смотрите новинки первыми!"],
+    "tg.text": ["Telegram kanalimizga obuna bo'ling — saytga qo'shilgan har bir yangi video u yerda darhol e'lon qilinadi.", "Подпишитесь на наш Telegram-канал — о каждом новом видео на сайте мы сразу сообщаем там."],
+    "tg.btn": ["Obuna bo'lish", "Подписаться"],
+
     // Reklama sahifasi
     "footer.ads": ["Reklama", "Реклама"],
     "footer.stats": ["Statistika", "Статистика"],

@@ -200,6 +200,23 @@
   const sumOf = (rows, key, last) => rows.slice(-last).reduce((s, r) => s + r[key], 0);
   document.querySelectorAll("[data-stats-link]").forEach((el) => (el.hidden = !ST.enabled));
 
+  /* ---------- Telegram kanal ---------- */
+  const TG_CHANNEL = String((window.SITE_CONFIG && window.SITE_CONFIG.telegram && window.SITE_CONFIG.telegram.channel) || "")
+    .trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
+  const TG_URL = /^[A-Za-z0-9_]{4,64}$/.test(TG_CHANNEL) ? "https://t.me/" + TG_CHANNEL : "";
+  document.querySelectorAll("[data-tg-link]").forEach((el) => { el.hidden = !TG_URL; if (TG_URL) el.href = TG_URL; });
+  function tgCta() {
+    if (!TG_URL) return "";
+    return `
+      <section class="section">
+        <a class="tg-cta" href="${TG_URL}" target="_blank" rel="noopener">
+          <span class="tg-cta-ico">${TG_ICON.replace('width="18" height="18"', 'width="34" height="34"')}</span>
+          <span class="tg-cta-body"><b>${t("tg.title")}</b><small>${t("tg.text")}</small></span>
+          <span class="tg-cta-btn">${t("tg.btn")} · @${esc(TG_CHANNEL)}</span>
+        </a>
+      </section>`;
+  }
+
   /* ---------- Sozlamalar oynasi ---------- */
   function openSettings() {
     const seg = (key, cur, opts) => `<div class="seg">${opts.map(([v, label]) => `<button type="button" class="${cur === v ? "on" : ""}" data-set="${key}" data-v="${v}">${label}</button>`).join("")}</div>`;
@@ -329,6 +346,7 @@
       section(t("home.new"), sortList(M.slice(), "new").slice(0, 12), "#/katalog?sort=new") +
       `<div id="topViewed"></div>` +
       section(t("home.uzbek"), M.filter((m) => m.lang === "O'zbek tilida"), "#/katalog?til=" + encodeURIComponent("O'zbek tilida")) +
+      tgCta() +
       section(typeMany("anime"), M.filter((m) => m.type === "anime"), "#/anime") +
       section(typeMany("multfilm"), M.filter((m) => m.type === "multfilm"), "#/multfilm") +
       section(typeMany("kino"), M.filter((m) => m.type === "kino"), "#/kino") +
@@ -433,7 +451,8 @@
     Promise.all([ST.lastDays(30), ST.topViews(20)]).then(([days, top]) => {
       if (!location.hash.startsWith("#/statistika")) return;
       const today = days[days.length - 1] || { views: 0, visitors: 0 };
-      const max = Math.max(1, ...days.map((d) => d.visitors));
+      // Shkala tepasi juft son bo'lsin — o'rtadagi chiziq butun songa to'g'ri keladi
+      const max = Math.max(2, Math.ceil(Math.max(...days.map((d) => d.visitors)) / 2) * 2);
       const short = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
       const topItems = top.map((x) => ({ m: ALL.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m);
       const topMax = Math.max(1, ...topItems.map((x) => x.n));
@@ -450,7 +469,7 @@
           <div class="st-card">
             <h3>${t("st.chart")}</h3>
             <div class="st-chart" role="img" aria-label="${t("st.chart")}">
-              <div class="st-axis"><span>${fmtNum(max)}</span><span>${fmtNum(Math.round(max / 2))}</span><span>0</span></div>
+              <div class="st-axis"><span>${fmtNum(max)}</span><span>${fmtNum(max / 2)}</span><span>0</span></div>
               <div class="st-bars">
                 ${days.map((d) => `<div class="st-col" tabindex="0" data-tip="${esc(t("st.tip", { d: short(d.day), v: fmtNum(d.visitors), p: fmtNum(d.views) }))}"><i style="height:${(d.visitors / max) * 100}%"></i></div>`).join("")}
               </div>

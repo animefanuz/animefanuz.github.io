@@ -519,6 +519,21 @@ select:focus { border-color: var(--accent); }
 .adp-place small { color: var(--muted); font-size: 12px; }
 .adp-steps { padding-left: 22px; margin-bottom: 12px; color: var(--text2); line-height: 1.9; }
 
+/* ---------- Telegram obuna bloki ---------- */
+.tg-cta { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-radius: 16px; background: linear-gradient(120deg, #229ed9, #1b7fc4); color: #fff; box-shadow: 0 10px 28px rgba(34,158,217,.3); transition: transform .2s; }
+.tg-cta:hover { transform: translateY(-2px); }
+.tg-cta-ico { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; flex-shrink: 0; }
+.tg-cta-body { flex: 1; min-width: 0; }
+.tg-cta-body b { display: block; font-size: 19px; margin-bottom: 4px; }
+.tg-cta-body small { display: block; font-size: 14px; opacity: .92; line-height: 1.45; }
+.tg-cta-btn { flex-shrink: 0; padding: 11px 18px; border-radius: 999px; background: #fff; color: #1b7fc4; font-weight: 800; font-size: 14px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .tg-cta { flex-wrap: wrap; padding: 16px; gap: 12px; }
+  .tg-cta-ico { width: 46px; height: 46px; }
+  .tg-cta-body { flex-basis: calc(100% - 60px); }
+  .tg-cta-btn { width: 100%; text-align: center; }
+}
+
 /* ---------- Footer ---------- */
 .footer { padding: 30px 4vw; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; }
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0; }

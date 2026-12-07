@@ -1,0 +1,39 @@
+# Saytga yangi video yoki maqola qo'shilganda Telegram kanalga avtomatik post qiladi.
+# Sozlash: README.md → "Telegram kanal".
+name: Telegram kanalga post
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/data.js"
+      - "js/articles.js"
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Post qilinadigan video yoki maqola id lari (vergul bilan). Bo'sh qoldirilsa — sinov xabari yuboriladi."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Telegram'ga yuborish
+        run: node .github/scripts/telegram-post.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+          MANUAL_IDS: ${{ github.event.inputs.ids }}
+          EVENT: ${{ github.event_name }}
