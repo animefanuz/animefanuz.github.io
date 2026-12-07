@@ -531,7 +531,7 @@ select:focus { border-color: var(--accent); }
   .tg-cta { flex-wrap: wrap; padding: 16px; gap: 12px; }
   .tg-cta-ico { width: 46px; height: 46px; }
   .tg-cta-body { flex-basis: calc(100% - 60px); }
-  .tg-cta-btn { width: 100%; text-align: center; }
+  .tg-cta-btn { width: 100%; text-align: center; white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* ---------- Footer ---------- */
