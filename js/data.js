@@ -71,9 +71,12 @@ window.MOVIES = [
     age: "12+", lang: "Rus tilida", studio: "TMS Entertainment",
     genres: ["Sarguzasht", "Ilmiy-fantastika", "Komediya"],
     desc: "Bir kuni butun insoniyat toshga aylanadi. Ming yillardan keyin uyg'ongan daho o'quvchi Senku tsivilizatsiyani noldan, faqat ilm-fan yordamida qayta tiklashga kirishadi.",
-    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    note: "Rasmiy kanalda 1-qism va 1-mavsumning qisqa mazmuni bor",
     added: "2026-12-07",
-    episodes: [{ title: "1-qism", youtube: ytLink("L3LzPFMho18") }]
+    episodes: eps([
+      ["1-qism", "L3LzPFMho18"],
+      ["Maxsus son: 1-mavsum 20 daqiqada", "P3qvLK_vYqk"]
+    ])
   },
   {
     id: "slime",
@@ -192,6 +195,36 @@ window.MOVIES = [
     note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     added: "2026-12-11",
     episodes: eps([["1-qism", "ctP7ZrUwd90"]])
+  },
+
+  {
+    id: "slime-300",
+    title: "300 yil shilimshiq ovlab, eng yuqori darajaga chiqdim",
+    alt: "Я 300 лет убивала слизь и прокачалась на максимум",
+    orig: "I've Been Killing Slimes for 300 Years and Maxed Out My Level",
+    type: "anime", format: "Serial",
+    year: 2021, season: "bahor", status: "finished", total: 12,
+    age: "12+", lang: "Rus tilida", studio: "Revoroot",
+    genres: ["Fantastika", "Isekai", "Komediya", "Kundalik hayot"],
+    desc: "Ortiqcha ishlab halok bo'lgan Azusa boshqa dunyoda o'lmas sehrgar bo'lib qayta tug'iladi va tog'dagi uyda xotirjam yashay boshlaydi. 300 yil davomida har kuni shilimshiqlarni ovlab, u o'zi bilmagan holda dunyodagi eng kuchli sehrgarga aylanadi.",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    added: "2026-12-12",
+    episodes: eps([["1-qism", "9Civo6FgpX8"]])
+  },
+
+  {
+    id: "heroes-of-envell",
+    title: "Envell qahramonlari",
+    alt: "Герои Энвелла",
+    orig: "Heroes of Envell",
+    type: "anime", format: "Serial",
+    year: 2017, status: "finished",
+    age: "6+", lang: "Rus tilida",
+    genres: ["Sarguzasht", "Fantastika", "Komediya", "Bolalar"],
+    desc: "Uch o'smir do'st sirli kompyuter o'yinining dunyosi — Envellga tushib qoladi. Uyga qaytish uchun ular shu o'yinning qahramonlariga aylanib, maxluqlar bilan jang qilishlari va Envell sirlarini ochishlari kerak.",
+    note: "Rossiyada chizilgan, anime uslubidagi serial",
+    added: "2026-12-12",
+    episodes: eps([["1-mavsum (to'plam)", "1Sg3wNm1x1k"], ["2-mavsum (to'plam)", "Di_4gTjhjlA"]])
   },
 
   /* ----- WAKANIM Rossiya rasmiy kanali (ruscha dublyaj) ----- */

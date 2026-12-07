@@ -361,6 +361,8 @@
     // eslatmalar
     "Rasmiy kanal hozircha faqat 1-qismni joylagan": "Официальный канал пока выложил только 1 серию",
     "Rasmiy kanal hozircha faqat 1–2-qismlarni joylagan": "Официальный канал пока выложил только 1–2 серии",
+    "Rasmiy kanalda 1-qism va 1-mavsumning qisqa mazmuni bor": "На официальном канале есть 1 серия и краткий пересказ 1 сезона",
+    "Rossiyada chizilgan, anime uslubidagi serial": "Российский мультсериал в стиле аниме",
     "Rasmiy kanalda 1 va 3-mavsumlarning 1-qismi bor": "На официальном канале есть 1 серия 1 и 3 сезонов",
     "Cartoon Network Rossiya kanalida 4 ta qism bor": "На канале Cartoon Network Россия доступны 4 серии",
     "Rasmiy kanalda 1-mavsum qismlari bitta uzun videoda": "На официальном канале серии 1 сезона собраны в одном длинном видео",
@@ -396,6 +398,7 @@
     ["Ranglar", "Цвета"], ["Muzqaymoq", "Мороженое"], ["Badantarbiya", "Зарядка"], ["Vohu-voh", "Ух ты!"],
     ["Toza qo'llar", "Чистые руки"], ["Ertaklar", "Сказки"], ["Qo'zichoq", "Ягнёнок"],
     ["(to'liq)", "(полностью)"], ["(to'plam)", "(сборник)"],
+    ["Maxsus son: 1-mavsum 20 daqiqada", "Спецвыпуск: 1 сезон за 20 минут"],
     ["Kung-fu ustasi", "Мастер Кунг-Фу"], ["Mashhurlik uchun jang", "Битва за популярность"],
     ["Sirli qasoskor", "Таинственный мститель"], ["Uinton Liyaga qarshi", "Уинтон против Лии"]
   ];
