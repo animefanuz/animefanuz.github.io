@@ -71,6 +71,11 @@ window.ARTICLES = [
         movies: ["konosuba", "slime", "hamefura", "nagatoro"]
       },
       {
+        h: ["Butun oila bilan", "Для всей семьи"],
+        text: ["Bolalar bilan birga ko'rish mumkin bo'lgan anime: turnirlar, jangovar pirildoqlar va Bakuganlar.", "Аниме, которое можно смотреть вместе с детьми: турниры, боевые волчки и бакуганы."],
+        movies: ["beyblade-burst", "bakugan-armored-alliance"]
+      },
+      {
         h: ["Chuqurroq narsa izlayotganlarga", "Для тех, кто ищет что-то глубже"],
         text: [
           "Psixologik hikoya. Eslatma: ba'zi animelarning faqat 1-qismi bepul ko'rsatiladi.",

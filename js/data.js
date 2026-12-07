@@ -53,7 +53,7 @@ window.MOVIES = [
     age: "16+", lang: "Rus tilida", studio: "MAPPA",
     genres: ["Jangari", "Fantastika", "Maktab", "Mistika"],
     desc: "Oddiy maktab o'quvchisi Yuji Itadori do'stlarini qutqarish uchun la'natlangan buyumni yutib yuboradi va ichida kuchli iblis paydo bo'ladi. Endi u la'natlarga qarshi kurashuvchi sehrgarlar maktabiga kiradi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     featured: true, added: "2026-12-07",
     episodes: [{ title: "1-qism", youtube: ytLink("DEqkukrLRYQ") }]
   },
@@ -67,7 +67,7 @@ window.MOVIES = [
     age: "12+", lang: "Rus tilida", studio: "TMS Entertainment",
     genres: ["Sarguzasht", "Ilmiy-fantastika", "Komediya"],
     desc: "Bir kuni butun insoniyat toshga aylanadi. Ming yillardan keyin uyg'ongan daho o'quvchi Senku tsivilizatsiyani noldan, faqat ilm-fan yordamida qayta tiklashga kirishadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     added: "2026-12-07",
     episodes: [{ title: "1-qism", youtube: ytLink("L3LzPFMho18") }]
   },
@@ -81,7 +81,7 @@ window.MOVIES = [
     age: "12+", lang: "Rus tilida", studio: "8bit",
     genres: ["Fantastika", "Isekai", "Komediya", "Sarguzasht"],
     desc: "Oddiy ofis xodimi boshqa dunyoda shilimshiq maxluq bo'lib qayta tug'iladi. Lekin aynan u sehrli mavjudotlar uchun yangi davlat qurishni boshlaydi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     added: "2026-12-07",
     episodes: [{ title: "1-qism", youtube: ytLink("QpffWnleWLw") }]
   },
@@ -95,7 +95,7 @@ window.MOVIES = [
     age: "16+", lang: "Rus tilida", studio: "Studio Deen",
     genres: ["Komediya", "Isekai", "Fantastika"],
     desc: "Kulgili tarzda halok bo'lgan Kazuma sehrli dunyoga tushadi va o'zi bilan ma'buda Akvani olib ketadi. Ammo uning jamoasi dunyodagi eng omadsiz qahramonlardan iborat.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     added: "2026-12-07",
     episodes: [{ title: "1-qism", youtube: ytLink("OxHtMUentQ0") }]
   },
@@ -109,7 +109,7 @@ window.MOVIES = [
     age: "16+", lang: "Rus tilida", studio: "Lerche",
     genres: ["Psixologik", "Maktab", "Drama"],
     desc: "Nufuzli maktabda o'quvchilar ochkolar uchun kurashadi, eng past sinf esa hammaning nazaridan chetda. Bosiq Ayanokoji esa o'z qobiliyatlarini ehtiyotkorlik bilan yashiradi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     added: "2026-12-07",
     episodes: [{ title: "1-qism", youtube: ytLink("SPJoUEBhZyM") }]
   },
@@ -123,7 +123,7 @@ window.MOVIES = [
     age: "12+", lang: "Rus tilida", studio: "Silver Link",
     genres: ["Komediya", "Romantika", "Isekai"],
     desc: "Katarina o'zi o'ynagan o'yinning yovuz qahramoni bo'lib qayta tug'ilganini tushunib qoladi. Endi u o'yindagi barcha yomon yakunlardan qochish uchun qiziqarli rejalar tuzadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     added: "2026-12-07",
     episodes: [{ title: "1-qism", youtube: ytLink("A37V3dNXGG4") }]
   },
@@ -590,9 +590,42 @@ window.MOVIES = [
     age: "16+", lang: "Rus tilida", studio: "Telecom Animation Film",
     genres: ["Komediya", "Romantika", "Maktab"],
     desc: "Uyatchan rassom-o'quvchi Naoto kutubxonada sho'x kichik sinf qizi Nagatoro bilan tanishadi. Qiz uni har kuni masxara qilib, jahlini chiqaradi — ammo asta-sekin ular orasida iliq munosabat paydo bo'ladi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
     added: "2026-12-09",
     episodes: eps([["1-qism", "S1844jEFWz0"]])
+  },
+  {
+    id: "beyblade-burst",
+    title: "Beybleyd Byorst",
+    alt: "Бейблэйд Бёрст",
+    orig: "Beyblade Burst",
+    type: "anime", format: "Serial",
+    year: 2016, season: "bahor", status: "finished", total: 51,
+    age: "6+", lang: "Rus tilida", studio: "OLM",
+    genres: ["Sport", "Jangari", "Sarguzasht", "Bolalar"],
+    desc: "Valt Aoi beybleyd — jangovar pirildoqlar o'yinini juda yaxshi ko'radi. U o'zining Valtriyek pirildog'i bilan dunyodagi eng kuchli bleyder bo'lishni orzu qiladi va do'stlari bilan qiziqarli turnirlarda qatnashadi.",
+    note: "Rasmiy kanalda 1-mavsum qismlari bitta uzun videoda",
+    added: "2026-12-10",
+    episodes: eps([["1-mavsum (to'plam)", "iXc5zP6Fz24"]])
+  },
+  {
+    id: "bakugan-armored-alliance",
+    title: "Bakuganlar: Mustahkam ittifoq",
+    alt: "Бакуганы: Нерушимый альянс",
+    orig: "Bakugan: Armored Alliance",
+    type: "anime", format: "Serial",
+    year: 2020, season: "bahor", status: "finished",
+    age: "6+", lang: "Rus tilida", studio: "TMS Entertainment",
+    genres: ["Jangari", "Sarguzasht", "Fantastika", "Bolalar"],
+    desc: "Den va uning do'stlari Bakuganlar — tirik jangovar maxluqlar bilan birga yangi dushmanlarga qarshi kurashadi. Endi Bakuganlar maxsus zirh kiyib, yanada kuchli bo'lgan.",
+    note: "Cartoon Network Rossiya kanalida 4 ta qism bor",
+    added: "2026-12-10",
+    episodes: eps([
+      ["Kung-fu ustasi", "YEi3j5SPYK8"],
+      ["Mashhurlik uchun jang", "Yh4DgIFvvwg"],
+      ["Sirli qasoskor", "8NbaAa9OXVI"],
+      ["Uinton Liyaga qarshi", "NwKB_rPBMFc"]
+    ])
   },
 
   /* ----- Rus multfilmlari ----- */

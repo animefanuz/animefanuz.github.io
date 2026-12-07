@@ -245,6 +245,120 @@
     });
   }
 
+  /* ---------- Ro'yxatdan o'tish / kirish ---------- */
+  const ACC = window.AnimeFanAccount || { enabled: false, user: null, ready: true };
+  const USER_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg>';
+  const GOOGLE_ICON = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  function userAvatar(u, size) {
+    if (u.photo) return `<img class="acc-ava" src="${esc(u.photo)}" alt="" width="${size}" height="${size}" referrerpolicy="no-referrer">`;
+    let h = 0;
+    for (const ch of String(u.name)) h = (h * 31 + ch.codePointAt(0)) % 360;
+    return `<span class="acc-ava" style="background:hsl(${h} 60% 45%);width:${size}px;height:${size}px;font-size:${Math.round(size * 0.45)}px">${esc((String(u.name).trim()[0] || "?").toUpperCase())}</span>`;
+  }
+  function drawAccountBtn() {
+    const btn = document.getElementById("accBtn");
+    if (!btn) return;
+    const u = ACC.user;
+    btn.classList.toggle("on", !!u);
+    btn.innerHTML = u ? userAvatar(u, 26) + `<span class="acc-label">${esc(u.name)}</span>` : USER_ICON + `<span class="acc-label">${t("acc.login")}</span>`;
+    btn.title = u ? u.name : t("acc.login");
+    btn.setAttribute("aria-label", btn.title);
+  }
+  let accUid = null;
+  document.addEventListener("accountchange", () => {
+    drawAccountBtn();
+    const uid = ACC.user ? ACC.user.uid : null;
+    if (uid === accUid) return;
+    accUid = uid;
+    if (!/^#\/watch\//.test(location.hash)) rerender(); // video ochiq bo'lsa to'xtatib qo'ymaymiz
+  });
+
+  const AUTH_ERR = {
+    "auth/invalid-email": "acc.err.email", "auth/missing-email": "acc.err.email",
+    "auth/email-already-in-use": "acc.err.exists", "auth/credential-already-in-use": "acc.err.exists",
+    "auth/weak-password": "acc.err.weak", "auth/missing-password": "acc.err.weak",
+    "auth/invalid-credential": "acc.err.wrong", "auth/invalid-login-credentials": "acc.err.wrong",
+    "auth/wrong-password": "acc.err.wrong", "auth/user-not-found": "acc.err.wrong",
+    "auth/too-many-requests": "acc.err.many",
+    "auth/popup-closed-by-user": "acc.err.closed", "auth/cancelled-popup-request": "acc.err.closed",
+    "auth/popup-blocked": "acc.err.popup", "auth/network-request-failed": "acc.err.net",
+    "auth/operation-not-allowed": "acc.err.off", "auth/admin-restricted-operation": "acc.err.off", "auth/unauthorized-domain": "acc.err.off"
+  };
+  const authErr = (e) => t(AUTH_ERR[e && e.code] || "acc.err.other");
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function openAccount(startTab) {
+    let tab = startTab || "login";
+    let busy = false;
+    const { close } = openModal("acc-modal", () => {
+      const u = ACC.user;
+      if (!ACC.enabled) return `<h2>${t("acc.title")}</h2><p class="acc-note">${t("acc.disabled")}</p>`;
+      if (u) return `
+        <div class="acc-me">
+          ${userAvatar(u, 64)}
+          <h2>${esc(u.name)}</h2>
+          ${u.email ? `<small>${esc(u.email)}</small>` : ""}
+        </div>
+        <p class="acc-note">✅ ${t("acc.synced")}</p>
+        <div class="acc-actions">
+          <a class="btn btn-primary" href="#/royxat" data-close>${t("nav.mylist")}</a>
+          <button type="button" class="btn btn-ghost" data-acc="logout">${t("acc.logout")}</button>
+        </div>`;
+      const reg = tab === "register";
+      return `
+        <h2>${reg ? t("acc.registerTitle") : t("acc.loginTitle")}</h2>
+        <ul class="acc-perks"><li>${t("acc.perk1")}</li><li>${t("acc.perk2")}</li><li>${t("acc.perk3")}</li></ul>
+        <div class="seg acc-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="${!reg}" class="${reg ? "" : "on"}" data-acc-tab="login">${t("acc.login")}</button>
+          <button type="button" role="tab" aria-selected="${reg}" class="${reg ? "on" : ""}" data-acc-tab="register">${t("acc.register")}</button>
+        </div>
+        <button type="button" class="btn acc-google" data-acc="google">${GOOGLE_ICON}<span>${t("acc.google")}</span></button>
+        <div class="acc-or"><span>${t("acc.or")}</span></div>
+        <form class="acc-form" novalidate>
+          ${reg ? `<input name="aname" maxlength="40" placeholder="${t("acc.name")}" autocomplete="nickname">` : ""}
+          <input name="aemail" type="email" placeholder="${t("acc.email")}" autocomplete="email">
+          <input name="apass" type="password" placeholder="${t("acc.password")}" autocomplete="${reg ? "new-password" : "current-password"}">
+          <p class="acc-msg" data-acc-msg role="alert"></p>
+          <button class="btn btn-primary" type="submit">${reg ? t("acc.register") : t("acc.login")}</button>
+          ${reg ? "" : `<button type="button" class="acc-link" data-acc="reset">${t("acc.forgot")}</button>`}
+        </form>`;
+    }, async (e, draw) => {
+      const tb = e.target.closest("[data-acc-tab]");
+      if (tb) { tab = tb.dataset.accTab; draw(); return; }
+      const a = e.target.closest("[data-acc]");
+      if (!a) return;
+      const act = a.dataset.acc;
+      if (act === "google") { if (await run(() => ACC.withGoogle())) done(t("acc.welcome")); }
+      else if (act === "logout") { if (await run(() => ACC.logout())) done(t("acc.bye")); }
+      else if (act === "reset") {
+        const email = card.querySelector("[name=aemail]").value.trim();
+        if (!EMAIL_RE.test(email)) { say(t("acc.err.email")); return; }
+        if (await run(() => ACC.resetPassword(email))) say(t("acc.resetSent"), true);
+      }
+    });
+    const card = document.querySelector(".modal-card.acc-modal");
+    const say = (msg, ok) => { const el = card.querySelector("[data-acc-msg]"); if (!el) { toast(msg); return; } el.textContent = msg; el.classList.toggle("ok", !!ok); };
+    const done = (msg) => { close(); toast(msg); };
+    async function run(fn) {
+      if (busy) return false;
+      busy = true; card.classList.add("busy"); say("");
+      try { await fn(); return true; }
+      catch (err) { say(authErr(err)); return false; }
+      finally { busy = false; card.classList.remove("busy"); }
+    }
+    card.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const email = f.aemail.value.trim(), pass = f.apass.value;
+      const name = f.aname ? f.aname.value.trim() : "";
+      if (f.aname && (name.length < 2 || /(https?:\/\/|www\.)/i.test(name))) { say(t("acc.err.name")); f.aname.focus(); return; }
+      if (!EMAIL_RE.test(email)) { say(t("acc.err.email")); f.aemail.focus(); return; }
+      if (pass.length < 6) { say(t("acc.err.weak")); f.apass.focus(); return; }
+      const ok = await run(() => (f.aname ? ACC.register(name, email, pass) : ACC.login(email, pass)));
+      if (ok) done(t("acc.welcome"));
+    });
+  }
+
   /* ---------- Janrlar menyusi ---------- */
   function renderMegaMenu() {
     const decades = uniq(ALL_YEARS.map((y) => Math.floor(y / 10) * 10)).sort((a, b) => b - a);
@@ -381,6 +495,27 @@
       </a>`;
   }
 
+  // Bitta qism kartochkasi (bosh sahifadagi "Anime qismlari" qatori uchun)
+  function epCard(m, i) {
+    const e = (m.episodes && m.episodes[i]) || m;
+    const id = ytId(e.youtube);
+    const name = m.episodes ? I.ep(e.title || i + 1 + "-qism") : t("film");
+    const p = store.get("animefan.pct." + (m.episodes ? epKey(m, i + 1) : m.id), 0);
+    return `
+      <a class="card" href="#/watch/${m.id}${m.episodes ? "/" + (i + 1) : ""}">
+        <div class="poster">
+          ${id ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="retryImg(this)">` : ""}
+          ${m.age ? `<span class="tag age">${esc(m.age)}</span>` : ""}
+          <div class="play-ico"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
+        </div>
+        ${p > 0.01 && p < 0.98 ? `<div class="progress-mini"><i style="width:${p * 100}%"></i></div>` : ""}
+        <div class="card-body">
+          <div class="card-title" title="${esc(titleOf(m))}">${esc(titleOf(m))}</div>
+          <div class="card-sub">${esc(name)}</div>
+        </div>
+      </a>`;
+  }
+
   function renderHome() {
     if (!M.length) {
       app.innerHTML = `
@@ -397,7 +532,11 @@
     const start = Math.floor(Math.random() * heroList.length);
     const cont = M.filter((m) => { const p = progressOf(m); return p > 0.01 && p < 0.98; });
     const animeGenres = uniq(anime.flatMap((m) => m.genres)).sort((a, b) => cmpText(I.w(a), I.w(b)));
-    const LIMIT = 12;
+    const isAnimeId = (id) => anime.some((m) => m.id === id);
+    const animeArts = ARTS.filter((a) => isAnimeId(a.cover) || (a.blocks || []).some((b) => (b.movies || []).some(isAnimeId)));
+    const animeEps = sortList(anime.slice(), "new").flatMap((m) => (m.episodes || [m]).map((_, i) => epCard(m, i)));
+    // Multfilm va kinolar bosh sahifada faqat bitta qatorda; qolgani katalogda
+    const others = sortList(M.filter((m) => m.type !== "anime"), "new").slice(0, 12);
     app.innerHTML =
       `<div id="heroBox">${hero(heroList[start] || M[0], heroList, start)}</div>` +
       (anime.length ? `
@@ -407,34 +546,37 @@
         <div class="anime-grid">${sortList(anime.slice(), "new").map(animeCard).join("")}</div>
         ${animeGenres.length ? `<div class="genre-cloud anime-genres">${animeGenres.map((g) => `<a href="#/anime?janr=${encodeURIComponent(g)}">${esc(I.w(g))}<small>${anime.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>` : ""}
       </section>` : "") +
+      (animeEps.length > 1 ? `
+      <section class="section">
+        <div class="section-head"><h2>📺 ${t("home.animeEps")} <small>${animeEps.length}</small></h2></div>
+        <div class="row">${animeEps.join("")}</div>
+      </section>` : "") +
       section(t("home.continue"), cont, "#/royxat/history") +
+      `<div id="topViewed"></div>` +
+      (animeArts.length ? `
+      <section class="section">
+        <div class="section-head"><h2>📰 ${t("home.animeArts")}</h2><a class="more" href="#/maqolalar">${t("home.all")}</a></div>
+        <div class="art-grid">${animeArts.slice(0, 3).map(artCard).join("")}</div>
+      </section>` : "") +
       tgCta() +
       adSlot("home") +
-      `<div id="topViewed"></div>` +
-      section(t("home.new"), sortList(M.filter((m) => m.type !== "anime"), "new").slice(0, LIMIT), "#/katalog?sort=new") +
-      section(t("home.uzbek"), M.filter((m) => m.lang === "O'zbek tilida").slice(0, LIMIT), "#/katalog?til=" + encodeURIComponent("O'zbek tilida")) +
-      section(typeMany("multfilm"), sortList(M.filter((m) => m.type === "multfilm"), "new").slice(0, LIMIT), "#/multfilm") +
-      section(typeMany("kino"), sortList(M.filter((m) => m.type === "kino"), "new").slice(0, LIMIT), "#/kino") +
-      (ARTS.length ? `
-      <section class="section">
-        <div class="section-head"><h2>${t("art.title")}</h2><a class="more" href="#/maqolalar">${t("home.all")}</a></div>
-        <div class="art-grid">${ARTS.slice(0, 3).map(artCard).join("")}</div>
-      </section>` : "") +
-      `<section class="section">
-        <div class="section-head"><h2>${t("home.genres")}</h2></div>
-        <div class="genre-cloud">${ALL_GENRES.map((g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(I.w(g))}<small>${M.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>
-      </section>`;
+      (others.length ? `
+      <section class="section others-zone">
+        <div class="section-head"><h2>${t("home.others")}</h2><a class="more" href="#/katalog?sort=new">${t("home.all")}</a></div>
+        <div class="row">${others.map((m) => card(m)).join("")}</div>
+        <div class="others-links"><a href="#/multfilm">${typeMany("multfilm")} →</a><a href="#/kino">${typeMany("kino")} →</a><a href="#/katalog?til=${encodeURIComponent("O'zbek tilida")}">${t("home.uzbek")} →</a></div>
+      </section>` : "");
 
     mountHeroCarousel(heroList, start);
 
     // Eng ko'p ko'rilganlar (statistika ulangan bo'lsa)
     ST.topViews(16).then((top) => {
       const box = document.getElementById("topViewed");
-      const items = top.map((x) => ({ m: M.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m).slice(0, 12);
+      const items = top.map((x) => ({ m: M.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m && x.m.type === "anime").slice(0, 12);
       if (!box || items.length < 3) return;
       box.outerHTML = `
         <section class="section">
-          <div class="section-head"><h2>🔥 ${t("home.popular")}</h2></div>
+          <div class="section-head"><h2>🔥 ${t("home.popularAnime")}</h2></div>
           <div class="row">${items.map(({ m, n }) => card(m, "👁 " + t("st.views", { n: fmtNum(n) }))).join("")}</div>
         </section>`;
     }, () => {});
@@ -890,6 +1032,7 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-donate]")) { e.preventDefault(); openDonate(); return; }
     if (e.target.closest("[data-settings]")) { openSettings(); return; }
+    if (e.target.closest("[data-account]")) { openAccount(); return; }
     if (e.target.closest("[data-lang-toggle]")) { I.setLang(I.lang === "uz" ? "ru" : "uz"); return; }
     const dd = e.target.closest("[data-dd]");
     if (dd) { ddPanel.hidden = !ddPanel.hidden; dd.setAttribute("aria-expanded", String(!ddPanel.hidden)); return; }
@@ -949,10 +1092,11 @@
   }
   function rerender() { lastPath = null; const y = window.scrollY; route(); window.scrollTo(0, y); }
 
-  document.addEventListener("langchange", () => { applyLook(); rebuild(); renderMegaMenu(); rerender(); });
+  document.addEventListener("langchange", () => { applyLook(); rebuild(); renderMegaMenu(); drawAccountBtn(); rerender(); });
 
   I.applyStatic();
   applyLook();
+  drawAccountBtn();
   rebuild();
   renderMegaMenu();
   window.addEventListener("hashchange", route);

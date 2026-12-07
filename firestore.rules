@@ -53,5 +53,19 @@ service cloud.firestore {
         && request.resource.data.views == resource.data.views + 1
         && (request.resource.data.visitors == resource.data.visitors || request.resource.data.visitors == resource.data.visitors + 1);
     }
+
+    // Ro'yxatdan o'tganlar: sevimlilar, ro'yxatlar va ko'rish tarixi.
+    // Har kim faqat o'z hujjatini ko'radi va o'zgartiradi (anonim mehmonlar yozolmaydi).
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.keys().hasOnly(['name', 'lists', 'favs', 'history', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.lists is map && request.resource.data.lists.size() <= 1000
+        && request.resource.data.favs is map && request.resource.data.favs.size() <= 1000
+        && request.resource.data.history is list && request.resource.data.history.size() <= 60
+        && request.resource.data.at == request.time;
+    }
   }
 }

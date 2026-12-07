@@ -562,6 +562,10 @@ select:focus { border-color: var(--accent); }
 .acard-meta { color: var(--accent2); font-size: 13px; font-weight: 600; margin-top: 2px; }
 .acard p { color: var(--text2); font-size: 14px; line-height: 1.55; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .anime-genres { margin-top: 20px; }
+.others-zone .card { opacity: .92; }
+.others-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 4px; }
+.others-links a { color: var(--accent2); font-weight: 600; font-size: 14px; }
+.others-links a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .hero.hero-has-thumbs { padding-bottom: 84px; }
   .hero-thumbs { left: 16px; right: 16px; bottom: 18px; max-width: none; gap: 8px; }
@@ -571,6 +575,49 @@ select:focus { border-color: var(--accent); }
   .acard-body { padding: 12px 14px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-bg { animation: none; } }
+
+/* ---------- Ro'yxatdan o'tish / kirish ---------- */
+.acc-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 10px; flex-shrink: 0; border-radius: 999px; font-weight: 700; font-size: 14px; color: #fff; background: var(--accent); border: 1px solid var(--accent); transition: .2s; white-space: nowrap; max-width: 190px; }
+.acc-btn:hover { background: var(--accent2); border-color: var(--accent2); }
+.acc-btn.on { background: var(--bg2); border-color: var(--line); color: var(--text); padding-left: 6px; }
+.acc-btn.on:hover { border-color: var(--muted); }
+.acc-label { overflow: hidden; text-overflow: ellipsis; }
+.acc-ava { display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 50%; color: #fff; font-weight: 800; object-fit: cover; }
+.acc-modal { max-width: 420px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.acc-modal.busy { pointer-events: none; }
+.acc-modal.busy .btn { opacity: .6; }
+.acc-perks { list-style: none; text-align: left; margin: 4px 0 18px; display: grid; gap: 6px; font-size: 14px; color: var(--text2); }
+.acc-perks li::before { content: "✓"; color: var(--accent2); font-weight: 800; margin-right: 8px; }
+.acc-tabs { display: flex; width: 100%; margin-bottom: 14px; }
+.acc-tabs button { flex: 1; padding: 9px 10px; font-size: 14px; }
+.acc-google { width: 100%; justify-content: center; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; }
+.acc-google:hover { background: #f3f4f6; }
+.acc-or { display: flex; align-items: center; gap: 12px; margin: 16px 0 12px; color: var(--muted); font-size: 13px; }
+.acc-or::before, .acc-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.acc-form { display: grid; gap: 10px; }
+.acc-form input { width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--text); font-size: 15px; }
+.acc-form input:focus { outline: none; border-color: var(--accent); }
+.acc-form .btn { width: 100%; justify-content: center; margin: 0; }
+.modal-card .acc-msg { min-height: 0; margin: 0; font-size: 14px; color: #ff6b81; line-height: 1.4; text-align: left; }
+.modal-card .acc-msg:empty { display: none; }
+.modal-card .acc-msg.ok { color: #3ecf8e; }
+.acc-link { color: var(--accent2); font-size: 14px; font-weight: 600; justify-self: center; padding: 4px; }
+.acc-link:hover { text-decoration: underline; }
+.acc-me { display: grid; justify-items: center; gap: 6px; margin-bottom: 14px; }
+.acc-me h2 { margin: 6px 0 0; }
+.acc-me small { color: var(--muted); }
+.acc-note { font-size: 14px; }
+.acc-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.acc-actions .btn { margin: 0; }
+@media (max-width: 760px) {
+  /* telefonda tepadagi 5 ta tugma logotip bilan bitta qatorga sig'ishi uchun */
+  header.topbar { column-gap: 4px; }
+  .topbar .icon-btn, .topbar .donate-btn { width: 34px; height: 34px; }
+  .logo .logo-text { font-size: 19px; }
+  .acc-btn { width: 34px; height: 34px; padding: 0; justify-content: center; }
+  .acc-btn.on { padding: 0; }
+  .acc-label { display: none; }
+}
 
 /* ---------- Footer ---------- */
 .footer { padding: 30px 4vw; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; }

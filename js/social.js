@@ -31,9 +31,11 @@
         ]);
         const app = A.initializeApp(FB);
         const auth = U.getAuth(app);
+        auth.languageCode = "ru"; // Firebase xatlari (parolni tiklash) rus tilida keladi
         let user = await new Promise((res) => { const off = U.onAuthStateChanged(auth, (u) => { off(); res(u); }); });
         if (!user) user = (await U.signInAnonymously(auth)).user;
-        return { F, db: F.getFirestore(app), uid: user.uid };
+        // uid — har safar joriy foydalanuvchidan olinadi (ro'yxatdan o'tgandan keyin o'zgarishi mumkin)
+        return { F, U, auth, db: F.getFirestore(app), get uid() { return auth.currentUser ? auth.currentUser.uid : ""; } };
       })();
       conn.catch(() => { conn = null; });
     }
@@ -154,6 +156,10 @@
   }
 
   /* ---------- Izohlar ---------- */
+  const accountName = () => {
+    const a = window.AnimeFanAccount && window.AnimeFanAccount.user;
+    return a ? String(a.name || "").slice(0, NAME_MAX) : "";
+  };
   function mountComments(el, movie, opts) {
     if (!el) return;
     opts = opts || {};
@@ -165,7 +171,7 @@
       <form class="c-form" novalidate>
         ${avatar(store.get("animefan.cname", "") || "?")}
         <div class="c-fields">
-          <input class="c-name" name="cname" maxlength="${NAME_MAX}" placeholder="${t("c.name")}" value="${esc(store.get("animefan.cname", ""))}" autocomplete="nickname">
+          <input class="c-name" name="cname" maxlength="${NAME_MAX}" placeholder="${t("c.name")}" value="${esc(store.get("animefan.cname", "") || accountName())}" autocomplete="nickname">
           <textarea name="ctext" maxlength="${TEXT_MAX}" rows="3" placeholder="${t("c.ph")}"></textarea>
           <div class="c-bar">
             <label class="c-check"><input type="checkbox" name="spoiler"> ${t("c.spoiler")}</label>

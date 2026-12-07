@@ -75,6 +75,18 @@ Statistikani ko'rish: saytda `#/statistika` sahifasi (pastki menyuda "Statistika
 batafsilroq — https://analytics.google.com (Google Analytics yoqilgan bo'lsa).
 Kompyuteringizda (localhost) ochganingiz sanalmaydi.
 
+## Ro'yxatdan o'tish
+Saytning tepasida **Kirish** tugmasi bor. Tomoshabin Google yoki email + parol bilan ro'yxatdan o'tsa,
+sevimlilari, ro'yxatlari va ko'rish tarixi akkauntida saqlanadi va boshqa qurilmada ham ko'rinadi (`js/account.js`).
+Ishlashi uchun Firebase konsolida bir marta yoqiladi:
+
+1. **Build → Authentication → Sign-in method → Add new provider → Google → Enable** → support email tanlang → **Save**.
+2. Xuddi shu yerda **Email/Password → Enable → Save**.
+3. **Authentication → Settings → Authorized domains → Add domain** → `animefanuz.github.io` → **Add**.
+4. **Firestore Database → Rules** ga `firestore.rules` faylini qayta to'liq qo'ying → **Publish** (unda `users` bo'limi qo'shilgan).
+
+Foydalanuvchilar ro'yxati: Firebase → Authentication → **Users**. Parollar hech kimga (sizga ham) ko'rinmaydi.
+
 ## Telegram kanal
 Saytga yangi video, yangi qism yoki maqola qo'shilganda (`js/data.js` / `js/articles.js` o'zgarganda)
 bot uni rasm, tavsif va "▶️ Ko'rish" tugmasi bilan kanalga o'zi joylaydi (`.github/workflows/telegram.yml`).
