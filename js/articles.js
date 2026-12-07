@@ -23,8 +23,8 @@ window.ARTICLES = [
     cover: "shum-bola",
     title: ["AnimeFan'ga 89 ta yangi video, reyting va izohlar qo'shildi", "В AnimeFan добавлено 89 новых видео, рейтинг и комментарии"],
     intro: [
-      "Saytimiz katta yangilandi! Endi AnimeFan'da 139 ta anime, multfilm va kino bor. Bundan tashqari, har bir videoni 1 dan 10 gacha baholash va izoh qoldirish mumkin.",
-      "Наш сайт сильно обновился! Теперь в AnimeFan 139 аниме, мультфильмов и фильмов. Кроме того, каждое видео можно оценить от 1 до 10 и оставить комментарий."
+      "Saytimiz katta yangilandi! Endi AnimeFan'da yuzdan ortiq anime, multfilm va kino bor. Bundan tashqari, har bir videoni 1 dan 10 gacha baholash va izoh qoldirish mumkin.",
+      "Наш сайт сильно обновился! Теперь в AnimeFan больше сотни аниме, мультфильмов и фильмов. Кроме того, каждое видео можно оценить от 1 до 10 и оставить комментарий."
     ],
     blocks: [
       {
@@ -39,8 +39,8 @@ window.ARTICLES = [
       },
       {
         h: ["Yangi anime", "Новое аниме"],
-        text: ["«Gundam Unicorn» — barcha 22 qism rus subtitrlari bilan.", "«Гандам Единорог» — все 22 серии с русскими субтитрами."],
-        movies: ["gundam-unicorn", "nagatoro", "ancient-magus-bride"]
+        text: ["Saytdagi barcha anime rus tilida ovozli.", "Все аниме на сайте — с русской озвучкой."],
+        movies: ["nagatoro", "jujutsu-kaisen", "pokemon-advanced"]
       },
       {
         h: ["Klassik kinolar", "Классика кино"],
@@ -56,14 +56,14 @@ window.ARTICLES = [
     cover: "jujutsu-kaisen",
     title: ["Animeni endi boshlayapsizmi? Nimadan boshlash kerak", "Только начинаете смотреть аниме? С чего начать"],
     intro: [
-      "Anime — bu faqat bolalar multfilmi emas. Unda jangari, komediya, drama va ilmiy-fantastika — hamma narsa bor. Agar animeni endi kashf qilayotgan bo'lsangiz, shu ro'yxatdan boshlang: hammasini saytimizda rus tilida yoki subtitr bilan bepul ko'rish mumkin.",
-      "Аниме — это не только мультфильмы для детей. Здесь есть боевики, комедии, драмы и научная фантастика. Если вы только открываете для себя аниме, начните с этого списка — всё можно бесплатно посмотреть на нашем сайте с русской озвучкой или субтитрами."
+      "Anime — bu faqat bolalar multfilmi emas. Unda jangari, komediya, drama va ilmiy-fantastika — hamma narsa bor. Agar animeni endi kashf qilayotgan bo'lsangiz, shu ro'yxatdan boshlang: hammasini saytimizda rus tilida bepul ko'rish mumkin.",
+      "Аниме — это не только мультфильмы для детей. Здесь есть боевики, комедии, драмы и научная фантастика. Если вы только открываете для себя аниме, начните с этого списка — всё можно бесплатно посмотреть на нашем сайте с русской озвучкой."
     ],
     blocks: [
       {
         h: ["Jangari va sarguzasht", "Экшен и приключения"],
         text: ["Hayajonli janglar va kuchli qahramonlarni yoqtirsangiz.", "Если любите захватывающие битвы и сильных героев."],
-        movies: ["jujutsu-kaisen", "dr-stone", "gundam-unicorn"]
+        movies: ["jujutsu-kaisen", "dr-stone"]
       },
       {
         h: ["Kulgili va yengil", "Смешное и лёгкое"],
@@ -72,16 +72,16 @@ window.ARTICLES = [
       },
       {
         h: ["Butun oila bilan", "Для всей семьи"],
-        text: ["Bolalar bilan birga ko'rish mumkin bo'lgan anime.", "Аниме, которое можно смотреть вместе с детьми."],
-        movies: ["pokemon-advanced", "how-to-keep-a-mummy", "fena-pirate-princess"]
+        text: ["Bolalar bilan birga ko'rish mumkin bo'lgan anime — ko'plab qismlar bilan.", "Аниме, которое можно смотреть вместе с детьми, — много серий."],
+        movies: ["pokemon-advanced", "pokemon-diamond-pearl"]
       },
       {
         h: ["Chuqurroq narsa izlayotganlarga", "Для тех, кто ищет что-то глубже"],
         text: [
-          "Psixologik va hissiyotli hikoyalar. Eslatma: ba'zi animelarning faqat 1-qismi bepul ko'rsatiladi.",
-          "Психологические и эмоциональные истории. Обратите внимание: у некоторых аниме бесплатно доступна только 1 серия."
+          "Psixologik hikoya. Eslatma: ba'zi animelarning faqat 1-qismi bepul ko'rsatiladi.",
+          "Психологическая история. Обратите внимание: у некоторых аниме бесплатно доступна только 1 серия."
         ],
-        movies: ["re-zero", "classroom-of-the-elite", "ancient-magus-bride"]
+        movies: ["classroom-of-the-elite"]
       }
     ]
   },

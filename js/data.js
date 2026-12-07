@@ -31,6 +31,7 @@
   Ruscha nom "alt" maydonidan olinadi.
 
   DIQQAT: faqat RASMIY kanallardagi videolarni qo'ying.
+  ANIME: faqat rus yoki o'zbek tilida ovozli (yaponcha ovoz + subtitr qo'yilmaydi).
 */
 const ytLink = (id) => "https://www.youtube.com/watch?v=" + id;
 // Qisqa yozuv: eps([["1-qism", "VIDEO_ID"], ["2-qism", "VIDEO_ID"]])
@@ -138,19 +139,6 @@ window.MOVIES = [
     episodes: [{ title: "1-qism", youtube: ytLink("OxHtMUentQ0") }]
   },
   {
-    id: "re-zero",
-    title: "Re:Zero",
-    alt: "Re:Zero. Жизнь с нуля в другом мире",
-    type: "anime", format: "Serial",
-    year: 2016, season: "bahor", status: "finished", total: 25,
-    age: "16+", studio: "White Fox",
-    genres: ["Drama", "Fantastika", "Isekai", "Psixologik"],
-    desc: "Boshqa dunyoga tushib qolgan Subaru har safar halok bo'lganda vaqt orqaga qaytishini bilib oladi. U do'stlarini qutqarish uchun bir xil kunni qayta-qayta yashashga majbur.",
-    note: "Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)",
-    added: "2026-12-07",
-    episodes: [{ title: "1-qism", youtube: ytLink("LQdVJUqF9ho") }]
-  },
-  {
     id: "classroom-of-the-elite",
     title: "Classroom of the Elite",
     alt: "Добро пожаловать в класс превосходства",
@@ -177,111 +165,6 @@ window.MOVIES = [
     episodes: [{ title: "1-qism", youtube: ytLink("A37V3dNXGG4") }]
   },
 
-  {
-    id: "fena-pirate-princess",
-    title: "Fena: Pirate Princess",
-    alt: "Фена: Принцесса пиратов",
-    type: "anime", format: "Serial",
-    year: 2021, season: "yoz", status: "finished", total: 12,
-    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Production I.G",
-    genres: ["Sarguzasht", "Fantastika", "Tarixiy"],
-    desc: "XVIII asr. Kemasi halokatga uchragan qiz Fena orolda ulg'ayadi va o'tmishi haqidagi sirni ochish uchun qaroqchilar bilan dengizga chiqadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("b-8miQP75So") }]
-  },
-  {
-    id: "toji-no-miko",
-    title: "Katana Maidens: Toji no Miko",
-    alt: "Жрицы-мечницы",
-    type: "anime", format: "Serial",
-    year: 2018, season: "qish", status: "finished", total: 24,
-    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Studio Gokumi",
-    genres: ["Jangari", "Fantastika", "Maktab"],
-    desc: "Qadimdan qilich ko'targan qiz-kohinlar odamlar dunyosiga yovuz ruhlarni qo'ymaydi. Musobaqa kuni bir qiz kutilmaganda qilichini tashkilot rahbariga qarshi ko'taradi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("AVo_nIcuTVw") }]
-  },
-  {
-    id: "holmes-of-kyoto",
-    title: "Holmes of Kyoto",
-    alt: "Холмс из Киото",
-    type: "anime", format: "Serial",
-    year: 2018, season: "yoz", status: "finished", total: 12,
-    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Seven Arcs",
-    genres: ["Detektiv", "Kundalik hayot", "Mistika"],
-    desc: "Kiotodagi antikvar do'konida ishlaydigan o'tkir ko'zli yigit Kiyotaka mijozlarning buyumlari ortidagi sirlarni Sherlok Xolms kabi yechadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("5k2lK_psW3Q") }]
-  },
-  {
-    id: "how-to-keep-a-mummy",
-    title: "How to Keep a Mummy",
-    alt: "Руководство по воспитанию мумии",
-    type: "anime", format: "Serial",
-    year: 2018, season: "qish", status: "finished", total: 12,
-    age: "6+", lang: "Yaponcha, rus subtitrli", studio: "8bit",
-    genres: ["Komediya", "Kundalik hayot", "Fantastika"],
-    desc: "Maktab o'quvchisi Sora otasidan sovg'a sifatida kaftdek keladigan jajji mumiyani oladi. Ular orasida beg'ubor va kulgili do'stlik boshlanadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("tS09AmLPyoE") }]
-  },
-  {
-    id: "island",
-    title: "Island",
-    alt: "Остров",
-    type: "anime", format: "Serial",
-    year: 2018, season: "yoz", status: "finished", total: 12,
-    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "feel.",
-    genres: ["Mistika", "Romantika", "Drama"],
-    desc: "Materikdan uzilib qolgan Urashima oroliga xotirasini yo'qotgan, o'zini kelajakdan kelgan deb ataydigan yigit kelib qoladi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("B9yfTUE_sQs") }]
-  },
-  {
-    id: "muv-luv-alternative",
-    title: "Muv-Luv Alternative",
-    alt: "Мав-Лав Альтернатива",
-    type: "anime", format: "Serial",
-    year: 2021, season: "kuz", status: "finished", total: 12,
-    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Yumeta Company, Graphinica",
-    genres: ["Ilmiy-fantastika", "Mexa", "Jangari", "Drama"],
-    desc: "Insoniyat o'zga sayyoralik BETA maxluqlariga qarshi omon qolish urushini olib bormoqda. Yosh uchuvchilar ulkan jangovar robotlarda frontga chiqadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("1E6sPOUEbYI") }]
-  },
-  {
-    id: "junji-ito-collection",
-    title: "Junji Ito Collection",
-    alt: "Коллекция Дзюндзи Ито",
-    type: "anime", format: "Serial",
-    year: 2018, season: "qish", status: "finished", total: 12,
-    age: "18+", lang: "Yaponcha, rus subtitrli", studio: "Studio Deen",
-    genres: ["Dahshat", "Mistika", "Psixologik"],
-    desc: "Mashhur dahshat mangalari muallifi Junji Itoning qisqa hikoyalari asosidagi qo'rqinchli voqealar to'plami. Yuragi zaiflar uchun emas!",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("AZNJLYnq73Y") }]
-  },
-  {
-    id: "gundam-iron-blooded-orphans",
-    title: "Mobile Suit Gundam: Iron-Blooded Orphans",
-    alt: "Мобильный воин Гандам: Железнокровные сироты",
-    type: "anime", format: "Serial",
-    year: 2015, season: "kuz", status: "finished", total: 50,
-    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Sunrise",
-    cc: "ru",
-    genres: ["Mexa", "Jangari", "Ilmiy-fantastika", "Drama"],
-    desc: "Marsdagi yetim bolalar yollanma askar sifatida ishlaydi. Bir kuni ular qadimiy jangovar robot — Gundam Barbatos yordamida o'z taqdirlarini o'zgartirishga qaror qiladi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism. Rus subtitrlari avtomatik yoqiladi",
-    added: "2026-12-08",
-    episodes: [{ title: "1-qism", youtube: ytLink("QurnL3bCllY") }]
-  },
 
   /* ===================== MULTFILMLAR ===================== */
   {
@@ -735,24 +618,6 @@ window.MOVIES = [
 
   /* ----- Anime ----- */
   {
-    id: "gundam-unicorn",
-    title: "Mobile Suit Gundam Unicorn RE:0096",
-    alt: "Мобильный воин Гандам Единорог",
-    type: "anime", format: "Serial",
-    year: 2016, season: "bahor", status: "finished", total: 22,
-    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Sunrise",
-    cc: "ru",
-    genres: ["Mexa", "Ilmiy-fantastika", "Jangari", "Drama"],
-    desc: "Koinot asri 0096. Kosmik koloniyada yashovchi o'smir Banagher Links sirli qiz Audrey bilan tanishadi va «Laplas qutisi» sirining kaliti bo'lgan Unicorn Gundam robotining uchuvchisiga aylanadi.",
-    note: "Rus subtitrlari avtomatik yoqiladi",
-    featured: true, added: "2026-12-09",
-    episodes: eps([
-      "9isbRbLD2GE", "oLt-HsDa4yc", "cRJMt9h-S9A", "7g0x6YeRFzs", "4QGubWs8zRA", "mxgm2VxpGds", "KY75kmnHp1I", "SG7xRduIzGE",
-      "dEHKf9RLyYw", "V1mSPIKwnpw", "OlK4Cl6Og6Y", "X2jNYdHCkEI", "bjm8Fx1fkZ8", "RveC7fPRX18", "15dfvJO6koY", "k99rDwvXmXM",
-      "PM1h-keZk4E", "4iuw5pRPUWw", "D1uteeMC9As", "pNYHgrbCHag", "tgXFTJZxoLA", "tn967iE1pn8"
-    ].map((id, i) => [i + 1 + "-qism", id]))
-  },
-  {
     id: "nagatoro",
     title: "Don't Toy with Me, Miss Nagatoro",
     alt: "Не издевайся надо мной, Нагаторо",
@@ -764,58 +629,6 @@ window.MOVIES = [
     note: "Rasmiy kanalda bepul faqat 1-qism",
     added: "2026-12-09",
     episodes: eps([["1-qism", "S1844jEFWz0"]])
-  },
-  {
-    id: "ancient-magus-bride",
-    title: "The Ancient Magus' Bride",
-    alt: "Невеста чародея",
-    type: "anime", format: "Serial",
-    year: 2017, season: "kuz", status: "finished", total: 24,
-    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Wit Studio",
-    genres: ["Fantastika", "Drama", "Romantika", "Mistika"],
-    desc: "Hayotdan umidini uzgan yolg'iz qiz Chise kim oshdi savdosida sotiladi. Uni boshi hayvonnikiga o'xshash sirli sehrgar Elias sotib oladi va shogirdi hamda bo'lajak kelini qiladi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-09",
-    episodes: eps([["1-qism", "ZVV-dR_RpYw"]])
-  },
-  {
-    id: "salaryman-club",
-    title: "Salaryman's Club",
-    alt: "Клуб белых воротничков",
-    type: "anime", format: "Serial",
-    year: 2022, season: "bahor", status: "finished", total: 12,
-    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Liden Films",
-    genres: ["Sport", "Drama", "Komediya"],
-    desc: "Omadsizlikdan keyin badmintonchi Mikoto oddiy ofis xodimi bo'lib ishga kiradi. Yangi kompaniyada u korporativ badminton jamoasiga qo'shiladi va o'yinga bo'lgan muhabbatini qayta topadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-09",
-    episodes: eps([["1-qism", "HQTTo-_JTtI"]])
-  },
-  {
-    id: "girlfriend-girlfriend",
-    title: "Girlfriend, Girlfriend",
-    alt: "Мои девушки",
-    type: "anime", format: "Serial",
-    year: 2021, season: "yoz", status: "finished", total: 12,
-    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Tezuka Productions",
-    genres: ["Komediya", "Romantika", "Maktab"],
-    desc: "Naoya nihoyat bolalikdagi dugonasi Saki bilan uchrasha boshlaydi. Ammo ertasiga unga boshqa qiz sevgi izhor qiladi — va Naoya ikkalasi bilan birga bo'lishni taklif qilib, kulgili vaziyatga tushadi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-09",
-    episodes: eps([["1-qism", "4lL3cwLBnE4"]])
-  },
-  {
-    id: "aquatope",
-    title: "The Aquatope on White Sand",
-    alt: "Акватоп на белом песке",
-    type: "anime", format: "Serial",
-    year: 2021, season: "yoz", status: "finished", total: 24,
-    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "P.A. Works",
-    genres: ["Drama", "Kundalik hayot"],
-    desc: "Ishsiz qolgan sobiq aydol Fuuka Okinavaga keladi va yopilish arafasidagi kichik akvariumda ishlovchi qiz Kukuru bilan tanishadi. Ikkovi birgalikda akvariumni saqlab qolishga harakat qiladi.",
-    note: "Rasmiy kanalda bepul faqat 1-qism",
-    added: "2026-12-09",
-    episodes: eps([["1-qism", "8EZoi3AqVqg"]])
   },
 
   /* ----- Rus multfilmlari ----- */
