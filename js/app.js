@@ -460,7 +460,7 @@
       toast(on ? "Sevimlilarga qo'shildi ♥" : "Sevimlilardan olib tashlandi");
     });
 
-    const source = ep ? Object.assign({ poster: m.poster }, ep, { id: epKey(m, n) }) : m;
+    const source = ep ? Object.assign({ poster: m.poster, cc: m.cc }, ep, { id: epKey(m, n) }) : m;
     player = window.AnimeFanPlayer.create(document.getElementById("playerBox"), source);
     window.scrollTo(0, 0);
   }

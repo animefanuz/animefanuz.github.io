@@ -90,7 +90,10 @@
       yt = new YT.Player(root.querySelector(".yt-frame"), {
         host: "https://www.youtube-nocookie.com",
         videoId: id,
-        playerVars: { rel: 0, playsinline: 1, modestbranding: 1, autoplay: opts.autoplay ? 1 : 0, start: saved > 5 ? Math.floor(saved) : 0 },
+        playerVars: Object.assign(
+          { rel: 0, playsinline: 1, modestbranding: 1, autoplay: opts.autoplay ? 1 : 0, start: saved > 5 ? Math.floor(saved) : 0 },
+          movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc, hl: movie.cc } : {} // subtitr tilini avtomatik yoqish
+        ),
         events: {
           onReady: (e) => e.target.setPlaybackRate(store.get("animefan.speed", 1)),
           onPlaybackRateChange: (e) => store.set("animefan.speed", e.data),

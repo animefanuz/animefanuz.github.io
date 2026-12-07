@@ -46,24 +46,51 @@ window.MOVIES = [
     episodes: [{ title: "1-qism", youtube: ytLink("DEqkukrLRYQ") }]
   },
   {
-    id: "pokemon",
-    title: "Pokémon",
-    alt: "Покемон",
+    id: "pokemon-advanced",
+    title: "Pokémon: Advanced",
+    alt: "Покемон: Продвинутое поколение",
     type: "anime", format: "Serial",
-    year: 1997, season: "bahor", status: "ongoing",
+    year: 2002, season: "kuz", status: "finished",
     age: "6+", lang: "Rus tilida", studio: "OLM",
     genres: ["Sarguzasht", "Komediya", "Fantastika", "Bolalar"],
-    desc: "Yosh murabbiylar pokemonlarni tutib, ular bilan do'stlashadi va eng kuchli murabbiy bo'lish uchun sayohatga chiqadi. Butun dunyo bolalari sevgan sarguzasht.",
+    desc: "Esh Hoenn mintaqasiga yo'l oladi va yangi do'stlari — May, Maks va Brok bilan birga yangi pokemonlarni uchratadi, sport zallarida jang qiladi. Pokémon'ning 6–9-mavsumlari.",
     note: "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi",
     featured: true, added: "2026-12-07",
     episodes: [
-      { title: "6-fasl, 1-qism", youtube: ytLink("zwDm6zeCw9w") },
-      { title: "6-fasl, 2-qism", youtube: ytLink("zdO7loiXnJc") },
-      { title: "7-fasl, 1-qism", youtube: ytLink("2pfoBYZuqNQ") },
-      { title: "10-fasl, 1-qism", youtube: ytLink("iPxSEVCvLLE") },
-      { title: "11-fasl, 1-qism", youtube: ytLink("oV5q1W-jrkg") },
-      { title: "11-fasl, 44-qism", youtube: ytLink("dVptaGMFzVc") }
-    ]
+      ["6", "1", "zwDm6zeCw9w"], ["6", "2", "zdO7loiXnJc"], ["6", "4", "vr9r0_a_yFw"], ["6", "5", "YoEv8luV1JI"],
+      ["6", "12", "A11zz84OqWs"], ["6", "13", "lSXSbLi8KaI"], ["6", "22", "ULunh5gdl-8"], ["6", "30", "3ck-vtkfMU8"],
+      ["6", "37", "3LSWaU0Dzzg"], ["6", "38", "zggdwm9Vaqc"], ["6", "39", "zNbfIedhwbs"],
+      ["7", "1", "2pfoBYZuqNQ"], ["7", "10", "2VWgxqYZBsQ"], ["7", "11", "l8-iTLbvdPw"], ["7", "13", "76uXWax_zXI"],
+      ["7", "18", "shvDwmo3BGc"], ["7", "23", "9UycZ16xXq4"], ["7", "27", "rQFcpOZtK44"], ["7", "35", "Ml6QKFp0DvA"],
+      ["7", "48", "DMcsIpB14P4"],
+      ["8", "1", "gP1uHA39ksc"], ["8", "4", "3VLIapc3EHY"], ["8", "12", "jmc_ECxRw0g"], ["8", "13", "WDXyUZwoNf0"],
+      ["8", "21", "DZ9B04aWBsw"], ["8", "29", "aCVJPxVJmIo"], ["8", "34", "Uoy7eA9HYL4"], ["8", "36", "9zH0hV_eSmk"],
+      ["8", "37", "rJ-08x9gpIc"], ["8", "38", "cJjHFetMqn8"], ["8", "40", "6kZ6MqbfAP4"], ["8", "43", "RR0v4WO0ZGg"],
+      ["9", "1", "qXWhloLj2bM"], ["9", "7", "6mnFIdUFW8s"], ["9", "9", "PdI6KA1s60Y"], ["9", "12", "o1RGpdIuC4g"],
+      ["9", "18", "sHJnAa9KpBI"], ["9", "19", "go3Iq-uDH2I"], ["9", "20", "GfKyRqTx3EQ"], ["9", "30", "aUOQlOTO_pM"],
+      ["9", "34", "hhtshMGiLHM"], ["9", "41", "YMFSudkUOC4"]
+    ].map(([s, e, id]) => ({ title: s + "-mavsum, " + e + "-qism", youtube: ytLink(id) }))
+  },
+  {
+    id: "pokemon-diamond-pearl",
+    title: "Pokémon: Diamond and Pearl",
+    alt: "Покемон: Алмаз и Жемчуг",
+    type: "anime", format: "Serial",
+    year: 2006, season: "kuz", status: "finished",
+    age: "6+", lang: "Rus tilida", studio: "OLM",
+    genres: ["Sarguzasht", "Komediya", "Fantastika", "Bolalar"],
+    desc: "Esh Sinnoh mintaqasida yosh koordinator Dovn bilan tanishadi. Ular Brok bilan birga yangi musobaqalarda qatnashib, Raketa jamoasining hiyla-nayranglariga qarshi kurashadi. Pokémon'ning 10–11-mavsumlari.",
+    note: "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi",
+    added: "2026-12-08",
+    episodes: [
+      ["10", "1", "iPxSEVCvLLE"], ["10", "5", "avm4LtW5oGM"], ["10", "10", "MPJJDakkELM"], ["10", "12", "qHY8xKypgnc"],
+      ["10", "13", "W3HdbKEaPi8"], ["10", "27", "pOmYPJCcfRM"], ["10", "29", "pymxpFKNXOM"], ["10", "36", "g6Sw9ZqjFtU"],
+      ["10", "37", "ykb-X-ZKoow"], ["10", "38", "uojbAJ_1pWc"], ["10", "40", "rwlFHdTPi6w"],
+      ["11", "1", "oV5q1W-jrkg"], ["11", "2", "rxxfFhorkfM"], ["11", "3", "NZxRjlxoQVI"], ["11", "9", "WZN2SlCFZjg"],
+      ["11", "10", "c6kqy_0wnEg"], ["11", "11", "a7ahgooKun8"], ["11", "12", "zeB_Q0n5EXE"], ["11", "13", "6d1JfNLO5WI"],
+      ["11", "16", "G0fN3fRdNBs"], ["11", "20", "WSmk2pAZHtw"], ["11", "31", "6QyPTbqd5Xk"], ["11", "39", "mvDujyJ-XHc"],
+      ["11", "40", "cxISewZxMN4"], ["11", "42", "AMlq2BfHGoI"], ["11", "43", "5255YJFufIs"], ["11", "44", "dVptaGMFzVc"]
+    ].map(([s, e, id]) => ({ title: s + "-mavsum, " + e + "-qism", youtube: ytLink(id) }))
   },
   {
     id: "dr-stone",
@@ -144,6 +171,112 @@ window.MOVIES = [
     episodes: [{ title: "1-qism", youtube: ytLink("A37V3dNXGG4") }]
   },
 
+  {
+    id: "fena-pirate-princess",
+    title: "Fena: Pirate Princess",
+    alt: "Фена: Принцесса пиратов",
+    type: "anime", format: "Serial",
+    year: 2021, season: "yoz", status: "finished", total: 12,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Production I.G",
+    genres: ["Sarguzasht", "Fantastika", "Tarixiy"],
+    desc: "XVIII asr. Kemasi halokatga uchragan qiz Fena orolda ulg'ayadi va o'tmishi haqidagi sirni ochish uchun qaroqchilar bilan dengizga chiqadi.",
+    note: "Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("b-8miQP75So") }]
+  },
+  {
+    id: "toji-no-miko",
+    title: "Katana Maidens: Toji no Miko",
+    alt: "Жрицы-мечницы",
+    type: "anime", format: "Serial",
+    year: 2018, season: "qish", status: "finished", total: 24,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Studio Gokumi",
+    genres: ["Jangari", "Fantastika", "Maktab"],
+    desc: "Qadimdan qilich ko'targan qiz-kohinlar odamlar dunyosiga yovuz ruhlarni qo'ymaydi. Musobaqa kuni bir qiz kutilmaganda qilichini tashkilot rahbariga qarshi ko'taradi.",
+    note: "Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("AVo_nIcuTVw") }]
+  },
+  {
+    id: "holmes-of-kyoto",
+    title: "Holmes of Kyoto",
+    alt: "Холмс из Киото",
+    type: "anime", format: "Serial",
+    year: 2018, season: "yoz", status: "finished", total: 12,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Seven Arcs",
+    genres: ["Detektiv", "Kundalik hayot", "Mistika"],
+    desc: "Kiotodagi antikvar do'konida ishlaydigan o'tkir ko'zli yigit Kiyotaka mijozlarning buyumlari ortidagi sirlarni Sherlok Xolms kabi yechadi.",
+    note: "Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("5k2lK_psW3Q") }]
+  },
+  {
+    id: "how-to-keep-a-mummy",
+    title: "How to Keep a Mummy",
+    alt: "Руководство по воспитанию мумии",
+    type: "anime", format: "Serial",
+    year: 2018, season: "qish", status: "finished", total: 12,
+    age: "6+", lang: "Yaponcha, rus subtitrli", studio: "8bit",
+    genres: ["Komediya", "Kundalik hayot", "Fantastika"],
+    desc: "Maktab o'quvchisi Sora otasidan sovg'a sifatida kaftdek keladigan jajji mumiyani oladi. Ular orasida beg'ubor va kulgili do'stlik boshlanadi.",
+    note: "Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("tS09AmLPyoE") }]
+  },
+  {
+    id: "island",
+    title: "Island",
+    alt: "Остров",
+    type: "anime", format: "Serial",
+    year: 2018, season: "yoz", status: "finished", total: 12,
+    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "feel.",
+    genres: ["Mistika", "Romantika", "Drama"],
+    desc: "Materikdan uzilib qolgan Urashima oroliga xotirasini yo'qotgan, o'zini kelajakdan kelgan deb ataydigan yigit kelib qoladi.",
+    note: "Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("B9yfTUE_sQs") }]
+  },
+  {
+    id: "muv-luv-alternative",
+    title: "Muv-Luv Alternative",
+    alt: "Мав-Лав Альтернатива",
+    type: "anime", format: "Serial",
+    year: 2021, season: "kuz", status: "finished", total: 12,
+    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Yumeta Company, Graphinica",
+    genres: ["Ilmiy-fantastika", "Mexa", "Jangari", "Drama"],
+    desc: "Insoniyat o'zga sayyoralik BETA maxluqlariga qarshi omon qolish urushini olib bormoqda. Yosh uchuvchilar ulkan jangovar robotlarda frontga chiqadi.",
+    note: "Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("1E6sPOUEbYI") }]
+  },
+  {
+    id: "junji-ito-collection",
+    title: "Junji Ito Collection",
+    alt: "Коллекция Дзюндзи Ито",
+    type: "anime", format: "Serial",
+    year: 2018, season: "qish", status: "finished", total: 12,
+    age: "18+", lang: "Yaponcha, rus subtitrli", studio: "Studio Deen",
+    genres: ["Dahshat", "Mistika", "Psixologik"],
+    desc: "Mashhur dahshat mangalari muallifi Junji Itoning qisqa hikoyalari asosidagi qo'rqinchli voqealar to'plami. Yuragi zaiflar uchun emas!",
+    note: "Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("AZNJLYnq73Y") }]
+  },
+  {
+    id: "gundam-iron-blooded-orphans",
+    title: "Mobile Suit Gundam: Iron-Blooded Orphans",
+    alt: "Мобильный воин Гандам: Железнокровные сироты",
+    type: "anime", format: "Serial",
+    year: 2015, season: "kuz", status: "finished", total: 50,
+    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Sunrise",
+    cc: "ru",
+    genres: ["Mexa", "Jangari", "Ilmiy-fantastika", "Drama"],
+    desc: "Marsdagi yetim bolalar yollanma askar sifatida ishlaydi. Bir kuni ular qadimiy jangovar robot — Gundam Barbatos yordamida o'z taqdirlarini o'zgartirishga qaror qiladi.",
+    note: "Rasmiy kanalda bepul faqat 1-qism. Rus subtitrlari avtomatik yoqiladi",
+    added: "2026-12-08",
+    episodes: [{ title: "1-qism", youtube: ytLink("QurnL3bCllY") }]
+  },
+
   /* ===================== MULTFILMLAR ===================== */
   {
     id: "masha-i-medved",
@@ -171,9 +304,9 @@ window.MOVIES = [
     desc: "Dumaloq va quvnoq qahramonlar — Krosh, Yojik, Nyusha va boshqalar do'stlik, mehr va dunyo haqida ko'p narsalarni o'rganadi.",
     added: "2026-12-07",
     episodes: [
-      { title: "1-fasl (to'liq)", youtube: ytLink("6U6_5G7FPew") },
-      { title: "2-fasl (to'liq)", youtube: ytLink("N1-_EAxsGvA") },
-      { title: "4-fasl (to'liq)", youtube: ytLink("Lu0pj1L6mL8") }
+      { title: "1-mavsum (to'liq)", youtube: ytLink("6U6_5G7FPew") },
+      { title: "2-mavsum (to'liq)", youtube: ytLink("N1-_EAxsGvA") },
+      { title: "4-mavsum (to'liq)", youtube: ytLink("Lu0pj1L6mL8") }
     ]
   },
   {
