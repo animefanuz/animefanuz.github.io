@@ -54,58 +54,204 @@
 
   const YT_ERRORS = { 2: "p.err2", 5: "p.err5", 100: "p.err100", 101: "p.err101", 150: "p.err101", 153: "p.err153" };
 
+  /*
+    YouTube videolari uchun pleyer.
+    - Video boshlanishidan oldin: o'zimizning muqova (video rasmi) va o'zimizning "Ko'rish" tugmasi.
+      YouTube pleyeri faqat tugma bosilgandan keyin yuklanadi (sahifa ham tezroq ochiladi).
+    - Video ostida: o'zimizning boshqaruv paneli (pauza, ±10 soniya, vaqt chizig'i, ovoz, tezlik, to'liq ekran).
+      YouTube'ning o'z tugmalari rasmiy "controls: 0" sozlamasi bilan o'chirilgan.
+    - DIQQAT: video ijro etilayotganda YouTube o'zi ko'rsatadigan narsalarni (nomi, kanal, logotip)
+      ustidan yopish YouTube qoidalariga zid — buni qilsak, YouTube saytdagi videolarni bloklashi mumkin.
+  */
   function createYouTube(container, movie, opts) {
     const id = ytId(movie.youtube);
+    const cover = id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : "";
+    const coverFb = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
     container.innerHTML = `
-      <div class="player yt">
-        <div class="yt-frame"></div>
-        <div class="yt-msg" hidden></div>
+      <div class="player yt" tabindex="-1">
+        <div class="yt-stage">
+          <div class="yt-frame"></div>
+          <button type="button" class="yt-cover" aria-label="${L("p.play")}">
+            ${cover ? `<img src="${cover}" data-fb="${coverFb}" alt="" onerror="retryImg(this)">` : ""}
+            ${opts.title ? `<span class="yt-cover-title">${String(opts.title).replace(/[<>&"]/g, "")}</span>` : ""}
+            <span class="yt-cover-play">${ICON.play.replace("<svg", '<svg width="40" height="40" fill="#fff"')}</span>
+          </button>
+          <div class="yt-msg" hidden></div>
+        </div>
+        <div class="yt-controls">
+          <div class="p-bar"><div class="p-buf"></div><div class="p-prog"></div><div class="p-hover-time"></div></div>
+          <div class="p-row">
+            <button type="button" class="p-btn" data-act="play" title="${L("p.play")}">${ICON.play}</button>
+            <button type="button" class="p-btn" data-act="back" title="${L("p.back")}">${ICON.back}</button>
+            <button type="button" class="p-btn" data-act="fwd" title="${L("p.fwd")}">${ICON.fwd}</button>
+            <button type="button" class="p-btn" data-act="mute" title="${L("p.mute")}">${ICON.vol}</button>
+            <input class="p-vol" type="range" min="0" max="100" step="5" aria-label="${L("p.volume")}">
+            <span class="p-time">0:00 / 0:00</span>
+            <span class="p-spacer"></span>
+            <button type="button" class="p-chip" data-act="speed" title="${L("p.speed")}">1x</button>
+            <button type="button" class="p-btn" data-act="fs" title="${L("p.fs")}">${ICON.fs}</button>
+          </div>
+        </div>
       </div>`;
     const root = container.querySelector(".player");
-    const msg = root.querySelector(".yt-msg");
+    const $ = (s) => root.querySelector(s);
+    const msg = $(".yt-msg"), coverBtn = $(".yt-cover");
+    const btnPlay = $('[data-act="play"]'), btnMute = $('[data-act="mute"]'), btnFs = $('[data-act="fs"]'), chipSpeed = $('[data-act="speed"]');
+    const bar = $(".p-bar"), prog = $(".p-prog"), buf = $(".p-buf"), hoverT = $(".p-hover-time"), timeEl = $(".p-time"), vol = $(".p-vol");
     const posKey = "animefan.pos." + movie.id, pctKey = "animefan.pct." + movie.id;
-    let yt = null, timer = null, destroyed = false;
+    let yt = null, ready = false, timer = null, tick = null, destroyed = false, started = false;
+    let speed = store.get("animefan.speed", 1);
+    vol.value = store.get("animefan.volume", 100);
+    chipSpeed.textContent = speed + "x";
 
     const save = () => {
-      if (!yt || !yt.getCurrentTime) return;
+      if (!ready || !yt.getCurrentTime) return;
       const t = yt.getCurrentTime(), d = yt.getDuration();
       if (t > 0) { store.set(posKey, t); if (d) store.set(pctKey, t / d); }
     };
     const fail = (text) => {
       msg.hidden = false;
+      coverBtn.hidden = true;
       msg.innerHTML = `<p>${text}</p><a class="btn btn-primary" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${L("p.openSource")}</a>`;
+    };
+    const isPlaying = () => ready && yt.getPlayerState() === YT.PlayerState.PLAYING;
+    const drawPlay = () => {
+      const on = isPlaying();
+      btnPlay.innerHTML = on ? ICON.pause : ICON.play;
+      btnPlay.setAttribute("aria-pressed", String(on));
+      root.classList.toggle("playing", on);
+    };
+    const drawVol = () => {
+      const muted = ready && yt.isMuted();
+      btnMute.innerHTML = muted || +vol.value === 0 ? ICON.mute : ICON.vol;
+    };
+    const drawTime = () => {
+      if (!ready) return;
+      const t = yt.getCurrentTime() || 0, d = yt.getDuration() || 0;
+      prog.style.width = d ? (t / d) * 100 + "%" : "0";
+      buf.style.width = (yt.getVideoLoadedFraction() || 0) * 100 + "%";
+      timeEl.textContent = fmt(t) + " / " + fmt(d);
     };
 
     if (!id) { fail(L(YT_ERRORS[2])); return { destroy() {} }; }
 
     const saved = store.get(posKey, 0);
-    loadYT().then(() => {
-      if (destroyed) return;
-      yt = new YT.Player(root.querySelector(".yt-frame"), {
-        host: "https://www.youtube-nocookie.com",
-        videoId: id,
-        playerVars: Object.assign(
-          { rel: 0, playsinline: 1, modestbranding: 1, autoplay: opts.autoplay ? 1 : 0, start: saved > 5 ? Math.floor(saved) : 0,
-            hl: (window.AF_I18N && window.AF_I18N.lang) || "uz" },
-          movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc } : {} // subtitr tilini avtomatik yoqish
-        ),
-        events: {
-          onReady: (e) => e.target.setPlaybackRate(store.get("animefan.speed", 1)),
-          onPlaybackRateChange: (e) => store.set("animefan.speed", e.data),
-          onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) { store.set(posKey, 0); store.set(pctKey, 1); if (opts.onEnded) opts.onEnded(); }
-            else if (e.data === YT.PlayerState.PAUSED) save();
-          },
-          onError: (e) => fail(L(YT_ERRORS[e.data] || "p.loadFail"))
-        }
+    function start() {
+      if (started) return;
+      started = true;
+      root.classList.add("started");
+      loadYT().then(() => {
+        if (destroyed) return;
+        yt = new YT.Player($(".yt-frame"), {
+          host: "https://www.youtube-nocookie.com",
+          videoId: id,
+          playerVars: Object.assign(
+            { rel: 0, playsinline: 1, controls: 0, fs: 0, iv_load_policy: 3, autoplay: 1, start: saved > 5 ? Math.floor(saved) : 0,
+              hl: (window.AF_I18N && window.AF_I18N.lang) || "uz" },
+            movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc } : {} // subtitr tilini avtomatik yoqish
+          ),
+          events: {
+            onReady: (e) => {
+              ready = true;
+              e.target.setPlaybackRate(speed);
+              e.target.setVolume(+vol.value);
+              e.target.playVideo();
+              drawPlay(); drawVol(); drawTime();
+            },
+            onPlaybackRateChange: (e) => { speed = e.data; store.set("animefan.speed", speed); chipSpeed.textContent = speed + "x"; },
+            onStateChange: (e) => {
+              drawPlay();
+              if (e.data === YT.PlayerState.PLAYING) coverBtn.hidden = true;
+              if (e.data === YT.PlayerState.ENDED) { store.set(posKey, 0); store.set(pctKey, 1); if (opts.onEnded) opts.onEnded(); }
+              else if (e.data === YT.PlayerState.PAUSED) save();
+            },
+            onError: (e) => fail(L(YT_ERRORS[e.data] || "p.loadFail"))
+          }
+        });
+        timer = setInterval(save, 3000);
+        tick = setInterval(drawTime, 250);
       });
-      timer = setInterval(save, 3000);
+    }
+
+    /* ---------- Bizning tugmalar ---------- */
+    const toggle = () => { if (!started) { start(); return; } if (!ready) return; isPlaying() ? yt.pauseVideo() : yt.playVideo(); };
+    const seekBy = (s) => { if (!ready) return; yt.seekTo(Math.max(0, (yt.getCurrentTime() || 0) + s), true); drawTime(); };
+    const isFs = () => (document.fullscreenElement || document.webkitFullscreenElement) === root || root.classList.contains("fake-fs");
+    function toggleFs() {
+      if (isFs()) {
+        if (root.classList.contains("fake-fs")) root.classList.remove("fake-fs");
+        else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else if (root.requestFullscreen) root.requestFullscreen().catch(() => root.classList.add("fake-fs"));
+      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+      else root.classList.add("fake-fs"); // iPhone: oddiy elementni to'liq ekranga ochib bo'lmaydi
+      setTimeout(() => { btnFs.innerHTML = isFs() ? ICON.fsExit : ICON.fs; }, 150);
+    }
+    const onFsChange = () => { btnFs.innerHTML = isFs() ? ICON.fsExit : ICON.fs; root.classList.toggle("fs", isFs()); };
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+
+    coverBtn.addEventListener("click", start);
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-act]");
+      if (!b) return;
+      const act = b.dataset.act;
+      if (act === "play") toggle();
+      else if (act === "back") seekBy(-10);
+      else if (act === "fwd") seekBy(10);
+      else if (act === "fs") toggleFs();
+      else if (act === "mute") {
+        if (!ready) return;
+        if (yt.isMuted() || +vol.value === 0) { yt.unMute(); if (+vol.value === 0) { vol.value = 50; yt.setVolume(50); } }
+        else yt.mute();
+        setTimeout(drawVol, 50);
+      } else if (act === "speed") {
+        const i = SPEEDS.indexOf(speed);
+        speed = SPEEDS[(i + 1) % SPEEDS.length];
+        chipSpeed.textContent = speed + "x";
+        store.set("animefan.speed", speed);
+        if (ready) yt.setPlaybackRate(speed);
+      }
     });
+    vol.addEventListener("input", () => {
+      store.set("animefan.volume", +vol.value);
+      if (!ready) return;
+      yt.setVolume(+vol.value);
+      if (+vol.value > 0 && yt.isMuted()) yt.unMute();
+      drawVol();
+    });
+
+    // Vaqt chizig'i: bosib yoki surib kerakli joyga o'tish
+    const ratioAt = (x) => { const r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
+    let dragging = false;
+    const seekTo = (x) => { if (!ready) return; const d = yt.getDuration() || 0; yt.seekTo(ratioAt(x) * d, true); prog.style.width = ratioAt(x) * 100 + "%"; };
+    bar.addEventListener("pointerdown", (e) => { dragging = true; bar.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+    bar.addEventListener("pointermove", (e) => {
+      const r = bar.getBoundingClientRect();
+      if (ready) { hoverT.textContent = fmt(ratioAt(e.clientX) * (yt.getDuration() || 0)); hoverT.style.left = (e.clientX - r.left) + "px"; }
+      if (dragging) seekTo(e.clientX);
+    });
+    bar.addEventListener("pointerup", () => { dragging = false; });
+
+    // Klaviatura: probel/K — pauza, ←/→ — 5 soniya, F — to'liq ekran, M — ovoz
+    root.addEventListener("keydown", (e) => {
+      if (/input|textarea/i.test(e.target.tagName) && e.target !== vol) return;
+      const k = e.key.toLowerCase();
+      if (k === " " || k === "k") { e.preventDefault(); toggle(); }
+      else if (k === "arrowleft") { e.preventDefault(); seekBy(-10); }
+      else if (k === "arrowright") { e.preventDefault(); seekBy(10); }
+      else if (k === "f") toggleFs();
+      else if (k === "m") btnMute.click();
+    });
+
+    if (opts.autoplay) start(); // keyingi qismga avtomatik o'tganda muqovasiz darhol boshlanadi
 
     return {
       destroy() {
         destroyed = true;
         clearInterval(timer);
+        clearInterval(tick);
+        document.removeEventListener("fullscreenchange", onFsChange);
+        document.removeEventListener("webkitfullscreenchange", onFsChange);
         save();
         if (yt && yt.destroy) yt.destroy();
       }

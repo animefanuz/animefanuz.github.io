@@ -1054,11 +1054,16 @@
     }
 
     const source = ep ? Object.assign({ poster: m.poster, cc: m.cc }, ep, { id: epKey(m, n) }) : m;
+    // Oldingi qism tugab, avtomatik shu qismga o'tilgan bo'lsa — muqovasiz darhol boshlanadi
+    const autoNow = window.__afAutoNext === m.id;
+    window.__afAutoNext = null;
     player = window.AnimeFanPlayer.create(document.getElementById("playerBox"), source, {
+      title: titleOf(m) + (many ? " — " + epTitle : ""),
+      autoplay: autoNow,
       onEnded: () => {
         if (!nextHref || !S.autonext) return;
         toast(t("w.nextSoon"));
-        setTimeout(() => { if (location.hash.includes("/watch/" + m.id)) location.hash = nextHref; }, 1800);
+        setTimeout(() => { if (location.hash.includes("/watch/" + m.id)) { window.__afAutoNext = m.id; location.hash = nextHref; } }, 1800);
       }
     });
     window.scrollTo(0, 0);

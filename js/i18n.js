@@ -360,6 +360,8 @@
     "Rus subtitrlari avtomatik yoqiladi": "Русские субтитры включаются автоматически",
     // eslatmalar
     "Rasmiy kanal hozircha faqat 1-qismni joylagan": "Официальный канал пока выложил только 1 серию",
+    "Rasmiy kanal hozircha faqat 1–2-qismlarni joylagan": "Официальный канал пока выложил только 1–2 серии",
+    "Rasmiy kanalda 1 va 3-mavsumlarning 1-qismi bor": "На официальном канале есть 1 серия 1 и 3 сезонов",
     "Cartoon Network Rossiya kanalida 4 ta qism bor": "На канале Cartoon Network Россия доступны 4 серии",
     "Rasmiy kanalda 1-mavsum qismlari bitta uzun videoda": "На официальном канале серии 1 сезона собраны в одном длинном видео",
     "Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "На официальном канале бесплатно только 1 серия (режиссёрская версия)",

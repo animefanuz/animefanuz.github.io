@@ -179,6 +179,121 @@ window.MOVIES = [
     ])
   },
 
+  {
+    id: "in-spectre",
+    title: "Yolg'on xulosalar",
+    alt: "Ложные выводы",
+    orig: "In/Spectre",
+    type: "anime", format: "Serial",
+    year: 2020, season: "qish", status: "finished", total: 12,
+    age: "12+", lang: "Rus tilida", studio: "Brain's Base",
+    genres: ["Mistika", "Romantika", "Komediya"],
+    desc: "Bolaligida yokaylar Kotokoni o'zlarining donolik ma'budasi qilib tanlashgan — endi u ruhlar va odamlar o'rtasidagi muammolarni hal qiladi. O'lmas yigit Kuroga oshiq bo'lgan Kotoko u bilan birga g'aroyib sirlarni mantiq yordamida yechadi.",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    added: "2026-12-11",
+    episodes: eps([["1-qism", "ctP7ZrUwd90"]])
+  },
+
+  /* ----- WAKANIM Rossiya rasmiy kanali (ruscha dublyaj) ----- */
+  {
+    id: "overlord-3",
+    title: "Hukmdor III",
+    alt: "Повелитель III",
+    orig: "Overlord III",
+    type: "anime", format: "Serial",
+    year: 2018, season: "yoz", status: "finished", total: 13,
+    age: "16+", lang: "Rus tilida", studio: "Madhouse",
+    genres: ["Fantastika", "Isekai", "Jangari"],
+    desc: "Mashhur onlayn o'yin yopilgan kechasi Momonga undan chiqolmay qoladi: u qudratli skelet-sehrgar qiyofasida haqiqatga aylangan o'yin dunyosida qoladi. Uchinchi mavsumda Ains Ul Goun o'zining Nazarik qal'asi uchun yangi yerlarni egallashga kirishadi.",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    added: "2026-12-11",
+    episodes: eps([["1-qism", "rthBScwx7jI"]])
+  },
+  {
+    id: "scarlet-nexus",
+    title: "Skarlet Neksus",
+    alt: "Скарлет Нексус",
+    orig: "SCARLET NEXUS",
+    type: "anime", format: "Serial",
+    year: 2021, season: "yoz", status: "finished", total: 26,
+    age: "16+", lang: "Rus tilida", studio: "Sunrise",
+    genres: ["Ilmiy-fantastika", "Jangari", "Drama"],
+    desc: "Kelajakdagi Yangi Ximuka shahriga osmondan «Boshqalar» deb ataluvchi dahshatli maxluqlar tushadi. Psixokinez qobiliyatiga ega yigit Yuito ularga qarshi kurashuvchi maxsus otryadga qo'shiladi va shaharning sirlarini ochadi.",
+    note: "Rasmiy kanal hozircha faqat 1–2-qismlarni joylagan",
+    added: "2026-12-11",
+    episodes: eps([["1-qism", "70DNsrImjx4"], ["2-qism", "80Gl0sWE6oE"]])
+  },
+  {
+    id: "date-a-live",
+    title: "Hayot bilan uchrashuv",
+    alt: "Рандеву с жизнью",
+    orig: "Date A Live",
+    type: "anime", format: "Serial",
+    year: 2013, season: "bahor", status: "finished", total: 12,
+    age: "16+", lang: "Rus tilida", studio: "AIC Plus+",
+    genres: ["Romantika", "Komediya", "Ilmiy-fantastika", "Jangari"],
+    desc: "Dunyoni «fazoviy yoriqlar» vayron qilmoqda — ularga boshqa olamdan kelgan sirli qizlar, Ruhlar sabab bo'ladi. Oddiy maktab o'quvchisi Shidoning ularni to'xtatish uchun bitta yo'li bor: Ruhni o'ziga oshiq qilish.",
+    note: "Rasmiy kanalda 1 va 3-mavsumlarning 1-qismi bor",
+    added: "2026-12-11",
+    episodes: eps([["1-mavsum, 1-qism", "OP2vFaxZ8RQ"], ["3-mavsum, 1-qism", "LQoZjjWJr8U"]])
+  },
+  {
+    id: "boogiepop",
+    title: "Bugipop va boshqalar",
+    alt: "Бугипоп и другие",
+    orig: "Boogiepop and Others",
+    type: "anime", format: "Serial",
+    year: 2019, season: "qish", status: "finished", total: 18,
+    age: "16+", lang: "Rus tilida", studio: "Madhouse",
+    genres: ["Mistika", "Psixologik", "Maktab"],
+    desc: "Shahar maktablarida o'quvchilar birin-ketin g'oyib bo'lmoqda. Mish-mishlarga ko'ra, buning ortida o'lim farishtasi — Bugipop turibdi. Sirli voqealar bir nechta o'quvchining nigohi orqali asta-sekin ochiladi.",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    added: "2026-12-11",
+    episodes: eps([["1-qism", "g0sSowRKex0"]])
+  },
+  {
+    id: "asuka-spec-ops",
+    title: "Asuka: maxsus topshiriqlar sehrgari",
+    alt: "Аска: Волшебница специального назначения",
+    orig: "Magical Girl Spec-Ops Asuka",
+    type: "anime", format: "Serial",
+    year: 2019, season: "qish", status: "finished", total: 12,
+    age: "18+", lang: "Rus tilida", studio: "LIDENFILMS",
+    genres: ["Jangari", "Fantastika", "Drama"],
+    desc: "Sehrgar qizlar yovuz kuchlar bilan urushda g'alaba qozonib, oddiy hayotga qaytishdi. Ammo Asuka uchun urush tugamagan: dunyoda yangi xavf paydo bo'lgach, u yana jangga chiqishga majbur bo'ladi. Shafqatsiz sahnalar bor.",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    added: "2026-12-11",
+    episodes: eps([["1-qism", "qZHf2cry-WU"]])
+  },
+  {
+    id: "kings-game",
+    title: "Qirol o'yini",
+    alt: "Королевская игра",
+    orig: "King's Game: The Animation",
+    type: "anime", format: "Serial",
+    year: 2017, season: "kuz", status: "finished", total: 12,
+    age: "18+", lang: "Rus tilida", studio: "Seven",
+    genres: ["Dahshat", "Mistika", "Psixologik", "Maktab"],
+    desc: "Bir kuni butun sinfga sirli «Qirol»dan xabar keladi: uning buyrug'ini bajarmagan o'quvchi jazolanadi. Bir paytlar bu o'limli o'yindan omon qolgan Nobuaki yangi sinfdoshlarini qutqarishga urinadi.",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    added: "2026-12-11",
+    episodes: eps([["1-qism", "ACqs752Q5KU"]])
+  },
+  {
+    id: "hakumei-mikochi",
+    title: "Xakumey va Mikochi",
+    alt: "Хакумэй и Микоти",
+    orig: "Hakumei and Mikochi",
+    type: "anime", format: "Serial",
+    year: 2018, season: "qish", status: "finished", total: 12,
+    age: "6+", lang: "Rus tilida", studio: "Lerche",
+    genres: ["Kundalik hayot", "Fantastika", "Komediya"],
+    desc: "Kaftdek keladigan ikki qizcha — sho'x Xakumey va mehribon Mikochi o'rmondagi daraxt kovagida yashaydi. Kichkina odamchalar, gapiradigan hayvonlar va har kungi iliq sarguzashtlar haqidagi osoyishta anime.",
+    note: "Rasmiy kanal hozircha faqat 1-qismni joylagan",
+    added: "2026-12-11",
+    episodes: eps([["1-qism", "Tfl1ra-9fus"]])
+  },
+
   /* ===================== MULTFILM VA KINO (faqat eng mashhurlari) ===================== */
   {
     id: "masha-i-medved",
