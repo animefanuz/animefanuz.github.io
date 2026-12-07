@@ -176,7 +176,7 @@
         ${pct > 0.01 && pct < 0.98 ? `<div class="progress-mini"><i style="width:${pct * 100}%"></i></div>` : ""}
         <div class="card-body">
           <div class="card-title" title="${esc(m.title)}">${esc(m.title)}</div>
-          <div class="card-sub">${m.year || ""}${m.season ? " " + SEASONS[m.season].toLowerCase() : ""} · ${esc(m.genres.slice(0, 2).join(", "))}</div>
+          <div class="card-sub">${[m.year ? m.year + (m.season ? " " + SEASONS[m.season].toLowerCase() : "") : "", esc(m.genres.slice(0, 2).join(", "))].filter(Boolean).join(" · ")}</div>
         </div>
       </a>`;
   }

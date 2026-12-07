@@ -326,6 +326,131 @@ window.MOVIES = [
     ]
   },
 
+  /* ----- O'zbek multfilmlari ----- */
+  {
+    id: "pomidor-doppi",
+    title: "Pomidor Do'ppi",
+    type: "multfilm", format: "Serial",
+    status: "ongoing",
+    age: "0+", lang: "O'zbek tilida",
+    genres: ["Komediya", "Bolalar"],
+    desc: "Quvnoq pomidorcha Do'ppi va uning do'stlari haqidagi o'zbek multserali. Har bir qismda kulgili voqealar va foydali saboqlar.",
+    featured: true, added: "2026-12-08",
+    episodes: [
+      { title: "1–44-qismlar (to'plam)", youtube: ytLink("fw5zaXKruGk") },
+      { title: "Barcha qismlar (mega to'plam)", youtube: ytLink("rCwjrgBZl8w") },
+      { title: "Buvisi (to'plam)", youtube: ytLink("p7dQG-HwyQE") },
+      { title: "Futbol ishqibozi (to'plam)", youtube: ytLink("R2r95T6wHW8") },
+      { title: "50-qism: Kaktus", youtube: ytLink("Ojp4v9bf3Lw") }
+    ]
+  },
+  {
+    id: "uzbek-multfilmlari",
+    title: "O'zbek multfilmlari to'plami",
+    type: "multfilm", format: "Serial",
+    age: "0+", lang: "O'zbek tilida",
+    genres: ["Ertak", "Bolalar"],
+    desc: "Bolalikdan tanish o'zbek multfilmlari: oq toychoq, qaysar jo'ja va boshqa qahramonlar haqida ibratli hikoyalar.",
+    added: "2026-12-08",
+    episodes: [
+      { title: "Oq toychoq", youtube: ytLink("1mYTu6VLRvU") },
+      { title: "Qaysar jo'ja", youtube: ytLink("V1dcj0gDv6I") },
+      { title: "Bo'ynoq", youtube: ytLink("9OYuO_qJkQ8") }
+    ]
+  },
+  {
+    id: "onajon-ertaklari",
+    title: "Onajon ertaklari",
+    type: "multfilm", format: "Serial",
+    year: 2026, status: "ongoing",
+    age: "0+", lang: "O'zbek tilida",
+    genres: ["Ertak", "Bolalar"],
+    desc: "O'zbek xalq ertaklari va mashhur jahon ertaklari asosidagi yangi o'zbekcha multfilmlar.",
+    added: "2026-12-08",
+    episodes: [
+      { title: "Zumrad va Qimmat", youtube: ytLink("GAHSwt0_5J8") },
+      { title: "Echki va yetti uloqcha", youtube: ytLink("ztpXSw143os") },
+      { title: "Irkit o'rdakcha", youtube: ytLink("ZUgVty3lvCU") },
+      { title: "Qizil qalpoqcha", youtube: ytLink("T2EVVVCa1SE") }
+    ]
+  },
+
+  /* ----- Rus multfilmlari ----- */
+  {
+    id: "tri-bogatyrya",
+    title: "Uch bahodir",
+    alt: "Три богатыря",
+    type: "multfilm", format: "Film",
+    year: 2010,
+    age: "6+", lang: "Rus tilida", studio: "Melnitsa",
+    genres: ["Komediya", "Sarguzasht", "Oilaviy"],
+    desc: "Rus ertaklaridagi uch bahodir — Ilya Muromets, Dobrinya Nikitich, Alyosha Popovich — va ayyor so'zlovchi ot Yuliyning sarguzashtlari. «Melnitsa» studiyasining to'liq metrajli multfilmlari.",
+    featured: true, added: "2026-12-08",
+    episodes: [
+      { title: "Shamaxa malikasi (2010)", youtube: ytLink("jEQvhO3QCDg") },
+      { title: "Uzoq qirg'oqlarda (2012)", youtube: ytLink("Lub8x-mMjyQ") },
+      { title: "Ot bilan yurish (2014)", youtube: ytLink("yYKW1DOsDE0") },
+      { title: "Misr malikasi (2017)", youtube: ytLink("yfNbyy55vXg") }
+    ]
+  },
+  {
+    id: "barboskiny",
+    title: "Barboskinlar",
+    alt: "Барбоскины",
+    type: "multfilm", format: "Serial",
+    year: 2011, status: "ongoing",
+    age: "0+", lang: "Rus tilida", studio: "Melnitsa",
+    genres: ["Komediya", "Oilaviy", "Bolalar"],
+    desc: "Besh nafar kuchukcha — aka-uka va opa-singillar — oilasidagi kundalik kulgili voqealar.",
+    added: "2026-12-08",
+    episodes: [
+      { title: "Xuddi kinodagidek (to'plam)", youtube: ytLink("yuyRX2sw3Ew") }
+    ]
+  },
+  {
+    id: "fiksiki",
+    title: "Fiksiklar",
+    alt: "Фиксики",
+    type: "multfilm", format: "Serial",
+    year: 2010, status: "ongoing",
+    age: "0+", lang: "Rus tilida", studio: "Aeroplan",
+    genres: ["Ta'limiy", "Bolalar", "Komediya"],
+    desc: "Texnika ichida yashaydigan jajji ustalar — fiksiklar — bola Dim Dimich bilan birga asboblar qanday ishlashini qiziqarli tarzda tushuntiradi.",
+    added: "2026-12-08",
+    episodes: [
+      { title: "Oshxonada (to'plam)", youtube: ytLink("vfXd-FOVE_Q") },
+      { title: "Sarguzasht qismlari (to'plam)", youtube: ytLink("vVQXkBDbG1E") },
+      { title: "4-mavsum (to'liq)", youtube: ytLink("MeA5ak-EYew") },
+      { title: "5-mavsum (to'liq)", youtube: ytLink("haW0yg4Fnq8") }
+    ]
+  },
+  {
+    id: "nu-pogodi-kanikuly",
+    title: "Nu, pogodi! Ta'til",
+    alt: "Ну, погоди! Каникулы",
+    type: "multfilm", format: "Serial",
+    year: 2021,
+    age: "0+", lang: "Rus tilida", studio: "Soyuzmultfilm",
+    genres: ["Komediya", "Bolalar"],
+    desc: "Bo'ri va Quyonning yangi quvlashmachoqlari — mashhur sovet multfilmining yozgi ta'tilda kechadigan davomi.",
+    added: "2026-12-08",
+    episodes: [
+      { title: "27–52-qismlar", youtube: ytLink("SxRLPgzxuHg") },
+      { title: "Yangi yil to'plami", youtube: ytLink("lG70cKe4Syg") }
+    ]
+  },
+  {
+    id: "cheburashka",
+    title: "Cheburashka",
+    alt: "Чебурашка",
+    type: "multfilm", format: "Serial",
+    age: "0+", lang: "Rus tilida", studio: "Soyuzmultfilm",
+    genres: ["Bolalar", "Oilaviy", "Komediya"],
+    desc: "Hammaning sevimli qahramoni Cheburashka va uning do'stlari haqidagi «Soyuzmultfilm»ning yangi seriali.",
+    added: "2026-12-08",
+    episodes: [{ title: "1–10-qismlar", youtube: ytLink("BgKYc4_REE8") }]
+  },
+
   /* ===================== KINOLAR ===================== */
   {
     id: "ironiya-sudby",
@@ -391,5 +516,202 @@ window.MOVIES = [
     desc: "Otasidan erta ayrilgan Bo'ri shaharda ulg'ayib, elektromontyor bo'lib tug'ilgan qishlog'iga qaytadi. Qishloq qizlari unga havas qiladi, lekin uning ko'ngli allaqachon bir qizda.",
     added: "2026-12-07",
     youtube: ytLink("QHQYHRwtPdc")
+  },
+
+  /* ----- O'zbek filmlari (Uzbekkino / RizaNova rasmiy kanali) ----- */
+  {
+    id: "ilhaq",
+    title: "Ilhaq",
+    type: "kino", format: "Film",
+    age: "12+", lang: "O'zbek tilida",
+    genres: ["Drama", "Tarixiy"],
+    desc: "Real voqealar asosida. Ikkinchi jahon urushi yillari: erini yo'qotgan Zulfiya Zokirova besh o'g'lini yolg'iz tarbiyalaydi. Urush boshlanib, o'g'illarining hammasi frontga ketadi va ona ularni kutib yashaydi.",
+    featured: true, added: "2026-12-08",
+    youtube: ytLink("ep2EoMZJVY4")
+  },
+  {
+    id: "ayol-qismati",
+    title: "Ayol qismati",
+    type: "kino", format: "Film",
+    year: 2022,
+    age: "16+", lang: "O'zbek tilida",
+    genres: ["Drama"],
+    desc: "Bosim va yot g'oyalar ta'sirida hayoti izdan chiqqan ayol yaxshi hayot izlab yurtini tark etadi, ammo bu yo'l uni ekstremistlar nazoratidagi hududga olib boradi.",
+    added: "2026-12-08",
+    youtube: ytLink("XF3eJpPJt9M")
+  },
+  {
+    id: "jasur",
+    title: "Jasur",
+    type: "kino", format: "Film",
+    age: "16+", lang: "O'zbek tilida",
+    genres: ["Jangari", "Drama"],
+    desc: "Real voqealarga asoslangan film terrorizmga qarshi kurashda yurt tinchligi uchun jonini fido qilgan vatan himoyachilariga bag'ishlangan. Rejissyorlar: Bahodir Odilov, Najmiddin G'ulomov.",
+    added: "2026-12-08",
+    youtube: ytLink("8EdasvDM6g4")
+  },
+  {
+    id: "pandemiya",
+    title: "Pandemiya",
+    type: "kino", format: "Film",
+    age: "12+", lang: "O'zbek tilida",
+    genres: ["Drama"],
+    desc: "Voqealar O'zbekistonda koronavirus aniqlangan birinchi fuqaroning Fransiyadan qaytishi bilan boshlanadi: karantin, favqulodda holat va tinim bilmay ishlagan shifokorlar. Rejissyor: Abu Tolib Adamqulov.",
+    added: "2026-12-08",
+    youtube: ytLink("wULCnqpURlo")
+  },
+  {
+    id: "uyga-qaytish",
+    title: "Uyga qaytish",
+    type: "kino", format: "Film",
+    age: "12+", lang: "O'zbek tilida",
+    genres: ["Drama", "Sarguzasht"],
+    desc: "Tasodifan katta pulga ega bo'lib qolgan uch qiz sarguzashtlarga duch keladi va oxir-oqibat inson qadri pul bilan o'lchanmasligini anglaydi. Rejissyor: Dilshoda Qosimova.",
+    added: "2026-12-08",
+    youtube: ytLink("VlzB4a9XHS4")
+  },
+  {
+    id: "panoh",
+    title: "Panoh",
+    type: "kino", format: "Film",
+    age: "16+", lang: "O'zbek tilida",
+    genres: ["Jangari", "Jinoyat"],
+    desc: "Muvaffaqiyatli tadbirkorga tahdid keladi. U qizlarini himoya qilish uchun jang san'atini mukammal biladigan ikki yigitni tansoqchi qilib yollaydi.",
+    added: "2026-12-08",
+    youtube: ytLink("8dxJb9RVJas")
+  },
+  {
+    id: "uch-qahramon",
+    title: "Uch qahramon",
+    type: "kino", format: "Film",
+    age: "16+", lang: "O'zbek tilida",
+    genres: ["Jangari", "Jinoyat"],
+    desc: "Zafar Alimov yashirincha davlat to'ntarishiga tayyorlanadi: jinoyat buyurtmalari beriladigan Telegram-botni moliyalashtirib, yoshlarni o'z maqsadlari yo'lida aldaydi.",
+    added: "2026-12-08",
+    youtube: ytLink("RrOKftK5bjM")
+  },
+  {
+    id: "sehrli-qalpoqcha",
+    title: "Sehrli qalpoqcha",
+    alt: "Волшебная шапочка",
+    type: "kino", format: "Film",
+    age: "6+", lang: "O'zbek tilida",
+    genres: ["Bolalar", "Komediya", "Ertak"],
+    desc: "Xudoyberdi To'xtaboyevning mashhur «Sariq devni minib» asari asosidagi bolalar filmi: sehrli qalpoqcha topib olgan sho'x bola Hoshimjonning sarguzashtlari. Rejissyorlar: Sarvar Karimov, Nozim Jumayev.",
+    added: "2026-12-08",
+    youtube: ytLink("nWQS38wkEzE")
+  },
+
+  /* ----- Rus kinolari (Mosfilm va Gorkiy kinostudiyasi rasmiy kanallari) ----- */
+  {
+    id: "brilliantovaya-ruka",
+    title: "Brilliant qo'l",
+    alt: "Бриллиантовая рука",
+    type: "kino", format: "Film",
+    year: 1968,
+    age: "12+", lang: "Rus tilida", studio: "Mosfilm",
+    genres: ["Komediya", "Jinoyat"],
+    desc: "Oddiy xizmatchi Semyon Semyonovich chet el sayohatida tasodifan kontrabandachilar tuzog'iga tushadi: uning qo'liga oltin va brilliantlar yashirilgan gips qo'yiladi. Rejissyor: Leonid Gayday.",
+    featured: true, added: "2026-12-08",
+    youtube: ytLink("M9cGHdVbNXI")
+  },
+  {
+    id: "kavkazskaya-plennica",
+    title: "Kavkaz asirasi",
+    alt: "Кавказская пленница, или Новые приключения Шурика",
+    type: "kino", format: "Film",
+    year: 1966,
+    age: "6+", lang: "Rus tilida", studio: "Mosfilm",
+    genres: ["Komediya", "Romantika"],
+    desc: "Xalq og'zaki ijodini yig'ish uchun tog'li qishloqqa kelgan talaba Shurik aldov bilan go'zal Ninani o'g'irlashga sherik qilinadi va endi uni qutqarishga tushadi. Rejissyor: Leonid Gayday.",
+    added: "2026-12-08",
+    youtube: ytLink("0f1LxDfNpv0")
+  },
+  {
+    id: "operaciya-y",
+    title: "«Y» operatsiyasi",
+    alt: "Операция «Ы» и другие приключения Шурика",
+    type: "kino", format: "Film",
+    year: 1965,
+    age: "6+", lang: "Rus tilida", studio: "Mosfilm",
+    genres: ["Komediya"],
+    desc: "Talaba Shurik haqida uchta kulgili hikoya: qurilishdagi bezori bilan to'qnashuv, imtihon oldidan tushgan muhabbat va omborni talamoqchi bo'lgan uchta firibgar. Rejissyor: Leonid Gayday.",
+    added: "2026-12-08",
+    youtube: ytLink("7ICl3sPny94")
+  },
+  {
+    id: "ivan-vasilevich",
+    title: "Ivan Vasilyevich kasbini o'zgartiradi",
+    alt: "Иван Васильевич меняет профессию",
+    type: "kino", format: "Film",
+    year: 1973,
+    age: "6+", lang: "Rus tilida", studio: "Mosfilm",
+    genres: ["Komediya", "Fantastika"],
+    desc: "Ixtirochi Shurik vaqt mashinasini yasaydi: uy boshqaruvchisi Bunsha bilan o'g'ri Miloslavskiy podsho Ivan Grozniy saroyiga tushib qoladi, podshoning o'zi esa XX asr Moskvasida qoladi. Rejissyor: Leonid Gayday.",
+    added: "2026-12-08",
+    youtube: ytLink("TQ8onQu5QKY")
+  },
+  {
+    id: "moskva-slezam-ne-verit",
+    title: "Moskva ko'z yoshlarga ishonmaydi",
+    alt: "Москва слезам не верит",
+    type: "kino", format: "Film",
+    year: 1979,
+    age: "16+", lang: "Rus tilida", studio: "Mosfilm",
+    genres: ["Drama", "Romantika"],
+    desc: "Moskvaga kelgan uch dugonaning taqdiri. Yolg'iz ona bo'lib qolgan Katerina yillar o'tib zavod direktori bo'ladi va kutilmaganda haqiqiy baxtini topadi. «Oskar» mukofoti sohibi. Rejissyor: Vladimir Menshov.",
+    added: "2026-12-08",
+    episodes: [
+      { title: "1-qism", youtube: ytLink("X7GuhjGZ-xs") },
+      { title: "2-qism", youtube: ytLink("uUVd9j543s8") }
+    ]
+  },
+  {
+    id: "beloe-solnce-pustyni",
+    title: "Sahroning oq quyoshi",
+    alt: "Белое солнце пустыни",
+    type: "kino", format: "Film",
+    year: 1969,
+    age: "12+", lang: "Rus tilida", studio: "Mosfilm",
+    genres: ["Jangari", "Sarguzasht"],
+    desc: "Fuqarolar urushidan keyin O'rta Osiyo sahrosi. Uyiga qaytayotgan askar Suxov bosmachi Abdullaning haramidagi ayollarni qo'riqlashga majbur bo'ladi. Rejissyor: Vladimir Motil.",
+    added: "2026-12-08",
+    youtube: ytLink("GqnqFhc9aho")
+  },
+  {
+    id: "chelovek-s-bulvara-kapucinov",
+    title: "Kaputsinlar bulvaridan kelgan odam",
+    alt: "Человек с бульвара Капуцинов",
+    type: "kino", format: "Film",
+    year: 1987,
+    age: "12+", lang: "Rus tilida", studio: "Mosfilm",
+    genres: ["Komediya", "Sarguzasht"],
+    desc: "Janob Ferst Yovvoyi G'arbdagi kovboylar shaharchasiga kino olib keladi va ekrandagi mo''jiza qo'pol odamlarni o'zgartira boshlaydi. Rejissyor: Alla Surikova.",
+    added: "2026-12-08",
+    youtube: ytLink("4JZzsIncaVo")
+  },
+  {
+    id: "morozko",
+    title: "Morozko",
+    alt: "Морозко",
+    type: "kino", format: "Film",
+    year: 1964,
+    age: "0+", lang: "Rus tilida", studio: "Gorkiy kinostudiyasi",
+    genres: ["Ertak", "Oilaviy", "Bolalar"],
+    desc: "Mehnatkash va mehribon Nastenka, maqtanchoq Ivan va sehrgar Morozko bobo haqidagi mashhur rus ertagi. Rejissyor: Aleksandr Rou.",
+    added: "2026-12-08",
+    youtube: ytLink("TESoWRfVPCc")
+  },
+  {
+    id: "vechera-na-hutore",
+    title: "Dikanka qishlog'idagi oqshomlar",
+    alt: "Вечера на хуторе близ Диканьки",
+    type: "kino", format: "Film",
+    year: 1961,
+    age: "6+", lang: "Rus tilida", studio: "Gorkiy kinostudiyasi",
+    genres: ["Ertak", "Komediya", "Romantika"],
+    desc: "Nikolay Gogol asari asosida. Temirchi Vakula sevgilisi Oksana uchun malikaning shippaklarini olib kelishga va'da beradi — buning uchun shaytonni minib Peterburgga uchadi. Rejissyor: Aleksandr Rou.",
+    added: "2026-12-08",
+    youtube: ytLink("YrsqKUD3Be8")
   }
 ];
