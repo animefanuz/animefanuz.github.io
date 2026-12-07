@@ -26,7 +26,7 @@ main { flex: 1; }
   border-bottom: 1px solid var(--line);
 }
 .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.logo img { display: block; border-radius: 9px; box-shadow: 0 4px 14px rgba(255,46,99,.35); transition: transform .25s; }
+.logo img { display: block; filter: drop-shadow(0 4px 10px rgba(255,46,99,.4)); transition: transform .25s; }
 .logo:hover img { transform: rotate(-8deg) scale(1.05); }
 .logo-text { font-weight: 800; font-size: 23px; letter-spacing: -.3px; }
 .logo-text b { font-weight: 800; background: linear-gradient(135deg, #ff5c85, #ff2e63); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -80,7 +80,7 @@ main { flex: 1; }
   radial-gradient(500px 300px at 85% 70%, rgba(124,77,255,.2), transparent 70%); }
 .hero-empty::after { display: none; }
 .hero-empty .hero-content { margin: 0 auto; }
-.hero-logo { display: block; margin: 0 auto 6px; border-radius: 20px; box-shadow: 0 12px 36px rgba(255,46,99,.4); }
+.hero-logo { display: block; margin: 0 auto 6px; filter: drop-shadow(0 12px 28px rgba(255,46,99,.45)); }
 
 /* ---------- Rows & cards ---------- */
 .section { padding: 26px 4vw 8px; }
