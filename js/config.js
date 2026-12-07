@@ -44,7 +44,7 @@ window.SITE_CONFIG = {
               (README.md → "Telegram kanal").
   */
   telegram: {
-    channel: ""
+    channel: "animefan_uz1"
   },
 
   /*
