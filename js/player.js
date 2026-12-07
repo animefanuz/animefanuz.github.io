@@ -21,6 +21,7 @@
     const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
   };
+  const L = (k) => (window.AF_I18N ? window.AF_I18N.t(k) : k); // tarjima
   const nearestQuality = (h) => QUALITIES.reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a));
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -51,14 +52,7 @@
     return ytReady;
   }
 
-  const YT_ERRORS = {
-    2: "Video havolasi noto'g'ri.",
-    5: "Bu videoni brauzeringiz o'ynata olmadi.",
-    100: "Video topilmadi — o'chirilgan yoki yopiq.",
-    101: "Video egasi uni boshqa saytlarda ko'rsatishni taqiqlagan.",
-    150: "Video egasi uni boshqa saytlarda ko'rsatishni taqiqlagan (yoki sizning mamlakatingizda yopiq).",
-    153: "YouTube saytni aniqlay olmadi. Saytni http:// yoki https:// orqali oching."
-  };
+  const YT_ERRORS = { 2: "p.err2", 5: "p.err5", 100: "p.err100", 101: "p.err101", 150: "p.err101", 153: "p.err153" };
 
   function createYouTube(container, movie, opts) {
     const id = ytId(movie.youtube);
@@ -79,10 +73,10 @@
     };
     const fail = (text) => {
       msg.hidden = false;
-      msg.innerHTML = `<p>${text}</p><a class="btn btn-primary" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube'da ochish</a>`;
+      msg.innerHTML = `<p>${text}</p><a class="btn btn-primary" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${L("p.openSource")}</a>`;
     };
 
-    if (!id) { fail(YT_ERRORS[2]); return { destroy() {} }; }
+    if (!id) { fail(L(YT_ERRORS[2])); return { destroy() {} }; }
 
     const saved = store.get(posKey, 0);
     loadYT().then(() => {
@@ -91,17 +85,18 @@
         host: "https://www.youtube-nocookie.com",
         videoId: id,
         playerVars: Object.assign(
-          { rel: 0, playsinline: 1, modestbranding: 1, autoplay: opts.autoplay ? 1 : 0, start: saved > 5 ? Math.floor(saved) : 0 },
-          movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc, hl: movie.cc } : {} // subtitr tilini avtomatik yoqish
+          { rel: 0, playsinline: 1, modestbranding: 1, autoplay: opts.autoplay ? 1 : 0, start: saved > 5 ? Math.floor(saved) : 0,
+            hl: (window.AF_I18N && window.AF_I18N.lang) || "uz" },
+          movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc } : {} // subtitr tilini avtomatik yoqish
         ),
         events: {
           onReady: (e) => e.target.setPlaybackRate(store.get("animefan.speed", 1)),
           onPlaybackRateChange: (e) => store.set("animefan.speed", e.data),
           onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) { store.set(posKey, 0); store.set(pctKey, 1); }
+            if (e.data === YT.PlayerState.ENDED) { store.set(posKey, 0); store.set(pctKey, 1); if (opts.onEnded) opts.onEnded(); }
             else if (e.data === YT.PlayerState.PAUSED) save();
           },
-          onError: (e) => fail(YT_ERRORS[e.data] || "Videoni yuklab bo'lmadi.")
+          onError: (e) => fail(L(YT_ERRORS[e.data] || "p.loadFail"))
         }
       });
       timer = setInterval(save, 3000);
@@ -129,17 +124,17 @@
         <div class="p-controls">
           <div class="p-bar"><div class="p-buf"></div><div class="p-prog"></div><div class="p-hover-time"></div></div>
           <div class="p-row">
-            <button class="p-btn" data-act="play" title="Ijro / Pauza (Space)">${ICON.play}</button>
-            <button class="p-btn p-hide-sm" data-act="back" title="10 s orqaga (←)">${ICON.back}</button>
-            <button class="p-btn p-hide-sm" data-act="fwd" title="10 s oldinga (→)">${ICON.fwd}</button>
-            <button class="p-btn" data-act="mute" title="Ovoz (M)">${ICON.vol}</button>
-            <input class="p-vol" type="range" min="0" max="1" step="0.05" aria-label="Ovoz balandligi">
+            <button class="p-btn" data-act="play" title="${L("p.play")}">${ICON.play}</button>
+            <button class="p-btn p-hide-sm" data-act="back" title="${L("p.back")}">${ICON.back}</button>
+            <button class="p-btn p-hide-sm" data-act="fwd" title="${L("p.fwd")}">${ICON.fwd}</button>
+            <button class="p-btn" data-act="mute" title="${L("p.mute")}">${ICON.vol}</button>
+            <input class="p-vol" type="range" min="0" max="1" step="0.05" aria-label="${L("p.volume")}">
             <span class="p-time">0:00 / 0:00</span>
             <span class="p-spacer"></span>
-            <button class="p-chip" data-act="speed" title="Tezlik">1x</button>
-            <button class="p-chip" data-act="quality" title="Sifat">Avto</button>
-            <button class="p-btn p-hide-sm" data-act="pip" title="Kichik oyna">${ICON.pip}</button>
-            <button class="p-btn" data-act="fs" title="To'liq ekran (F)">${ICON.fs}</button>
+            <button class="p-chip" data-act="speed" title="${L("p.speed")}">1x</button>
+            <button class="p-chip" data-act="quality" title="${L("p.quality")}">${L("p.auto")}</button>
+            <button class="p-btn p-hide-sm" data-act="pip" title="${L("p.pip")}">${ICON.pip}</button>
+            <button class="p-btn" data-act="fs" title="${L("p.fs")}">${ICON.fs}</button>
           </div>
         </div>
       </div>`;
@@ -183,14 +178,14 @@
         hls.on(Hls.Events.LEVEL_SWITCHED, (_, d) => {
           if (quality === "auto") {
             const h = hls.levels[d.level] && hls.levels[d.level].height;
-            chipQ.textContent = "Avto" + (h ? " · " + nearestQuality(h) + "p" : "");
+            chipQ.textContent = L("p.auto") + (h ? " · " + nearestQuality(h) + "p" : "");
           }
         });
         hls.on(Hls.Events.ERROR, (_, d) => {
           if (!d.fatal) return;
           if (d.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
           else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
-          else showToast("Videoni yuklab bo'lmadi");
+          else showToast(L("p.loadFail"));
         });
       } else if (movie.hls && video.canPlayType("application/vnd.apple.mpegurl")) {
         // Safari / iPhone — sifat brauzer tomonidan avtomatik tanlanadi
@@ -214,24 +209,24 @@
       const saved = store.get("animefan.pos." + movie.id, 0);
       if (saved > 5 && video.duration && saved < video.duration - 10) {
         video.currentTime = saved;
-        showToast("Davom ettirilmoqda: " + fmt(saved));
+        showToast(L("p.resume") + fmt(saved));
       }
     }
 
     /* ---------- Sifat ---------- */
     function renderQualityMenu() {
       const isHls = !!hls;
-      let html = "<h4>Sifat</h4>";
+      let html = "<h4>" + L("p.quality") + "</h4>";
       if (isHls || Object.keys(available).length === 0) {
-        html += `<button data-q="auto" class="${quality === "auto" ? "on" : ""}">Avto</button>`;
+        html += `<button data-q="auto" class="${quality === "auto" ? "on" : ""}">${L("p.auto")}</button>`;
       }
       QUALITIES.forEach((q) => {
         const ok = available[q] !== undefined;
         const label = q + "p" + (q >= 720 ? "<small>HD</small>" : "");
-        html += `<button data-q="${q}" ${ok ? "" : "disabled title='Bu video uchun mavjud emas'"} class="${quality === q ? "on" : ""}">${label}</button>`;
+        html += `<button data-q="${q}" ${ok ? "" : `disabled title="${L("p.unavail")}"`} class="${quality === q ? "on" : ""}">${label}</button>`;
       });
       menuQ.innerHTML = html;
-      chipQ.textContent = quality === "auto" ? "Avto" : quality + "p";
+      chipQ.textContent = quality === "auto" ? L("p.auto") : quality + "p";
     }
 
     function setQuality(q) {
@@ -254,13 +249,13 @@
         }
       }
       renderQualityMenu();
-      showToast("Sifat: " + (q === "auto" ? "Avto" : q + "p"));
+      showToast(L("p.quality") + ": " + (q === "auto" ? L("p.auto") : q + "p"));
     }
 
     /* ---------- Tezlik ---------- */
     function renderSpeedMenu() {
-      menuSpeed.innerHTML = "<h4>Tezlik</h4>" + SPEEDS.map((s) =>
-        `<button data-s="${s}" class="${s === speed ? "on" : ""}">${s === 1 ? "Oddiy (1x)" : s + "x"}</button>`).join("");
+      menuSpeed.innerHTML = "<h4>" + L("p.speed") + "</h4>" + SPEEDS.map((s) =>
+        `<button data-s="${s}" class="${s === speed ? "on" : ""}">${s === 1 ? L("p.normal") : s + "x"}</button>`).join("");
       chipSpeed.textContent = speed + "x";
     }
     function setSpeed(s) {
@@ -268,7 +263,7 @@
       video.playbackRate = speed;
       store.set("animefan.speed", speed);
       renderSpeedMenu();
-      showToast("Tezlik: " + speed + "x");
+      showToast(L("p.speed") + ": " + speed + "x");
     }
 
     /* ---------- Boshqaruv ---------- */
@@ -343,7 +338,7 @@
     video.addEventListener("waiting", () => root.classList.add("loading"));
     ["canplay", "playing", "loadeddata"].forEach((ev) => video.addEventListener(ev, () => root.classList.remove("loading")));
     video.addEventListener("ratechange", () => { if (video.playbackRate !== speed) video.playbackRate = speed; });
-    video.addEventListener("ended", () => { store.set("animefan.pos." + movie.id, 0); store.set("animefan.pct." + movie.id, 1); });
+    video.addEventListener("ended", () => { store.set("animefan.pos." + movie.id, 0); store.set("animefan.pct." + movie.id, 1); if (opts.onEnded) opts.onEnded(); });
 
     document.addEventListener("fullscreenchange", () => {
       const on = document.fullscreenElement === root;
@@ -367,8 +362,8 @@
       if (k === " " || k === "k") { e.preventDefault(); togglePlay(); }
       else if (k === "arrowright") { e.preventDefault(); seekBy(10); }
       else if (k === "arrowleft") { e.preventDefault(); seekBy(-10); }
-      else if (k === "arrowup") { e.preventDefault(); video.volume = Math.min(1, video.volume + 0.1); vol.value = video.volume; showToast("Ovoz: " + Math.round(video.volume * 100) + "%"); }
-      else if (k === "arrowdown") { e.preventDefault(); video.volume = Math.max(0, video.volume - 0.1); vol.value = video.volume; showToast("Ovoz: " + Math.round(video.volume * 100) + "%"); }
+      else if (k === "arrowup") { e.preventDefault(); video.volume = Math.min(1, video.volume + 0.1); vol.value = video.volume; showToast(L("p.volume") + ": " +Math.round(video.volume * 100) + "%"); }
+      else if (k === "arrowdown") { e.preventDefault(); video.volume = Math.max(0, video.volume - 0.1); vol.value = video.volume; showToast(L("p.volume") + ": " +Math.round(video.volume * 100) + "%"); }
       else if (k === "f") toggleFs();
       else if (k === "m") video.muted = !video.muted;
       else if (k === ">" || k === ".") { const i = SPEEDS.indexOf(speed); if (i < SPEEDS.length - 1) setSpeed(SPEEDS[i + 1]); }

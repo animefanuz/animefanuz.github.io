@@ -1,41 +1,70 @@
 (function () {
+  const I = window.AF_I18N;
+  const t = I.t;
   const app = document.getElementById("app");
   const search = document.getElementById("searchInput");
+  const suggest = document.getElementById("suggest");
   const ddPanel = document.getElementById("ddPanel");
-  const M = window.MOVIES || [];
+  const ALL = window.MOVIES || [];
   const { store, ytId } = window.AnimeFanPlayer;
 
-  const TYPE_NAME = { anime: "Anime", multfilm: "Multfilmlar", kino: "Kinolar" };
-  const TYPE_ONE = { anime: "Anime", multfilm: "Multfilm", kino: "Kino" };
-  const SEASONS = { qish: "Qish", bahor: "Bahor", yoz: "Yoz", kuz: "Kuz" };
-  const STATUS = { ongoing: "Davom etmoqda", finished: "Tugagan" };
+  const TYPE_KEYS = ["anime", "multfilm", "kino"];
+  const SEASON_KEYS = ["qish", "bahor", "yoz", "kuz"];
+  const STATUS_KEYS = ["ongoing", "finished"];
   const AGES = ["0+", "6+", "12+", "16+", "18+"];
-  const LISTS = { watching: "Ko'ryapman", planned: "Rejada", completed: "Ko'rib bo'ldim", dropped: "Tashlab ketdim" };
-  const SORTS = { new: "Yangi qo'shilganlar", year: "Yili: yangidan eskiga", old: "Yili: eskidan yangiga", az: "Nomi: A–Z" };
+  const LIST_KEYS = ["watching", "planned", "completed", "dropped"];
+  const SORT_KEYS = ["new", "year", "old", "az"];
   let player = null;
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* ---------- Sozlamalar ---------- */
+  const S = {
+    get kids() { return store.get("animefan.kids", false); },
+    get autonext() { return store.get("animefan.autonext", true); },
+    get theme() { return store.get("animefan.theme", "dark"); },
+    get cards() { return store.get("animefan.cards", "big"); }
+  };
+  function applyLook() {
+    document.documentElement.dataset.theme = S.theme;
+    document.documentElement.dataset.cards = S.cards;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = S.theme === "light" ? "#f4f5f9" : "#0b0d12";
+    const lb = document.getElementById("langBtn");
+    if (lb) lb.textContent = I.lang === "ru" ? "RU" : "UZ";
+  }
+
   /* ---------- Yordamchilar ---------- */
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const uniq = (a) => [...new Set(a)];
-  const byUz = (a, b) => String(a).localeCompare(String(b), "uz");
+  const cmpText = (a, b) => String(a).localeCompare(String(b), I.lang);
   const firstSrc = (m) => (m.episodes && m.episodes[0]) || m;
   const epKey = (m, n) => m.id + "~" + n;
   const lastEp = (m) => store.get("animefan.lastep." + m.id, 1);
   const progressOf = (m) => store.get("animefan.pct." + (m.episodes ? epKey(m, lastEp(m)) : m.id), 0);
   const epCount = (m) => (m.episodes ? m.episodes.length : 1);
-  const genreLink = (g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(g)}</a>`;
+  const titleOf = (m) => I.title(m);
+  const typeOne = (k) => t("type." + k);
+  const typeMany = (k) => t("types." + k);
+  const seasonName = (k) => t("season." + k);
+  const genreLink = (g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(I.w(g))}</a>`;
 
-  // Rasmlar: YouTube muqovasi (hqdefault har doim bor; 16:9 kartada qora chiziqlar kesiladi)
-  M.forEach((m) => {
+  ALL.forEach((m) => {
     const id = ytId(firstSrc(m).youtube);
     if (!m.poster && id) m.poster = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
     if (!m.banner && id) m.banner = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
     m.genres = m.genres || [];
   });
 
-  // Rasm yuklanmasa: zaxira rasmga o'tadi yoki 2 marta qayta urinadi
+  // Bolalar rejimi yoqilgan bo'lsa — 16+ va 18+ yashiriladi
+  let M = [], ALL_GENRES = [], ALL_YEARS = [], ALL_LANGS = [];
+  function rebuild() {
+    M = S.kids ? ALL.filter((m) => AGES.indexOf(m.age) < 3) : ALL.slice();
+    ALL_GENRES = uniq(M.flatMap((m) => m.genres)).sort((a, b) => cmpText(I.w(a), I.w(b)));
+    ALL_YEARS = uniq(M.map((m) => m.year).filter(Boolean)).sort((a, b) => b - a);
+    ALL_LANGS = uniq(M.map((m) => m.lang).filter(Boolean));
+  }
+
   window.retryImg = (img) => {
     if (img.dataset.fb && img.src !== img.dataset.fb) { img.src = img.dataset.fb; return; }
     const n = +(img.dataset.retry || 0);
@@ -45,147 +74,187 @@
     setTimeout(() => { img.src = ""; img.src = src; }, 1500 * (n + 1));
   };
 
-  /* ---------- Mening ro'yxatim (brauzerda saqlanadi) ---------- */
+  /* ---------- Ro'yxatlar, sevimlilar, tarix ---------- */
   const lists = () => store.get("animefan.lists", {});
   const favs = () => store.get("animefan.favs", {});
   const listOf = (id) => lists()[id] || "";
   const isFav = (id) => !!favs()[id];
-  function setList(id, status) {
-    const l = lists();
-    if (status) l[id] = status; else delete l[id];
-    store.set("animefan.lists", l);
+  function setList(id, status) { const l = lists(); if (status) l[id] = status; else delete l[id]; store.set("animefan.lists", l); }
+  function toggleFav(id) { const f = favs(); if (f[id]) delete f[id]; else f[id] = 1; store.set("animefan.favs", f); return !!f[id]; }
+  const history = () => store.get("animefan.history", []);
+  function addHistory(id, ep) {
+    const h = history().filter((x) => x.id !== id);
+    h.unshift({ id, ep, at: Date.now() });
+    store.set("animefan.history", h.slice(0, 60));
   }
-  function toggleFav(id) {
-    const f = favs();
-    if (f[id]) delete f[id]; else f[id] = 1;
-    store.set("animefan.favs", f);
-    return !!f[id];
+  function ago(ts) {
+    const min = Math.floor((Date.now() - ts) / 60000);
+    if (min < 1) return t("ago.now");
+    if (min < 60) return t("ago.min", { n: min });
+    if (min < 1440) return t("ago.hour", { n: Math.floor(min / 60) });
+    return t("ago.day", { n: Math.floor(min / 1440) });
   }
 
-  /* ---------- Donat (qo'llab-quvvatlash) ---------- */
-  const D = (window.SITE_CONFIG && window.SITE_CONFIG.donate) || {};
-  const donateLinks = (D.links || []).filter((l) => l && /^https:\/\//i.test(l.url || ""));
-  const donateCard = String(D.card || "").trim();
-  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const donateReady = donateLinks.length > 0 || !!donateCard;
-  const donateOn = donateReady || isLocal; // sozlanmagan bo'lsa — faqat kompyuterda ko'rinadi
-  document.querySelectorAll(".donate-only").forEach((el) => (el.hidden = !donateOn));
+  /* ---------- Kichik xabar ---------- */
+  let toastTimer;
+  function toast(text) {
+    let el = document.querySelector(".site-toast");
+    if (!el) { el = document.createElement("div"); el.className = "site-toast"; document.body.appendChild(el); }
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
 
-  function openDonate() {
-    const old = document.querySelector(".modal");
-    if (old) old.remove();
+  /* ---------- Modal oyna ---------- */
+  function openModal(className, render, onClick) {
+    document.querySelector(".modal")?.remove();
     const box = document.createElement("div");
     box.className = "modal";
-    box.innerHTML = `
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
-        <button class="modal-x" data-close aria-label="Yopish">×</button>
-        <div class="modal-heart">❤</div>
-        <h2 id="donateTitle">${esc(D.title || "Saytni qo'llab-quvvatlang")}</h2>
-        <p>${esc(D.text || "")}</p>
-        ${donateReady ? `
-          <div class="donate-links">
-            ${donateLinks.map((l) => `<a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name || "To'lash")}</a>`).join("")}
-          </div>
-          ${donateCard ? `
-            <div class="donate-card">
-              <div><small>Karta raqami</small><b>${esc(donateCard)}</b>${D.cardOwner ? `<small>${esc(D.cardOwner)}</small>` : ""}</div>
-              <button class="btn btn-ghost" data-copy>Nusxalash</button>
-            </div>` : ""}
-        ` : `
-          <div class="donate-setup">
-            <b>Hali sozlanmagan.</b> <code>js/config.js</code> faylida Payme / Click havolangizni yoki karta raqamingizni yozing.
-            Bu eslatma faqat sizning kompyuteringizda ko'rinadi — internetdagi saytda sozlanmagan tugma yashirin bo'ladi.
-          </div>`}
-      </div>`;
+    box.innerHTML = `<div class="modal-card ${className}" role="dialog" aria-modal="true"></div>`;
+    const card = box.firstElementChild;
+    const draw = () => (card.innerHTML = `<button class="modal-x" data-close aria-label="${t("close")}">×</button>` + render());
+    draw();
     document.body.appendChild(box);
     document.body.style.overflow = "hidden";
     const close = () => { box.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", onEsc); };
     const onEsc = (e) => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", onEsc);
     box.addEventListener("click", (e) => {
-      if (e.target === box || e.target.closest("[data-close]")) close();
-      const copy = e.target.closest("[data-copy]");
-      if (copy) {
-        const done = () => { copy.textContent = "Nusxalandi ✓"; setTimeout(() => (copy.textContent = "Nusxalash"), 1800); };
-        if (navigator.clipboard) navigator.clipboard.writeText(donateCard.replace(/\s+/g, "")).then(done, () => {});
-      }
+      if (e.target === box || e.target.closest("[data-close]")) { close(); return; }
+      if (onClick) onClick(e, draw, close);
     });
-    box.querySelector("[data-close]").focus();
+    card.querySelector("[data-close]").focus();
+    return { draw, close };
   }
 
-  /* ---------- Janrlar menyusi (tepada) ---------- */
-  const ALL_GENRES = uniq(M.flatMap((m) => m.genres)).sort(byUz);
-  const ALL_YEARS = uniq(M.map((m) => m.year).filter(Boolean)).sort((a, b) => b - a);
-  const ALL_LANGS = uniq(M.map((m) => m.lang).filter(Boolean)).sort(byUz);
+  /* ---------- Donat ---------- */
+  const D = (window.SITE_CONFIG && window.SITE_CONFIG.donate) || {};
+  const donateLinks = (D.links || []).filter((l) => l && /^https:\/\//i.test(l.url || ""));
+  const donateCard = String(D.card || "").trim();
+  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const donateReady = donateLinks.length > 0 || !!donateCard;
+  const donateOn = donateReady || isLocal;
+  document.querySelectorAll(".donate-only").forEach((el) => (el.hidden = !donateOn));
 
+  function openDonate() {
+    const title = I.lang === "ru" ? t("donate.title") : D.title || t("donate.title");
+    const text = I.lang === "ru" ? t("donate.text") : D.text || t("donate.text");
+    openModal("donate-modal", () => `
+      <div class="modal-heart">❤</div>
+      <h2>${esc(title)}</h2>
+      <p>${esc(text)}</p>
+      ${donateReady ? `
+        <div class="donate-links">
+          ${donateLinks.map((l) => `<a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name || t("donate.pay"))}</a>`).join("")}
+        </div>
+        ${donateCard ? `
+          <div class="donate-card">
+            <div><small>${t("donate.card")}</small><b>${esc(donateCard)}</b>${D.cardOwner ? `<small>${esc(D.cardOwner)}</small>` : ""}</div>
+            <button class="btn btn-ghost" data-copy>${t("donate.copy")}</button>
+          </div>` : ""}
+      ` : `<div class="donate-setup">${t("donate.setup")}</div>`}`,
+    (e) => {
+      const copy = e.target.closest("[data-copy]");
+      if (copy && navigator.clipboard) {
+        navigator.clipboard.writeText(donateCard.replace(/\s+/g, "")).then(() => {
+          copy.textContent = t("donate.copied");
+          setTimeout(() => (copy.textContent = t("donate.copy")), 1800);
+        }, () => {});
+      }
+    });
+  }
+
+  /* ---------- Sozlamalar oynasi ---------- */
+  function openSettings() {
+    const seg = (key, cur, opts) => `<div class="seg">${opts.map(([v, label]) => `<button type="button" class="${cur === v ? "on" : ""}" data-set="${key}" data-v="${v}">${label}</button>`).join("")}</div>`;
+    const sw = (key, on) => `<button type="button" class="switch${on ? " on" : ""}" role="switch" aria-checked="${on}" data-set="${key}" data-v="${on ? "0" : "1"}"><i></i></button>`;
+    openModal("settings-modal", () => `
+      <h2>⚙ ${t("set.title")}</h2>
+      <div class="set-row"><div class="set-label">${t("set.lang")}</div>${seg("lang", I.lang, [["uz", "O'zbekcha"], ["ru", "Русский"]])}</div>
+      <div class="set-row"><div class="set-label">${t("set.theme")}</div>${seg("theme", S.theme, [["dark", t("set.theme.dark")], ["light", t("set.theme.light")]])}</div>
+      <div class="set-row"><div class="set-label">${t("set.cards")}</div>${seg("cards", S.cards, [["big", t("set.cards.big")], ["small", t("set.cards.small")]])}</div>
+      <div class="set-row"><div class="set-label">${t("set.kids")}<small>${t("set.kids.hint")}</small></div>${sw("kids", S.kids)}</div>
+      <div class="set-row"><div class="set-label">${t("set.autonext")}<small>${t("set.autonext.hint")}</small></div>${sw("autonext", S.autonext)}</div>
+      <div class="set-row"><div class="set-label">${t("set.data")}</div><button type="button" class="btn btn-ghost" data-set="clearHistory">${t("set.clearHistory")}</button></div>`,
+    (e, draw) => {
+      const b = e.target.closest("[data-set]");
+      if (!b) return;
+      const key = b.dataset.set, v = b.dataset.v;
+      if (key === "lang") I.setLang(v);
+      else if (key === "theme") store.set("animefan.theme", v);
+      else if (key === "cards") store.set("animefan.cards", v);
+      else if (key === "kids") { store.set("animefan.kids", v === "1"); rebuild(); renderMegaMenu(); }
+      else if (key === "autonext") store.set("animefan.autonext", v === "1");
+      else if (key === "clearHistory") { store.set("animefan.history", []); toast(t("set.cleared")); }
+      applyLook();
+      draw();
+      if (key !== "lang" && key !== "autonext" && key !== "clearHistory") rerender();
+    });
+  }
+
+  /* ---------- Janrlar menyusi ---------- */
   function renderMegaMenu() {
     const decades = uniq(ALL_YEARS.map((y) => Math.floor(y / 10) * 10)).sort((a, b) => b - a);
+    const cnt = (g) => M.filter((m) => m.genres.includes(g)).length;
     ddPanel.innerHTML = `
       <div class="dd-inner">
         <div class="dd-col dd-genres">
-          <h4>Janrlar</h4>
-          <div class="dd-links">${ALL_GENRES.map((g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(g)} <small>${M.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>
+          <h4>${t("nav.genres")}</h4>
+          <div class="dd-links">${ALL_GENRES.map((g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(I.w(g))} <small>${cnt(g)}</small></a>`).join("")}</div>
         </div>
         <div class="dd-col">
-          <h4>Yillar</h4>
+          <h4>${t("menu.years")}</h4>
           <div class="dd-links">
             ${ALL_YEARS.slice(0, 8).map((y) => `<a href="#/katalog?yildan=${y}&yilgacha=${y}">${y}</a>`).join("")}
-            ${decades.map((d) => `<a href="#/katalog?yildan=${d}&yilgacha=${d + 9}">${d}-yillar</a>`).join("")}
+            ${decades.map((d) => `<a href="#/katalog?yildan=${d}&yilgacha=${d + 9}">${t("menu.decade", { d })}</a>`).join("")}
           </div>
         </div>
         <div class="dd-col">
-          <h4>Fasllar</h4>
-          <div class="dd-links">${Object.entries(SEASONS).map(([k, v]) => `<a href="#/katalog?fasl=${k}">${v}</a>`).join("")}</div>
-          <h4>Turlar</h4>
-          <div class="dd-links">${Object.entries(TYPE_NAME).map(([k, v]) => `<a href="#/${k}">${v}</a>`).join("")}</div>
-          <h4>Holati</h4>
-          <div class="dd-links">${Object.entries(STATUS).map(([k, v]) => `<a href="#/katalog?holat=${k}">${v}</a>`).join("")}</div>
+          <h4>${t("menu.seasons")}</h4>
+          <div class="dd-links">${SEASON_KEYS.map((k) => `<a href="#/katalog?fasl=${k}">${seasonName(k)}</a>`).join("")}</div>
+          <h4>${t("menu.types")}</h4>
+          <div class="dd-links">${TYPE_KEYS.map((k) => `<a href="#/${k}">${typeMany(k)}</a>`).join("")}</div>
+          <h4>${t("menu.status")}</h4>
+          <div class="dd-links">${STATUS_KEYS.map((k) => `<a href="#/katalog?holat=${k}">${t("status." + k)}</a>`).join("")}</div>
         </div>
       </div>`;
   }
   const closeDD = () => { ddPanel.hidden = true; document.querySelector("[data-dd]")?.setAttribute("aria-expanded", "false"); };
 
-  document.addEventListener("click", (e) => {
-    const d = e.target.closest("[data-donate]");
-    if (d) { e.preventDefault(); openDonate(); return; }
-    const dd = e.target.closest("[data-dd]");
-    if (dd) {
-      ddPanel.hidden = !ddPanel.hidden;
-      dd.setAttribute("aria-expanded", String(!ddPanel.hidden));
-      return;
-    }
-    if (!e.target.closest("#ddPanel")) closeDD();
-    else if (e.target.closest("a")) closeDD();
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDD(); });
-
   /* ---------- Kartochkalar ---------- */
-  function card(m) {
+  function fmtLabel(m) {
+    if (m.format === "Film") return epCount(m) > 1 ? t("film") + " · " + epCount(m) : t("film");
+    return epCount(m) + (m.total && m.total > epCount(m) ? "/" + m.total : "") + " " + t("eps");
+  }
+  function subLine(m) {
+    return [m.year ? m.year + (m.season ? " " + seasonName(m.season).toLowerCase() : "") : "", m.genres.slice(0, 2).map(I.w).join(", ")].filter(Boolean).join(" · ");
+  }
+  function card(m, extra) {
     const pct = progressOf(m);
-    const fmt = m.format === "Film" ? "Film" : epCount(m) + (m.total && m.total > epCount(m) ? "/" + m.total : "") + " qism";
     return `
       <a class="card" href="#/watch/${m.id}">
         <div class="poster">
           ${m.poster ? `<img src="${m.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}
-          <span class="tag">${TYPE_ONE[m.type]}</span>
+          <span class="tag">${typeOne(m.type)}</span>
           ${m.age ? `<span class="tag age">${esc(m.age)}</span>` : ""}
-          <span class="tag eps">${fmt}</span>
-          ${isFav(m.id) ? '<span class="tag fav" title="Sevimli">♥</span>' : ""}
+          <span class="tag eps">${fmtLabel(m)}</span>
+          ${m.lang === "O'zbek tilida" ? '<span class="tag uz" title="O\'zbek tilida">UZ</span>' : ""}
+          ${isFav(m.id) ? '<span class="tag fav">♥</span>' : ""}
           <div class="play-ico"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
         </div>
         ${pct > 0.01 && pct < 0.98 ? `<div class="progress-mini"><i style="width:${pct * 100}%"></i></div>` : ""}
         <div class="card-body">
-          <div class="card-title" title="${esc(m.title)}">${esc(m.title)}</div>
-          <div class="card-sub">${[m.year ? m.year + (m.season ? " " + SEASONS[m.season].toLowerCase() : "") : "", esc(m.genres.slice(0, 2).join(", "))].filter(Boolean).join(" · ")}</div>
+          <div class="card-title" title="${esc(titleOf(m))}">${esc(titleOf(m))}</div>
+          <div class="card-sub">${extra ? esc(extra) : esc(subLine(m))}</div>
         </div>
       </a>`;
   }
-
   const section = (title, list, more) =>
     list.length ? `
       <section class="section">
-        <div class="section-head"><h2>${title}</h2>${more ? `<a class="more" href="${more}">Barchasi →</a>` : ""}</div>
-        <div class="row">${list.map(card).join("")}</div>
+        <div class="section-head"><h2>${title}</h2>${more ? `<a class="more" href="${more}">${t("home.all")}</a>` : ""}</div>
+        <div class="row">${list.map((m) => card(m)).join("")}</div>
       </section>` : "";
 
   /* ---------- Bosh sahifa ---------- */
@@ -194,64 +263,61 @@
       <div class="hero">
         ${m.banner || m.poster ? `<img class="hero-bg" src="${m.banner || m.poster}" data-fb="${m.poster || ""}" alt="" onerror="retryImg(this)">` : ""}
         <div class="hero-content">
-          <div class="badges"><span class="badge">${TYPE_ONE[m.type]}</span>${m.age ? `<span class="badge ghost">${esc(m.age)}</span>` : ""}</div>
-          <h1>${esc(m.title)}</h1>
-          ${m.alt ? `<div class="hero-alt">${esc(m.alt)}</div>` : ""}
-          <div class="meta"><span>${m.year}</span>${m.season ? `<span>${SEASONS[m.season]}</span>` : ""}<span>${m.format === "Film" ? "Film" : epCount(m) + " qism"}</span><span>${esc(m.genres.slice(0, 3).join(", "))}</span></div>
-          <p>${esc(m.desc)}</p>
-          <a class="btn btn-primary" href="#/watch/${m.id}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> Tomosha qilish</a>
-          <a class="btn btn-ghost" href="#/${m.type}">${TYPE_NAME[m.type]}</a>
-        </div>
-      </div>`;
-  }
-
-  function welcome() {
-    return `
-      <div class="hero hero-empty">
-        <div class="hero-content">
-          <img src="img/logo.svg" width="76" height="76" alt="" class="hero-logo">
-          <h1>AnimeFan'ga xush kelibsiz!</h1>
-          <p>Bu yerda anime, multfilm va kinolarni bepul tomosha qilasiz. Videolar tez orada qo'shiladi — kuzatib boring!</p>
-          ${donateOn ? `<button class="btn btn-primary" data-donate>❤ Qo'llab-quvvatlash</button>` : ""}
+          <div class="badges"><span class="badge">${typeOne(m.type)}</span>${m.age ? `<span class="badge ghost">${esc(m.age)}</span>` : ""}${m.lang ? `<span class="badge ghost">${esc(I.w(m.lang))}</span>` : ""}</div>
+          <h1>${esc(titleOf(m))}</h1>
+          ${I.subtitle(m) ? `<div class="hero-alt">${esc(I.subtitle(m))}</div>` : ""}
+          <div class="meta">${m.year ? `<span>${m.year}</span>` : ""}${m.season ? `<span>${seasonName(m.season)}</span>` : ""}<span>${fmtLabel(m)}</span><span>${esc(m.genres.slice(0, 3).map(I.w).join(", "))}</span></div>
+          <p>${esc(I.desc(m))}</p>
+          <a class="btn btn-primary" href="#/watch/${m.id}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> ${t("watch.btn")}</a>
+          <a class="btn btn-ghost" href="#/${m.type}">${typeMany(m.type)}</a>
         </div>
       </div>`;
   }
 
   function renderHome() {
-    if (!M.length) { app.innerHTML = welcome(); return; }
+    if (!M.length) {
+      app.innerHTML = `
+        <div class="hero hero-empty"><div class="hero-content">
+          <img src="img/logo.svg" width="76" height="76" alt="" class="hero-logo">
+          <h1>${t("home.welcome")}</h1><p>${t("home.welcome.text")}</p>
+          ${donateOn ? `<button class="btn btn-primary" data-donate>❤ ${t("donate.btn")}</button>` : ""}
+        </div></div>`;
+      return;
+    }
     const featured = M.filter((m) => m.featured);
     const top = featured[Math.floor(Math.random() * featured.length)] || M[0];
     const cont = M.filter((m) => { const p = progressOf(m); return p > 0.01 && p < 0.98; });
-    const fresh = sortList(M.slice(), "new").slice(0, 12);
     app.innerHTML =
       hero(top) +
-      section("Davom ettirish", cont) +
-      section("Yangi qo'shilganlar", fresh, "#/katalog?sort=new") +
-      section("Anime", M.filter((m) => m.type === "anime"), "#/anime") +
-      section("Multfilmlar", M.filter((m) => m.type === "multfilm"), "#/multfilm") +
-      section("Kinolar", M.filter((m) => m.type === "kino"), "#/kino") +
+      section(t("home.continue"), cont, "#/royxat/history") +
+      section(t("home.new"), sortList(M.slice(), "new").slice(0, 12), "#/katalog?sort=new") +
+      section(t("home.uzbek"), M.filter((m) => m.lang === "O'zbek tilida"), "#/katalog?til=" + encodeURIComponent("O'zbek tilida")) +
+      section(typeMany("anime"), M.filter((m) => m.type === "anime"), "#/anime") +
+      section(typeMany("multfilm"), M.filter((m) => m.type === "multfilm"), "#/multfilm") +
+      section(typeMany("kino"), M.filter((m) => m.type === "kino"), "#/kino") +
       `<section class="section">
-        <div class="section-head"><h2>Janrlar</h2></div>
-        <div class="genre-cloud">${ALL_GENRES.map((g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(g)}<small>${M.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>
+        <div class="section-head"><h2>${t("home.genres")}</h2></div>
+        <div class="genre-cloud">${ALL_GENRES.map((g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(I.w(g))}<small>${M.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>
       </section>`;
   }
 
-  /* ---------- Katalog va filtrlar ---------- */
+  /* ---------- Katalog ---------- */
   function sortList(list, sort) {
     const cmp = {
-      new: (a, b) => byUz(b.added || "", a.added || "") || (b.year || 0) - (a.year || 0),
-      year: (a, b) => (b.year || 0) - (a.year || 0) || byUz(a.title, b.title),
-      old: (a, b) => (a.year || 0) - (b.year || 0) || byUz(a.title, b.title),
-      az: (a, b) => byUz(a.title, b.title)
-    }[sort] || ((a, b) => 0);
+      new: (a, b) => String(b.added || "").localeCompare(String(a.added || "")) || (b.year || 0) - (a.year || 0),
+      year: (a, b) => (b.year || 0) - (a.year || 0) || cmpText(titleOf(a), titleOf(b)),
+      old: (a, b) => (a.year || 9999) - (b.year || 9999) || cmpText(titleOf(a), titleOf(b)),
+      az: (a, b) => cmpText(titleOf(a), titleOf(b))
+    }[sort] || (() => 0);
     return list.sort(cmp);
   }
+  const matches = (m, q) => [m.title, m.alt, m.studio, m.desc, I.desc(m), ...m.genres, ...m.genres.map(I.w)].join(" ").toLowerCase().includes(q);
 
   function applyFilters(p) {
     const genres = p.janr ? p.janr.split(",").filter(Boolean) : [];
     const q = (p.q || "").toLowerCase().trim();
     const maxAge = AGES.indexOf(p.yosh);
-    let list = M.filter((m) =>
+    return sortList(M.filter((m) =>
       (!p.tur || m.type === p.tur) &&
       genres.every((g) => m.genres.includes(g)) &&
       (!p.yildan || (m.year || 0) >= +p.yildan) &&
@@ -261,187 +327,189 @@
       (!p.format || m.format === p.format) &&
       (!p.til || m.lang === p.til) &&
       (maxAge < 0 || AGES.indexOf(m.age) <= maxAge) &&
-      (!q || [m.title, m.alt, m.studio, m.desc, ...m.genres].join(" ").toLowerCase().includes(q))
-    );
-    return sortList(list, p.sort || "new");
+      (!q || matches(m, q))
+    ), p.sort || "new");
   }
-
   const buildHash = (base, p) => {
     const qs = Object.entries(p).filter(([, v]) => v).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
     return "#/" + base + (qs ? "?" + qs : "");
   };
-
-  function chips(name, options, current, allLabel) {
+  function chips(name, options, current) {
     return `<div class="chips">
-      ${allLabel ? `<button type="button" class="chip${!current ? " on" : ""}" data-f="${name}" data-v="">${allLabel}</button>` : ""}
+      <button type="button" class="chip${!current ? " on" : ""}" data-f="${name}" data-v="">${t("cat.all")}</button>
       ${options.map(([v, label]) => `<button type="button" class="chip${current === v ? " on" : ""}" data-f="${name}" data-v="${esc(v)}">${esc(label)}</button>`).join("")}
     </div>`;
   }
 
   function renderCatalog(base, p) {
-    const fixedType = TYPE_NAME[base] ? base : "";
+    const fixedType = TYPE_KEYS.includes(base) ? base : "";
     if (fixedType) p.tur = fixedType;
     const list = applyFilters(p);
     const genres = p.janr ? p.janr.split(",").filter(Boolean) : [];
-    const activeCount = ["janr", "yildan", "yilgacha", "fasl", "holat", "format", "yosh", "til", "q"].filter((k) => p[k]).length + (fixedType ? 0 : p.tur ? 1 : 0);
-    const title = p.q ? `Qidiruv: “${esc(p.q)}”` : fixedType ? TYPE_NAME[fixedType] : "Katalog";
+    const activeCount = ["janr", "yildan", "yilgacha", "fasl", "holat", "format", "yosh", "til", "q"].filter((k) => p[k]).length + (!fixedType && p.tur ? 1 : 0);
+    const title = p.q ? t("cat.search", { q: esc(p.q) }) : fixedType ? typeMany(fixedType) : t("cat.title");
     const yearOpts = (sel) => `<option value="">—</option>` + ALL_YEARS.map((y) => `<option value="${y}"${+sel === y ? " selected" : ""}>${y}</option>`).join("");
-    const filtersOpen = store.get("animefan.filtersOpen", false);
+    const open = store.get("animefan.filtersOpen", false);
 
     app.innerHTML = `
       <div class="catalog">
-        <aside class="filters${filtersOpen ? " open" : ""}" id="filters">
-          <div class="filters-head">
-            <h3>Filtrlar</h3>
-            ${activeCount ? `<a class="clear" href="${buildHash(base, fixedType ? {} : {})}">Tozalash</a>` : ""}
+        <aside class="filters${open ? " open" : ""}" id="filters">
+          <div class="filters-head"><h3>${t("cat.filters")}</h3>${activeCount ? `<a class="clear" href="${buildHash(base, {})}">${t("cat.clear")}</a>` : ""}</div>
+          ${p.q ? `<div class="f-group"><label>${t("cat.query")}</label><div class="chips"><button type="button" class="chip on" data-f="q" data-v="">${esc(p.q)} ✕</button></div></div>` : ""}
+          ${fixedType ? "" : `<div class="f-group"><label>${t("cat.type")}</label>${chips("tur", TYPE_KEYS.map((k) => [k, typeOne(k)]), p.tur)}</div>`}
+          <div class="f-group"><label>${t("cat.genres")} <small>${t("cat.genres.hint")}</small></label>
+            <div class="chips">${ALL_GENRES.map((g) => `<button type="button" class="chip${genres.includes(g) ? " on" : ""}" data-g="${esc(g)}">${esc(I.w(g))}</button>`).join("")}</div>
           </div>
-          ${p.q ? `<div class="f-group"><label>Qidiruv</label><div class="chips"><button type="button" class="chip on" data-f="q" data-v="">${esc(p.q)} ✕</button></div></div>` : ""}
-          ${fixedType ? "" : `<div class="f-group"><label>Turi</label>${chips("tur", Object.entries(TYPE_ONE), p.tur, "Hammasi")}</div>`}
-          <div class="f-group"><label>Janrlar <small>bir nechtasini tanlash mumkin</small></label>
-            <div class="chips">${ALL_GENRES.map((g) => `<button type="button" class="chip${genres.includes(g) ? " on" : ""}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+          <div class="f-group"><label>${t("cat.year")}</label>
+            <div class="f-row"><select data-sel="yildan">${yearOpts(p.yildan)}</select><span>—</span><select data-sel="yilgacha">${yearOpts(p.yilgacha)}</select></div>
           </div>
-          <div class="f-group"><label>Yili</label>
-            <div class="f-row">
-              <select data-sel="yildan" aria-label="Yildan">${yearOpts(p.yildan)}</select>
-              <span>—</span>
-              <select data-sel="yilgacha" aria-label="Yilgacha">${yearOpts(p.yilgacha)}</select>
-            </div>
-          </div>
-          <div class="f-group"><label>Fasli</label>${chips("fasl", Object.entries(SEASONS), p.fasl, "Hammasi")}</div>
-          <div class="f-group"><label>Holati</label>${chips("holat", Object.entries(STATUS), p.holat, "Hammasi")}</div>
-          <div class="f-group"><label>Format</label>${chips("format", [["Serial", "Serial"], ["Film", "Film"]], p.format, "Hammasi")}</div>
-          <div class="f-group"><label>Yosh chegarasi <small>shu yoshgacha</small></label>${chips("yosh", AGES.map((a) => [a, a]), p.yosh, "Hammasi")}</div>
-          ${ALL_LANGS.length > 1 ? `<div class="f-group"><label>Tili</label>${chips("til", ALL_LANGS.map((l) => [l, l]), p.til, "Hammasi")}</div>` : ""}
+          <div class="f-group"><label>${t("cat.lang")}</label>${chips("til", ALL_LANGS.map((l) => [l, I.w(l)]), p.til)}</div>
+          <div class="f-group"><label>${t("cat.season")}</label>${chips("fasl", SEASON_KEYS.map((k) => [k, seasonName(k)]), p.fasl)}</div>
+          <div class="f-group"><label>${t("cat.status")}</label>${chips("holat", STATUS_KEYS.map((k) => [k, t("status." + k)]), p.holat)}</div>
+          <div class="f-group"><label>${t("cat.format")}</label>${chips("format", [["Serial", t("format.Serial")], ["Film", t("format.Film")]], p.format)}</div>
+          <div class="f-group"><label>${t("cat.age")} <small>${t("cat.age.hint")}</small></label>${chips("yosh", AGES.slice(0, S.kids ? 3 : 5).map((a) => [a, a]), p.yosh)}</div>
         </aside>
         <section class="results">
           <div class="results-head">
-            <h2>${title} <small>${list.length} ta</small></h2>
+            <h2>${title} <small>${t("cat.count", { n: list.length })}</small></h2>
             <div class="results-tools">
-              <button type="button" class="btn btn-ghost f-toggle" data-ftoggle>Filtrlar${activeCount ? ` (${activeCount})` : ""}</button>
-              <select data-sel="sort" aria-label="Saralash">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${(p.sort || "new") === k ? " selected" : ""}>${v}</option>`).join("")}</select>
+              <button type="button" class="btn btn-ghost f-toggle" data-ftoggle>${t("cat.filters")}${activeCount ? ` (${activeCount})` : ""}</button>
+              <select data-sel="sort">${SORT_KEYS.map((k) => `<option value="${k}"${(p.sort || "new") === k ? " selected" : ""}>${t("sort." + k)}</option>`).join("")}</select>
             </div>
           </div>
-          ${list.length ? `<div class="grid">${list.map(card).join("")}</div>` : `<p class="empty">Bu filtrlar bo'yicha hech narsa topilmadi. <a href="${buildHash(base, {})}">Filtrlarni tozalash</a></p>`}
+          ${list.length ? `<div class="grid">${list.map((m) => card(m)).join("")}</div>` : `<p class="empty">${t("cat.empty")} <a href="${buildHash(base, {})}">${t("cat.reset")}</a></p>`}
         </section>
       </div>`;
 
-    const go = (patch) => {
-      const next = Object.assign({}, p, patch);
-      if (fixedType) delete next.tur;
-      location.hash = buildHash(base, next);
-    };
+    const go = (patch) => { const next = Object.assign({}, p, patch); if (fixedType) delete next.tur; location.hash = buildHash(base, next); };
     app.querySelector(".catalog").addEventListener("click", (e) => {
       const c = e.target.closest("[data-f]");
       if (c) { go({ [c.dataset.f]: c.dataset.v }); return; }
       const g = e.target.closest("[data-g]");
-      if (g) {
-        const set = new Set(genres);
-        set.has(g.dataset.g) ? set.delete(g.dataset.g) : set.add(g.dataset.g);
-        go({ janr: [...set].join(",") });
-        return;
-      }
-      if (e.target.closest("[data-ftoggle]")) {
-        const f = document.getElementById("filters");
-        f.classList.toggle("open");
-        store.set("animefan.filtersOpen", f.classList.contains("open"));
-      }
+      if (g) { const s = new Set(genres); s.has(g.dataset.g) ? s.delete(g.dataset.g) : s.add(g.dataset.g); go({ janr: [...s].join(",") }); return; }
+      if (e.target.closest("[data-ftoggle]")) { const f = document.getElementById("filters"); f.classList.toggle("open"); store.set("animefan.filtersOpen", f.classList.contains("open")); }
     });
     app.querySelectorAll("[data-sel]").forEach((s) => s.addEventListener("change", () => go({ [s.dataset.sel]: s.value })));
   }
 
   /* ---------- Mening ro'yxatim ---------- */
   function renderMyList(tab) {
-    const l = lists(), f = favs();
-    const tabs = [["fav", "♥ Sevimlilar"], ...Object.entries(LISTS)];
-    tab = tabs.some(([k]) => k === tab) ? tab : "watching";
-    const count = (k) => (k === "fav" ? Object.keys(f).length : Object.values(l).filter((s) => s === k).length);
-    const items = M.filter((m) => (tab === "fav" ? f[m.id] : l[m.id] === tab));
+    const l = lists(), f = favs(), h = history();
+    const tabs = [["history", t("list.history")], ["fav", t("list.fav")], ...LIST_KEYS.map((k) => [k, t("list." + k)])];
+    tab = tabs.some(([k]) => k === tab) ? tab : "history";
+    const count = (k) => k === "history" ? h.filter((x) => M.some((m) => m.id === x.id)).length : k === "fav" ? M.filter((m) => f[m.id]).length : M.filter((m) => l[m.id] === k).length;
+    let body;
+    if (tab === "history") {
+      const items = h.map((x) => ({ x, m: M.find((m) => m.id === x.id) })).filter((o) => o.m);
+      body = items.length
+        ? `<div class="list-tools"><button class="btn btn-ghost" data-clear-history>${t("list.history.clear")}</button></div>
+           <div class="grid">${items.map(({ x, m }) => card(m, ago(x.at) + (m.episodes && m.episodes.length > 1 ? " · " + I.ep(m.episodes[(x.ep || 1) - 1]?.title || "") : ""))).join("")}</div>`
+        : `<p class="empty">${t("list.history.empty")}</p>`;
+    } else {
+      const items = M.filter((m) => (tab === "fav" ? f[m.id] : l[m.id] === tab));
+      body = items.length ? `<div class="grid">${items.map((m) => card(m)).join("")}</div>` : `<p class="empty">${t("list.empty")}</p>`;
+    }
     app.innerHTML = `
       <section class="section">
-        <div class="section-head"><h2>Mening ro'yxatim</h2></div>
+        <div class="section-head"><h2>${t("list.title")}</h2></div>
         <div class="tabs">${tabs.map(([k, v]) => `<a class="tab${k === tab ? " on" : ""}" href="#/royxat/${k}">${v} <small>${count(k)}</small></a>`).join("")}</div>
-        ${items.length ? `<div class="grid">${items.map(card).join("")}</div>` :
-          `<p class="empty">Bu ro'yxat hozircha bo'sh. Video sahifasida <b>“Ro'yxatga qo'shish”</b> tugmasini bosing.<br><small>Ro'yxat shu brauzerda saqlanadi.</small></p>`}
+        ${body}
       </section>`;
+    app.querySelector("[data-clear-history]")?.addEventListener("click", () => { store.set("animefan.history", []); toast(t("set.cleared")); renderMyList("history"); });
   }
 
   /* ---------- Video sahifasi ---------- */
-  function infoRow(label, value) { return value ? `<dt>${label}</dt><dd>${value}</dd>` : ""; }
+  const infoRow = (label, value) => (value ? `<dt>${label}</dt><dd>${value}</dd>` : "");
+  const TG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9.04 15.33 8.87 19c.4 0 .58-.17.79-.38l1.9-1.82 3.94 2.88c.72.4 1.24.19 1.43-.67l2.6-12.18c.24-1.06-.4-1.48-1.1-1.22L3.15 10.2c-1.02.4-1.01.97-.18 1.23l3.92 1.22 9.1-5.74c.43-.28.82-.12.5.16z"/></svg>';
+  const SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></svg>';
 
   function renderWatch(id, epArg) {
     const m = M.find((x) => x.id === id);
-    if (!m) { app.innerHTML = '<section class="section"><p class="empty">Video topilmadi.</p></section>'; return; }
+    if (!m) { app.innerHTML = `<section class="section"><p class="empty">${t("w.notfound")}</p></section>`; return; }
 
     let ep = null, n = 0;
+    const many = m.episodes && m.episodes.length > 1;
     if (m.episodes && m.episodes.length) {
       n = Math.min(m.episodes.length, Math.max(1, parseInt(epArg, 10) || lastEp(m)));
       ep = m.episodes[n - 1];
       store.set("animefan.lastep." + m.id, n);
     }
-    const title = m.title + (ep && m.episodes.length > 1 ? " — " + (ep.title || n + "-qism") : "");
-    document.title = title + " — AnimeFan";
+    addHistory(m.id, n || 1);
+    const epTitle = ep ? I.ep(ep.title || n + "-qism") : "";
+    document.title = titleOf(m) + (many ? " — " + epTitle : "") + " — AnimeFan";
 
-    const score = (x) => x.genres.filter((g) => m.genres.includes(g)).length * 2 + (x.type === m.type ? 3 : 0);
+    const score = (x) => x.genres.filter((g) => m.genres.includes(g)).length * 2 + (x.type === m.type ? 3 : 0) + (x.lang === m.lang ? 1 : 0);
     const similar = M.filter((x) => x.id !== m.id).sort((a, b) => score(b) - score(a)).slice(0, 8);
     const cur = listOf(m.id);
-    const yearHtml = m.year ? `<a href="#/katalog?yildan=${m.year}&yilgacha=${m.year}">${m.year}</a>` + (m.season ? `, <a href="#/katalog?fasl=${m.season}">${SEASONS[m.season].toLowerCase()}</a>` : "") : "";
-    const epsHtml = m.format === "Film" ? (epCount(m) > 1 ? epCount(m) + " qismli film" : "") : (m.total ? m.total + " ta" : "") + (m.episodes ? (m.total ? ", saytda " : "Saytda ") + epCount(m) + " ta" : "");
+    const yearHtml = m.year ? `<a href="#/katalog?yildan=${m.year}&yilgacha=${m.year}">${m.year}</a>` + (m.season ? `, <a href="#/katalog?fasl=${m.season}">${seasonName(m.season).toLowerCase()}</a>` : "") : "";
+    const epsHtml = m.format === "Film"
+      ? (epCount(m) > 1 ? t("w.eps.film", { n: epCount(m) }) : "")
+      : [m.total ? t("w.eps.total", { n: m.total }) : "", m.episodes ? t("w.eps.site", { n: epCount(m) }) : ""].filter(Boolean).join(", ");
+    const prevHref = many && n > 1 ? `#/watch/${m.id}/${n - 1}` : "";
+    const nextHref = many && n < m.episodes.length ? `#/watch/${m.id}/${n + 1}` : "";
+    const shareUrl = location.href.split("#")[0] + "#/watch/" + m.id + (many ? "/" + n : "");
 
     app.innerHTML = `
       <div class="watch">
         <div class="watch-main">
           <div id="playerBox"></div>
-          ${ep && m.episodes.length > 1 ? `
+          ${many ? `
+            <div class="ep-nav">
+              ${prevHref ? `<a class="btn btn-ghost" href="${prevHref}">${t("w.prev")}</a>` : "<span></span>"}
+              <span class="ep-now">${esc(epTitle)} <small>${n} / ${m.episodes.length}</small></span>
+              ${nextHref ? `<a class="btn btn-primary" href="${nextHref}">${t("w.next")}</a>` : "<span></span>"}
+            </div>
             <div class="episodes">
-              <h3>Qismlar <small>${m.episodes.length} ta</small></h3>
+              <h3>${t("w.episodes")} <small>${m.episodes.length}</small></h3>
               <div class="ep-list">
                 ${m.episodes.map((e, i) => {
                   const p = store.get("animefan.pct." + epKey(m, i + 1), 0);
-                  return `<a href="#/watch/${m.id}/${i + 1}" class="ep${i + 1 === n ? " on" : ""}${p >= 0.98 ? " seen" : ""}" title="${esc(e.title || "")}">
-                    <b>${i + 1}</b><span>${esc(e.title || i + 1 + "-qism")}</span>
-                  </a>`;
+                  const name = I.ep(e.title || i + 1 + "-qism");
+                  return `<a href="#/watch/${m.id}/${i + 1}" class="ep${i + 1 === n ? " on" : ""}${p >= 0.98 ? " seen" : ""}" title="${esc(name)}"><b>${i + 1}</b><span>${esc(name)}</span></a>`;
                 }).join("")}
               </div>
             </div>` : ""}
           <div class="watch-info">
             <div class="title-row">
               <div>
-                <h1>${esc(m.title)}</h1>
-                ${m.alt ? `<div class="alt">${esc(m.alt)}</div>` : ""}
+                <h1>${esc(titleOf(m))}</h1>
+                ${I.subtitle(m) ? `<div class="alt">${esc(I.subtitle(m))}</div>` : ""}
               </div>
               <div class="actions">
-                <select class="list-select${cur ? " on" : ""}" data-list aria-label="Ro'yxatga qo'shish">
-                  <option value="">${cur ? "Ro'yxatdan olib tashlash" : "+ Ro'yxatga qo'shish"}</option>
-                  ${Object.entries(LISTS).map(([k, v]) => `<option value="${k}"${cur === k ? " selected" : ""}>${v}</option>`).join("")}
+                <select class="list-select${cur ? " on" : ""}" data-list aria-label="${t("list.add")}">
+                  <option value="">${cur ? t("list.remove") : t("list.add")}</option>
+                  ${LIST_KEYS.map((k) => `<option value="${k}"${cur === k ? " selected" : ""}>${t("list." + k)}</option>`).join("")}
                 </select>
-                <button class="fav-btn${isFav(m.id) ? " on" : ""}" data-fav title="Sevimlilarga qo'shish" aria-pressed="${isFav(m.id)}">♥</button>
+                <button class="icon-act fav-btn${isFav(m.id) ? " on" : ""}" data-fav title="${t("fav.add")}" aria-pressed="${isFav(m.id)}">♥</button>
+                <button class="icon-act" data-share title="${t("w.share")}" aria-label="${t("w.share")}">${SHARE_ICON}</button>
+                <a class="icon-act tg" href="https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(titleOf(m) + " — AnimeFan")}" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">${TG_ICON}</a>
               </div>
             </div>
-            ${m.note ? `<div class="note">ℹ ${esc(m.note)}</div>` : ""}
+            ${m.note ? `<div class="note">ℹ ${esc(I.w(m.note))}</div>` : ""}
             <dl class="info">
-              ${infoRow("Turi", TYPE_ONE[m.type] + (m.format ? " · " + esc(m.format) : ""))}
-              ${infoRow("Yili", yearHtml)}
-              ${infoRow("Holati", m.status ? STATUS[m.status] : "")}
-              ${infoRow("Qismlar", epsHtml)}
-              ${infoRow("Janrlar", m.genres.map(genreLink).join(", "))}
-              ${infoRow("Yosh chegarasi", m.age ? `<span class="age-pill">${esc(m.age)}</span>` : "")}
-              ${infoRow("Tili", esc(m.lang || ""))}
-              ${infoRow("Studiya", esc(m.studio || ""))}
+              ${infoRow(t("w.type"), typeOne(m.type) + (m.format ? " · " + t("format." + m.format) : ""))}
+              ${infoRow(t("w.year"), yearHtml)}
+              ${infoRow(t("w.status"), m.status ? t("status." + m.status) : "")}
+              ${infoRow(t("w.eps"), epsHtml)}
+              ${infoRow(t("w.genres"), m.genres.map(genreLink).join(", "))}
+              ${infoRow(t("w.age"), m.age ? `<span class="age-pill">${esc(m.age)}</span>` : "")}
+              ${infoRow(t("w.lang"), m.lang ? `<a href="#/katalog?til=${encodeURIComponent(m.lang)}">${esc(I.w(m.lang))}</a>` : "")}
+              ${infoRow(t("w.studio"), esc(I.w(m.studio || "")))}
             </dl>
-            <p class="desc">${esc(m.desc)}</p>
+            <p class="desc">${esc(I.desc(m))}</p>
             ${donateOn ? `
               <div class="donate-box">
-                <div><b>Sayt sizga yoqdimi?</b><span>AnimeFan bepul — loyihani qo'llab-quvvatlab, yangi videolar qo'shilishiga yordam bering.</span></div>
-                <button class="btn btn-primary" data-donate>❤ Qo'llab-quvvatlash</button>
+                <div><b>${t("donate.box.title")}</b><span>${t("donate.box.text")}</span></div>
+                <button class="btn btn-primary" data-donate>❤ ${t("donate.btn")}</button>
               </div>` : ""}
           </div>
         </div>
         <aside class="side">
-          <h3>O'xshashlari</h3>
+          <h3>${t("w.similar")}</h3>
           ${similar.map((s) => `
             <a class="side-item" href="#/watch/${s.id}">
               <div class="thumb">${s.poster ? `<img src="${s.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}</div>
-              <div><b>${esc(s.title)}</b><small>${TYPE_ONE[s.type]} · ${s.year || ""}${s.age ? " · " + esc(s.age) : ""}</small></div>
+              <div><b>${esc(titleOf(s))}</b><small>${typeOne(s.type)}${s.year ? " · " + s.year : ""}${s.age ? " · " + esc(s.age) : ""}</small></div>
             </a>`).join("")}
         </aside>
       </div>`;
@@ -450,33 +518,79 @@
     sel.addEventListener("change", () => {
       setList(m.id, sel.value);
       sel.classList.toggle("on", !!sel.value);
-      sel.options[0].textContent = sel.value ? "Ro'yxatdan olib tashlash" : "+ Ro'yxatga qo'shish";
-      toast(sel.value ? "“" + LISTS[sel.value] + "” ro'yxatiga qo'shildi" : "Ro'yxatdan olib tashlandi");
+      sel.options[0].textContent = sel.value ? t("list.remove") : t("list.add");
+      toast(sel.value ? t("list.added", { l: t("list." + sel.value) }) : t("list.removed"));
     });
     app.querySelector("[data-fav]").addEventListener("click", (e) => {
       const on = toggleFav(m.id);
       e.currentTarget.classList.toggle("on", on);
       e.currentTarget.setAttribute("aria-pressed", on);
-      toast(on ? "Sevimlilarga qo'shildi ♥" : "Sevimlilardan olib tashlandi");
+      toast(on ? t("fav.added") : t("fav.removed"));
+    });
+    app.querySelector("[data-share]").addEventListener("click", () => {
+      if (navigator.share) navigator.share({ title: titleOf(m) + " — AnimeFan", url: shareUrl }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).then(() => toast(t("w.copyLink")), () => {});
     });
 
     const source = ep ? Object.assign({ poster: m.poster, cc: m.cc }, ep, { id: epKey(m, n) }) : m;
-    player = window.AnimeFanPlayer.create(document.getElementById("playerBox"), source);
+    player = window.AnimeFanPlayer.create(document.getElementById("playerBox"), source, {
+      onEnded: () => {
+        if (!nextHref || !S.autonext) return;
+        toast(t("w.nextSoon"));
+        setTimeout(() => { if (location.hash.includes("/watch/" + m.id)) location.hash = nextHref; }, 1800);
+      }
+    });
     window.scrollTo(0, 0);
   }
 
-  /* ---------- Kichik xabar ---------- */
-  let toastTimer;
-  function toast(text) {
-    let t = document.querySelector(".site-toast");
-    if (!t) { t = document.createElement("div"); t.className = "site-toast"; document.body.appendChild(t); }
-    t.textContent = text;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  /* ---------- Qidiruv tavsiyalari ---------- */
+  let sugTimer;
+  function renderSuggest() {
+    const q = search.value.trim().toLowerCase();
+    if (q.length < 2) { suggest.hidden = true; return; }
+    const found = sortList(M.filter((m) => matches(m, q)), "az");
+    suggest.innerHTML = found.length
+      ? found.slice(0, 6).map((m) => `
+          <a class="sug" href="#/watch/${m.id}">
+            <span class="sug-thumb">${m.poster ? `<img src="${m.poster}" alt="">` : ""}</span>
+            <span><b>${esc(titleOf(m))}</b><small>${typeOne(m.type)}${m.year ? " · " + m.year : ""}${m.lang ? " · " + esc(I.w(m.lang)) : ""}</small></span>
+          </a>`).join("") + `<a class="sug-all" href="${buildHash("katalog", { q: search.value.trim() })}">${t("search.all")} (${found.length}) →</a>`
+      : `<div class="sug-none">${t("search.none")}</div>`;
+    suggest.hidden = false;
   }
+  search.addEventListener("input", () => { clearTimeout(sugTimer); sugTimer = setTimeout(renderSuggest, 150); });
+  search.addEventListener("focus", renderSuggest);
+  search.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { const q = search.value.trim(); if (q) { location.hash = buildHash("katalog", { q }); suggest.hidden = true; search.blur(); } }
+    if (e.key === "Escape") { suggest.hidden = true; search.blur(); }
+  });
 
-  /* ---------- Yo'naltirish (router) ---------- */
+  /* ---------- Umumiy bosishlar ---------- */
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-donate]")) { e.preventDefault(); openDonate(); return; }
+    if (e.target.closest("[data-settings]")) { openSettings(); return; }
+    if (e.target.closest("[data-lang-toggle]")) { I.setLang(I.lang === "uz" ? "ru" : "uz"); return; }
+    const dd = e.target.closest("[data-dd]");
+    if (dd) { ddPanel.hidden = !ddPanel.hidden; dd.setAttribute("aria-expanded", String(!ddPanel.hidden)); return; }
+    if (!e.target.closest("#ddPanel") || e.target.closest("a")) closeDD();
+    if (!e.target.closest(".search")) suggest.hidden = true;
+    if (e.target.closest(".sug, .sug-all")) { suggest.hidden = true; search.blur(); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDD();
+    if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); search.focus(); }
+  });
+
+  // Tepaga qaytish tugmasi
+  const topBtn = document.createElement("button");
+  topBtn.className = "to-top";
+  topBtn.innerHTML = "↑";
+  topBtn.hidden = true;
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(topBtn);
+  window.addEventListener("scroll", () => { topBtn.hidden = window.scrollY < 600; topBtn.title = t("top"); }, { passive: true });
+
+  /* ---------- Yo'naltirish ---------- */
   function parseHash() {
     const raw = location.hash.replace(/^#\/?/, "");
     const [path, qs] = raw.split("?");
@@ -490,33 +604,30 @@
   function route() {
     if (player) { player.destroy(); player = null; }
     closeDD();
-    document.title = "AnimeFan — anime, multfilmlar, kinolar";
+    suggest.hidden = true;
+    document.title = "AnimeFan — " + (I.lang === "ru" ? "аниме, мультфильмы, фильмы" : "anime, multfilmlar, kinolar");
     const { page, parts, params } = parseHash();
     const path = parts.join("/");
-    const samePage = path === lastPath; // faqat filtr o'zgarsa — sahifa tepaga sakramaydi
+    const samePage = path === lastPath;
     lastPath = path;
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === page));
-    if (page !== "katalog" || !params.q) search.value = "";
+    if (page === "katalog" && params.q) search.value = params.q; else if (page !== "katalog") search.value = "";
 
     if (page === "watch") renderWatch(parts[1] || "", parts[2]);
-    else if (page === "katalog" || TYPE_NAME[page]) renderCatalog(page, params);
+    else if (page === "katalog" || TYPE_KEYS.includes(page)) renderCatalog(page, params);
     else if (page === "search") location.replace(buildHash("katalog", { q: parts[1] || "" }));
     else if (page === "royxat") renderMyList(parts[1]);
     else if (page === "tasodifiy" && M.length) location.replace("#/watch/" + M[Math.floor(Math.random() * M.length)].id);
     else renderHome();
     if (page !== "watch" && !samePage) window.scrollTo(0, 0);
   }
+  function rerender() { lastPath = null; const y = window.scrollY; route(); window.scrollTo(0, y); }
 
-  let t;
-  search.addEventListener("input", () => {
-    clearTimeout(t);
-    t = setTimeout(() => {
-      const q = search.value.trim();
-      if (q) location.hash = buildHash("katalog", { q });
-      else if (parseHash().params.q) location.hash = "#/katalog";
-    }, 300);
-  });
+  document.addEventListener("langchange", () => { applyLook(); rebuild(); renderMegaMenu(); rerender(); });
 
+  I.applyStatic();
+  applyLook();
+  rebuild();
   renderMegaMenu();
   window.addEventListener("hashchange", route);
   route();

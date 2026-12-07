@@ -4,6 +4,9 @@ Anime, multfilm va kinolarni onlayn ko'rish uchun sayt.
 
 ## Imkoniyatlar
 - Bo'limlar: Bosh sahifa, Anime, Multfilmlar, Kinolar + qidiruv
+- Sayt tili: o'zbekcha / ruscha (tepadagi UZ/RU tugmasi), matnlar `js/i18n.js`, ruscha tavsiflar `js/data-ru.js`
+- Sozlamalar (⚙): til, tungi/kunduzgi mavzu, kartochka o'lchami, bolalar rejimi (16+/18+ yashirish), keyingi qismga avtomatik o'tish
+- Ko'rish tarixi, ulashish (Telegram), oldingi/keyingi qism tugmalari, qidiruv tavsiyalari ("/" tugmasi)
 - Katalog: janr, yil, fasl, holat, format, yosh chegarasi, til bo'yicha filtrlar va saralash
 - Tepada "Janrlar" menyusi (janrlar, yillar, fasllar), tasodifiy anime tugmasi
 - "Mening ro'yxatim": Ko'ryapman / Rejada / Ko'rib bo'ldim / Tashlab ketdim / Sevimlilar

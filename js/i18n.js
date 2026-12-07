@@ -1,0 +1,266 @@
+/*
+  SAYT TILLARI: o'zbekcha (uz) va ruscha (ru)
+  Yangi matn qo'shish: DICT ichiga kalit va ikkala tildagi tarjimani yozing.
+*/
+(function () {
+  const DICT = {
+    // Menyu va umumiy
+    "nav.home": ["Bosh sahifa", "Главная"],
+    "nav.catalog": ["Katalog", "Каталог"],
+    "nav.anime": ["Anime", "Аниме"],
+    "nav.multfilm": ["Multfilmlar", "Мультфильмы"],
+    "nav.kino": ["Kinolar", "Фильмы"],
+    "nav.genres": ["Janrlar", "Жанры"],
+    "nav.random": ["Tasodifiy", "Случайное"],
+    "nav.mylist": ["Mening ro'yxatim", "Мой список"],
+    "nav.settings": ["Sozlamalar", "Настройки"],
+    "search.ph": ["Nomi, janri, studiyasi...", "Название, жанр, студия..."],
+    "search.all": ["Barcha natijalar", "Все результаты"],
+    "search.none": ["Hech narsa topilmadi", "Ничего не найдено"],
+    "donate.btn": ["Qo'llab-quvvatlash", "Поддержать"],
+    "donate.title": ["AnimeFan'ni qo'llab-quvvatlang", "Поддержите AnimeFan"],
+    "donate.text": ["Sayt hamma uchun bepul. Agar sizga yoqqan bo'lsa, istalgan miqdorda yordam berishingiz mumkin — bu saytni rivojlantirishga sarflanadi. Rahmat!", "Сайт бесплатный для всех. Если он вам нравится, вы можете помочь любой суммой — она пойдёт на развитие сайта. Спасибо!"],
+    "donate.card": ["Karta raqami", "Номер карты"],
+    "donate.copy": ["Nusxalash", "Копировать"],
+    "donate.copied": ["Nusxalandi ✓", "Скопировано ✓"],
+    "donate.pay": ["To'lash", "Оплатить"],
+    "donate.box.title": ["Sayt sizga yoqdimi?", "Вам нравится сайт?"],
+    "donate.box.text": ["AnimeFan bepul — loyihani qo'llab-quvvatlab, yangi videolar qo'shilishiga yordam bering.", "AnimeFan бесплатный — поддержите проект, чтобы появлялось больше видео."],
+    "donate.setup": ["<b>Hali sozlanmagan.</b> <code>js/config.js</code> faylida Payme / Click havolangizni yoki karta raqamingizni yozing. Bu eslatma faqat sizning kompyuteringizda ko'rinadi.", "<b>Ещё не настроено.</b> Укажите ссылку Payme / Click или номер карты в файле <code>js/config.js</code>. Эта подсказка видна только на вашем компьютере."],
+    "footer.rights": ["Videolar mualliflik huquqi egalariga tegishli.", "Видео принадлежат правообладателям."],
+    "footer.donate": ["❤ Saytni qo'llab-quvvatlash", "❤ Поддержать сайт"],
+    "close": ["Yopish", "Закрыть"],
+
+    // Turlar
+    "type.anime": ["Anime", "Аниме"],
+    "type.multfilm": ["Multfilm", "Мультфильм"],
+    "type.kino": ["Kino", "Фильм"],
+    "types.anime": ["Anime", "Аниме"],
+    "types.multfilm": ["Multfilmlar", "Мультфильмы"],
+    "types.kino": ["Kinolar", "Фильмы"],
+    "format.Serial": ["Serial", "Сериал"],
+    "format.Film": ["Film", "Фильм"],
+    "season.qish": ["Qish", "Зима"],
+    "season.bahor": ["Bahor", "Весна"],
+    "season.yoz": ["Yoz", "Лето"],
+    "season.kuz": ["Kuz", "Осень"],
+    "status.ongoing": ["Davom etmoqda", "Онгоинг"],
+    "status.finished": ["Tugagan", "Завершён"],
+
+    // Bosh sahifa
+    "home.welcome": ["AnimeFan'ga xush kelibsiz!", "Добро пожаловать в AnimeFan!"],
+    "home.welcome.text": ["Bu yerda anime, multfilm va kinolarni bepul tomosha qilasiz. Videolar tez orada qo'shiladi — kuzatib boring!", "Здесь можно бесплатно смотреть аниме, мультфильмы и фильмы. Скоро появятся новые видео — следите за обновлениями!"],
+    "home.continue": ["Davom ettirish", "Продолжить просмотр"],
+    "home.new": ["Yangi qo'shilganlar", "Новинки"],
+    "home.uzbek": ["O'zbek tilida", "На узбекском"],
+    "home.genres": ["Janrlar", "Жанры"],
+    "home.all": ["Barchasi →", "Все →"],
+    "watch.btn": ["Tomosha qilish", "Смотреть"],
+    "eps": ["qism", "сер."],
+    "eps.of": ["{n} qism", "{n} сер."],
+    "film": ["Film", "Фильм"],
+
+    // Katalog
+    "cat.title": ["Katalog", "Каталог"],
+    "cat.search": ["Qidiruv: “{q}”", "Поиск: «{q}»"],
+    "cat.count": ["{n} ta", "{n}"],
+    "cat.filters": ["Filtrlar", "Фильтры"],
+    "cat.clear": ["Tozalash", "Сбросить"],
+    "cat.query": ["Qidiruv", "Поиск"],
+    "cat.type": ["Turi", "Тип"],
+    "cat.genres": ["Janrlar", "Жанры"],
+    "cat.genres.hint": ["bir nechtasini tanlash mumkin", "можно выбрать несколько"],
+    "cat.year": ["Yili", "Год"],
+    "cat.season": ["Fasli", "Сезон года"],
+    "cat.status": ["Holati", "Статус"],
+    "cat.format": ["Format", "Формат"],
+    "cat.age": ["Yosh chegarasi", "Возрастной рейтинг"],
+    "cat.age.hint": ["shu yoshgacha", "не старше"],
+    "cat.lang": ["Tili", "Язык"],
+    "cat.all": ["Hammasi", "Все"],
+    "cat.empty": ["Bu filtrlar bo'yicha hech narsa topilmadi.", "По этим фильтрам ничего не найдено."],
+    "cat.reset": ["Filtrlarni tozalash", "Сбросить фильтры"],
+    "sort.new": ["Yangi qo'shilganlar", "Сначала новые"],
+    "sort.year": ["Yili: yangidan eskiga", "Год: сначала новые"],
+    "sort.old": ["Yili: eskidan yangiga", "Год: сначала старые"],
+    "sort.az": ["Nomi: A–Z", "Название: А–Я"],
+    "menu.years": ["Yillar", "Годы"],
+    "menu.decade": ["{d}-yillar", "{d}-е"],
+    "menu.seasons": ["Fasllar", "Сезоны года"],
+    "menu.types": ["Turlar", "Типы"],
+    "menu.status": ["Holati", "Статус"],
+
+    // Ro'yxatlar
+    "list.title": ["Mening ro'yxatim", "Мой список"],
+    "list.fav": ["♥ Sevimlilar", "♥ Избранное"],
+    "list.history": ["🕘 Tarix", "🕘 История"],
+    "list.watching": ["Ko'ryapman", "Смотрю"],
+    "list.planned": ["Rejada", "Запланировано"],
+    "list.completed": ["Ko'rib bo'ldim", "Просмотрено"],
+    "list.dropped": ["Tashlab ketdim", "Брошено"],
+    "list.empty": ["Bu ro'yxat hozircha bo'sh. Video sahifasida <b>“Ro'yxatga qo'shish”</b> tugmasini bosing.<br><small>Ro'yxat shu brauzerda saqlanadi.</small>", "Список пока пуст. Нажмите <b>«Добавить в список»</b> на странице видео.<br><small>Список хранится в этом браузере.</small>"],
+    "list.history.empty": ["Hali hech narsa ko'rilmagan.", "Вы ещё ничего не смотрели."],
+    "list.history.clear": ["Tarixni tozalash", "Очистить историю"],
+    "list.add": ["+ Ro'yxatga qo'shish", "+ Добавить в список"],
+    "list.remove": ["Ro'yxatdan olib tashlash", "Убрать из списка"],
+    "list.added": ["“{l}” ro'yxatiga qo'shildi", "Добавлено в «{l}»"],
+    "list.removed": ["Ro'yxatdan olib tashlandi", "Убрано из списка"],
+    "fav.add": ["Sevimlilarga qo'shish", "В избранное"],
+    "fav.added": ["Sevimlilarga qo'shildi ♥", "Добавлено в избранное ♥"],
+    "fav.removed": ["Sevimlilardan olib tashlandi", "Убрано из избранного"],
+    "ago.now": ["hozirgina", "только что"],
+    "ago.min": ["{n} daqiqa oldin", "{n} мин. назад"],
+    "ago.hour": ["{n} soat oldin", "{n} ч. назад"],
+    "ago.day": ["{n} kun oldin", "{n} дн. назад"],
+
+    // Video sahifasi
+    "w.notfound": ["Video topilmadi.", "Видео не найдено."],
+    "w.episodes": ["Qismlar", "Серии"],
+    "w.prev": ["◀ Oldingi qism", "◀ Предыдущая"],
+    "w.next": ["Keyingi qism ▶", "Следующая ▶"],
+    "w.nextSoon": ["Keyingi qism ochilmoqda...", "Открываем следующую серию..."],
+    "w.share": ["Ulashish", "Поделиться"],
+    "w.copyLink": ["Havola nusxalandi", "Ссылка скопирована"],
+    "w.similar": ["O'xshashlari", "Похожее"],
+    "w.type": ["Turi", "Тип"],
+    "w.year": ["Yili", "Год"],
+    "w.status": ["Holati", "Статус"],
+    "w.eps": ["Qismlar", "Эпизоды"],
+    "w.eps.total": ["{n} ta", "{n}"],
+    "w.eps.site": ["saytda {n} ta", "на сайте {n}"],
+    "w.eps.film": ["{n} qismli film", "фильм из {n} частей"],
+    "w.genres": ["Janrlar", "Жанры"],
+    "w.age": ["Yosh chegarasi", "Возраст"],
+    "w.lang": ["Tili", "Язык"],
+    "w.studio": ["Studiya", "Студия"],
+    "w.alt": ["Boshqa nomi", "Другое название"],
+
+    // Sozlamalar
+    "set.title": ["Sozlamalar", "Настройки"],
+    "set.lang": ["Sayt tili", "Язык сайта"],
+    "set.theme": ["Mavzu", "Тема"],
+    "set.theme.dark": ["🌙 Tungi", "🌙 Тёмная"],
+    "set.theme.light": ["☀️ Kunduzgi", "☀️ Светлая"],
+    "set.kids": ["Bolalar rejimi", "Детский режим"],
+    "set.kids.hint": ["16+ va 18+ videolarni yashiradi", "Скрывает видео 16+ и 18+"],
+    "set.autonext": ["Keyingi qismni avtomatik ochish", "Автопереход к следующей серии"],
+    "set.autonext.hint": ["Qism tugagach, keyingisi o'zi boshlanadi", "После окончания серии включается следующая"],
+    "set.cards": ["Kartochkalar o'lchami", "Размер карточек"],
+    "set.cards.big": ["Katta", "Крупные"],
+    "set.cards.small": ["Kichik", "Мелкие"],
+    "set.data": ["Ma'lumotlar", "Данные"],
+    "set.clearHistory": ["Ko'rish tarixini tozalash", "Очистить историю просмотров"],
+    "set.cleared": ["Tarix tozalandi", "История очищена"],
+    "set.on": ["Yoqilgan", "Вкл."],
+    "set.off": ["O'chirilgan", "Выкл."],
+    "top": ["Tepaga", "Наверх"],
+
+    // Pleer
+    "p.speed": ["Tezlik", "Скорость"],
+    "p.quality": ["Sifat", "Качество"],
+    "p.auto": ["Avto", "Авто"],
+    "p.normal": ["Oddiy (1x)", "Обычная (1x)"],
+    "p.resume": ["Davom ettirilmoqda: ", "Продолжаем с "],
+    "p.volume": ["Ovoz", "Громкость"],
+    "p.unavail": ["Bu video uchun mavjud emas", "Недоступно для этого видео"],
+    "p.loadFail": ["Videoni yuklab bo'lmadi", "Не удалось загрузить видео"],
+    "p.openSource": ["Asl manbada ochish", "Открыть в источнике"],
+    "p.play": ["Ijro / Pauza (Space)", "Воспроизвести / Пауза (Space)"],
+    "p.back": ["10 s orqaga (←)", "Назад на 10 с (←)"],
+    "p.fwd": ["10 s oldinga (→)", "Вперёд на 10 с (→)"],
+    "p.mute": ["Ovoz (M)", "Звук (M)"],
+    "p.pip": ["Kichik oyna", "Картинка в картинке"],
+    "p.fs": ["To'liq ekran (F)", "Полный экран (F)"],
+    "p.err2": ["Video havolasi noto'g'ri.", "Неверная ссылка на видео."],
+    "p.err5": ["Bu videoni brauzeringiz o'ynata olmadi.", "Ваш браузер не смог воспроизвести видео."],
+    "p.err100": ["Video topilmadi — o'chirilgan yoki yopiq.", "Видео не найдено — удалено или скрыто."],
+    "p.err101": ["Video egasi uni boshqa saytlarda ko'rsatishni taqiqlagan.", "Владелец запретил показ этого видео на других сайтах."],
+    "p.err153": ["Videoni yuklab bo'lmadi. Saytni http:// yoki https:// orqali oching.", "Не удалось загрузить видео. Откройте сайт через http:// или https://."]
+  };
+
+  // Ma'lumotlardagi so'zlar tarjimasi (uz → ru)
+  const WORDS = {
+    // janrlar
+    "Jangari": "Боевик", "Fantastika": "Фэнтези", "Maktab": "Школа", "Mistika": "Мистика",
+    "Sarguzasht": "Приключения", "Komediya": "Комедия", "Bolalar": "Детский", "Ilmiy-fantastika": "Научная фантастика",
+    "Isekai": "Исекай", "Drama": "Драма", "Psixologik": "Психологический", "Romantika": "Романтика",
+    "Oilaviy": "Семейный", "Ta'limiy": "Обучающий", "Jinoyat": "Криминал", "Tarixiy": "Исторический",
+    "Detektiv": "Детектив", "Kundalik hayot": "Повседневность", "Mexa": "Меха", "Dahshat": "Ужасы", "Ertak": "Сказка",
+    // tillar
+    "Rus tilida": "На русском", "O'zbek tilida": "На узбекском", "Yaponcha, rus subtitrli": "Японский, русские субтитры",
+    // studiyalar
+    "Mosfilm": "Мосфильм", "Gorkiy kinostudiyasi": "Киностудия Горького", "Soyuzmultfilm": "Союзмультфильм",
+    "Melnitsa": "Мельница", "Aeroplan": "Аэроплан", "Riki": "Рики",
+    // eslatmalar
+    "Rasmiy kanalda bepul faqat 1-qism": "На официальном канале бесплатно только 1 серия",
+    "Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "На официальном канале бесплатно только 1 серия (режиссёрская версия)",
+    "Rasmiy kanalda bepul faqat 1-qism. Rus subtitrlari avtomatik yoqiladi": "На официальном канале бесплатно только 1 серия. Русские субтитры включаются автоматически",
+    "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi": "Официальный канал бесплатно показывает избранные серии"
+  };
+
+  // Qism nomlaridagi iboralar
+  const EP_PHRASES = [
+    ["Barcha qismlar ketma-ket", "Все серии подряд"], ["Barcha qismlar (mega to'plam)", "Все серии (мега-сборник)"],
+    ["Yangi yil to'plami", "Новогодний сборник"], ["Sarguzasht qismlari", "Приключенческие серии"],
+    ["Xuddi kinodagidek", "Как в кино"], ["Oshxonada", "На кухне"], ["Futbol ishqibozi", "Футбольный болельщик"],
+    ["Buvisi", "Бабушка"], ["Kaktus", "Кактус"], ["Shamaxa malikasi", "Шамаханская царица"],
+    ["Uzoq qirg'oqlarda", "На дальних берегах"], ["Ot bilan yurish", "Ход конём"], ["Misr malikasi", "Принцесса Египта"],
+    ["Oq toychoq", "Белый жеребёнок"], ["Qaysar jo'ja", "Упрямый цыплёнок"],
+    ["Zumrad va Qimmat", "Зумрад и Киммат"], ["Echki va yetti uloqcha", "Волк и семеро козлят"],
+    ["Irkit o'rdakcha", "Гадкий утёнок"], ["Qizil qalpoqcha", "Красная шапочка"],
+    ["(to'liq)", "(полностью)"], ["(to'plam)", "(сборник)"]
+  ];
+
+  const LANGS = ["uz", "ru"];
+  let lang = "uz";
+  try {
+    const saved = localStorage.getItem("animefan.lang");
+    if (saved && LANGS.includes(JSON.parse(saved))) lang = JSON.parse(saved);
+  } catch (e) {}
+
+  const idx = () => (lang === "ru" ? 1 : 0);
+  function t(key, params) {
+    const row = DICT[key];
+    let s = row ? row[idx()] : key;
+    if (params) Object.keys(params).forEach((k) => (s = s.split("{" + k + "}").join(params[k])));
+    return s;
+  }
+  const w = (s) => (lang === "ru" && s && WORDS[s]) || s || "";
+  const hasCyr = (s) => /[а-яё]/i.test(s || "");
+
+  function ep(s) {
+    if (lang !== "ru" || !s) return s || "";
+    EP_PHRASES.forEach(([a, b]) => (s = s.split(a).join(b)));
+    return s
+      .replace(/(\d+)\s*[–-]\s*(\d+)-qismlar/g, "серии $1–$2")
+      .replace(/(\d+)-mavsum/g, "$1 сезон")
+      .replace(/(\d+)-qism/g, "$1 серия")
+      .replace(/(\d+)-son/g, "выпуск $1");
+  }
+
+  // Video nomi va tavsifi tanlangan tilda
+  const title = (m) => (lang === "ru" && hasCyr(m.alt) ? m.alt : m.title);
+  const subtitle = (m) => (lang === "ru" && hasCyr(m.alt) ? m.title : m.alt || "");
+  const desc = (m) => (lang === "ru" && window.MOVIES_RU && window.MOVIES_RU[m.id]) || m.desc || "";
+
+  function setLang(l) {
+    if (!LANGS.includes(l)) return;
+    lang = l;
+    try { localStorage.setItem("animefan.lang", JSON.stringify(l)); } catch (e) {}
+    applyStatic();
+    document.dispatchEvent(new CustomEvent("langchange"));
+  }
+
+  // HTML'dagi data-i18n belgili elementlarni tarjima qiladi
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      el.title = t(el.dataset.i18nTitle);
+      el.setAttribute("aria-label", el.title);
+    });
+  }
+
+  window.AF_I18N = { t, w, ep, title, subtitle, desc, setLang, applyStatic, get lang() { return lang; } };
+})();

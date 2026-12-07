@@ -26,6 +26,9 @@
     episodes  bir nechta qism bo'lsa:
               [ { title: "1-qism", youtube: "https://youtu.be/..." }, ... ]
 
+  Ruscha tavsifni js/data-ru.js fayliga yozing (kalit — shu yerdagi "id").
+  Ruscha nom "alt" maydonidan olinadi.
+
   DIQQAT: faqat RASMIY kanallardagi videolarni qo'ying.
 */
 const ytLink = (id) => "https://www.youtube.com/watch?v=" + id;
