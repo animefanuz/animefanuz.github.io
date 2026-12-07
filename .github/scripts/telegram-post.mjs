@@ -38,8 +38,12 @@ const config = evalWindow(readNow("js/config.js")).SITE_CONFIG || {};
 const channelRaw = String((config.telegram && config.telegram.channel) || "").trim();
 const CHAT = channelRaw.replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
 
-const nowMovies = evalWindow(readNow("js/data.js")).MOVIES || [];
-const nowArts = evalWindow(readNow("js/articles.js")).ARTICLES || [];
+// Kanalga faqat anime joylanadi (multfilm va kinolar post qilinmaydi)
+const ONLY_TYPES = ["anime"];
+const allNowMovies = evalWindow(readNow("js/data.js")).MOVIES || [];
+const nowMovies = allNowMovies.filter((m) => ONLY_TYPES.includes(m.type));
+// Maqola faqat muqovasi anime bo'lsa joylanadi
+const nowArts = (evalWindow(readNow("js/articles.js")).ARTICLES || []).filter((a) => nowMovies.some((m) => m.id === a.cover));
 
 /* ---------- Matn tayyorlash ---------- */
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -126,14 +130,16 @@ async function main() {
         const a = nowArts.find((x) => x.id === id);
         if (m) jobs.push({ kind: "movie", m });
         else if (a) jobs.push({ kind: "article", a });
+        else if (allNowMovies.some((x) => x.id === id)) console.log("O'tkazib yuborildi (anime emas):", id);
         else console.log("Topilmadi:", id);
       });
     }
   } else {
     const oldMovies = evalWindow(readAt(BEFORE, "js/data.js")).MOVIES;
     const oldArts = evalWindow(readAt(BEFORE, "js/articles.js")).ARTICLES;
+    // eski holatda boshqa turda bo'lib, endi animega aylangan video ham "yangi" hisoblanadi
     if (!oldMovies) { console.log("Oldingi holat topilmadi — hech narsa post qilinmaydi."); return; }
-    const oldById = new Map(oldMovies.map((m) => [m.id, m]));
+    const oldById = new Map(oldMovies.filter((m) => ONLY_TYPES.includes(m.type)).map((m) => [m.id, m]));
     nowMovies.forEach((m) => {
       const old = oldById.get(m.id);
       if (!old) { jobs.push({ kind: "movie", m }); return; }
