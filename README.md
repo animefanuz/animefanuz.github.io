@@ -4,6 +4,9 @@ Anime, multfilm va kinolarni onlayn ko'rish uchun sayt.
 
 ## Imkoniyatlar
 - Bo'limlar: Bosh sahifa, Anime, Multfilmlar, Kinolar + qidiruv
+- Katalog: janr, yil, fasl, holat, format, yosh chegarasi, til bo'yicha filtrlar va saralash
+- Tepada "Janrlar" menyusi (janrlar, yillar, fasllar), tasodifiy anime tugmasi
+- "Mening ro'yxatim": Ko'ryapman / Rejada / Ko'rib bo'ldim / Tashlab ketdim / Sevimlilar
 - Ko'p qismli anime/seriallar (qismlar ro'yxati)
 - Pleer: **tezlik 0.5x – 2x**, **sifat 144p – 1080p** (+ Avto)
 - To'xtagan joydan davom ettirish, "Davom ettirish" qatori
