@@ -175,17 +175,30 @@
       return `<div class="ad-wrap"><small class="ad-note">${t("ad.label")}</small>${link ? `<a class="ad-banner" href="${esc(link)}" target="_blank" rel="noopener sponsored">${img}</a>` : `<div class="ad-banner">${img}</div>`}</div>`;
     }
     if (!ADS.phone) return "";
-    const tel = String(ADS.phone).replace(/[^\d+]/g, "");
     return `
       <div class="ad-wrap">
-        <a class="ad-slot" href="tel:${esc(tel)}">
+        <div class="ad-slot">
           <span class="ad-badge">${t("ad.label")}</span>
-          <span class="ad-ico" aria-hidden="true">📢</span>
-          <span class="ad-body"><b>${t("ad.title")}</b><small>${t("ad.text")}</small></span>
-          <span class="ad-phone"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>${esc(ADS.phone)}</span>
-        </a>
+          <a class="ad-main" href="#/reklama">
+            <span class="ad-ico" aria-hidden="true">📢</span>
+            <span class="ad-body"><b>${t("ad.title")}</b><small>${t("ad.text")}</small><em>${t("ad.more")}</em></span>
+          </a>
+          ${phoneLink("ad-phone")}
+        </div>
       </div>`;
   }
+  const PHONE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>';
+  function phoneLink(cls) {
+    if (!ADS.phone) return "";
+    return `<a class="${cls}" href="tel:${esc(String(ADS.phone).replace(/[^\d+]/g, ""))}">${PHONE_ICON}${esc(ADS.phone)}</a>`;
+  }
+
+  /* ---------- Statistika yordamchilari ---------- */
+  const ST = window.AnimeFanStats || { enabled: false, pageview() {}, movieViews: async () => null, topViews: async () => [], lastDays: async () => [] };
+  const fmtNum = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const tile = (value, label) => `<div class="st-tile"><b>${value}</b><span>${label}</span></div>`;
+  const sumOf = (rows, key, last) => rows.slice(-last).reduce((s, r) => s + r[key], 0);
+  document.querySelectorAll("[data-stats-link]").forEach((el) => (el.hidden = !ST.enabled));
 
   /* ---------- Sozlamalar oynasi ---------- */
   function openSettings() {
@@ -314,14 +327,196 @@
       adSlot("home") +
       section(t("home.continue"), cont, "#/royxat/history") +
       section(t("home.new"), sortList(M.slice(), "new").slice(0, 12), "#/katalog?sort=new") +
+      `<div id="topViewed"></div>` +
       section(t("home.uzbek"), M.filter((m) => m.lang === "O'zbek tilida"), "#/katalog?til=" + encodeURIComponent("O'zbek tilida")) +
       section(typeMany("anime"), M.filter((m) => m.type === "anime"), "#/anime") +
       section(typeMany("multfilm"), M.filter((m) => m.type === "multfilm"), "#/multfilm") +
       section(typeMany("kino"), M.filter((m) => m.type === "kino"), "#/kino") +
+      (ARTS.length ? `
+      <section class="section">
+        <div class="section-head"><h2>${t("art.title")}</h2><a class="more" href="#/maqolalar">${t("home.all")}</a></div>
+        <div class="art-grid">${ARTS.slice(0, 3).map(artCard).join("")}</div>
+      </section>` : "") +
       `<section class="section">
         <div class="section-head"><h2>${t("home.genres")}</h2></div>
         <div class="genre-cloud">${ALL_GENRES.map((g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(I.w(g))}<small>${M.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>
       </section>`;
+
+    // Eng ko'p ko'rilganlar (statistika ulangan bo'lsa)
+    ST.topViews(16).then((top) => {
+      const box = document.getElementById("topViewed");
+      const items = top.map((x) => ({ m: M.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m).slice(0, 12);
+      if (!box || items.length < 3) return;
+      box.outerHTML = `
+        <section class="section">
+          <div class="section-head"><h2>🔥 ${t("home.popular")}</h2></div>
+          <div class="row">${items.map(({ m, n }) => card(m, "👁 " + t("st.views", { n: fmtNum(n) }))).join("")}</div>
+        </section>`;
+    }, () => {});
+  }
+
+  /* ---------- Maqolalar ---------- */
+  const ARTS = (window.ARTICLES || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const tr = (pair) => (Array.isArray(pair) ? (I.lang === "ru" && pair[1]) || pair[0] : pair || "");
+  const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
+  const fmtDate = (d) => {
+    const x = new Date(d + "T12:00:00");
+    if (isNaN(x)) return d;
+    return I.lang === "ru" ? x.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) : x.getDate() + "-" + UZ_MONTHS[x.getMonth()] + ", " + x.getFullYear();
+  };
+  const byId = (id) => ALL.find((m) => m.id === id);
+  function artCover(a) { const m = byId(a.cover); return m ? m.banner || m.poster : ""; }
+  function artCard(a) {
+    const m = byId(a.cover);
+    return `
+      <a class="art-card" href="#/maqola/${esc(a.id)}">
+        <div class="art-img">${m ? `<img src="${m.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}<span class="art-type ${a.type === "news" ? "news" : ""}">${t(a.type === "news" ? "art.news" : "art.review")}</span></div>
+        <div class="art-body">
+          <small>${fmtDate(a.date)}</small>
+          <b>${esc(tr(a.title))}</b>
+          <p>${esc(tr(a.intro))}</p>
+          <span class="art-more">${t("art.read")}</span>
+        </div>
+      </a>`;
+  }
+  function renderArticles() {
+    document.title = t("art.title") + " — AnimeFan";
+    app.innerHTML = `
+      <section class="section">
+        <div class="section-head"><h2>${t("art.title")} <small>${ARTS.length}</small></h2></div>
+        <div class="art-grid">${ARTS.map(artCard).join("")}</div>
+      </section>`;
+  }
+  function renderArticle(id) {
+    const a = ARTS.find((x) => x.id === id);
+    if (!a) { app.innerHTML = `<section class="section"><p class="empty">${t("art.notfound")} <a href="#/maqolalar">${t("art.back")}</a></p></section>`; return; }
+    document.title = tr(a.title) + " — AnimeFan";
+    const cover = artCover(a);
+    const movieRow = (m) => `
+      <div class="art-movie">
+        <a class="thumb" href="#/watch/${m.id}">${m.poster ? `<img src="${m.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}</a>
+        <div>
+          <a class="art-movie-title" href="#/watch/${m.id}">${esc(titleOf(m))}</a>
+          <small>${[typeOne(m.type), m.year, m.age, m.lang ? I.w(m.lang) : ""].filter(Boolean).map(esc).join(" · ")}</small>
+          <p>${esc(I.desc(m))}</p>
+          <a class="btn btn-primary" href="#/watch/${m.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> ${t("art.watch")}</a>
+        </div>
+      </div>`;
+    app.innerHTML = `
+      <article class="article">
+        <a class="art-back" href="#/maqolalar">${t("art.back")}</a>
+        ${cover ? `<div class="art-cover"><img src="${cover}" data-fb="${(byId(a.cover) || {}).poster || ""}" alt="" onerror="retryImg(this)"></div>` : ""}
+        <div class="art-meta"><span class="art-type ${a.type === "news" ? "news" : ""}">${t(a.type === "news" ? "art.news" : "art.review")}</span> ${fmtDate(a.date)}</div>
+        <h1>${esc(tr(a.title))}</h1>
+        <p class="art-intro">${esc(tr(a.intro))}</p>
+        ${(a.blocks || []).map((b) => {
+          const ms = (b.movies || []).map((mid) => M.find((m) => m.id === mid)).filter(Boolean);
+          return `
+            <section class="art-block">
+              ${b.h ? `<h2>${esc(tr(b.h))}</h2>` : ""}
+              ${b.text ? `<p>${esc(tr(b.text))}</p>` : ""}
+              ${ms.map(movieRow).join("")}
+            </section>`;
+        }).join("")}
+        <a class="art-back" href="#/maqolalar">${t("art.back")}</a>
+      </article>`;
+  }
+
+  /* ---------- Statistika sahifasi ---------- */
+  function renderStats() {
+    document.title = t("st.title") + " — AnimeFan";
+    if (!ST.enabled) {
+      app.innerHTML = `<section class="section"><div class="section-head"><h2>${t("st.title")}</h2></div><p class="empty">${t("st.off")}${isLocal ? "<br>" + t("st.setup") : ""}</p></section>`;
+      return;
+    }
+    app.innerHTML = `<section class="section"><div class="section-head"><h2>${t("st.title")}</h2></div><p class="empty">${t("c.loading")}</p></section>`;
+    Promise.all([ST.lastDays(30), ST.topViews(20)]).then(([days, top]) => {
+      if (!location.hash.startsWith("#/statistika")) return;
+      const today = days[days.length - 1] || { views: 0, visitors: 0 };
+      const max = Math.max(1, ...days.map((d) => d.visitors));
+      const short = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+      const topItems = top.map((x) => ({ m: ALL.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m);
+      const topMax = Math.max(1, ...topItems.map((x) => x.n));
+      app.innerHTML = `
+        <section class="section stats-page">
+          <div class="section-head"><h2>${t("st.title")}</h2></div>
+          <div class="st-tiles">
+            ${tile(fmtNum(today.visitors), t("st.today"))}
+            ${tile(fmtNum(today.views), t("st.todayViews"))}
+            ${tile(fmtNum(sumOf(days, "visitors", 7)), t("st.week"))}
+            ${tile(fmtNum(sumOf(days, "visitors", 30)), t("st.month"))}
+            ${tile(fmtNum(sumOf(days, "views", 30)), t("st.monthViews"))}
+          </div>
+          <div class="st-card">
+            <h3>${t("st.chart")}</h3>
+            <div class="st-chart" role="img" aria-label="${t("st.chart")}">
+              <div class="st-axis"><span>${fmtNum(max)}</span><span>${fmtNum(Math.round(max / 2))}</span><span>0</span></div>
+              <div class="st-bars">
+                ${days.map((d) => `<div class="st-col" tabindex="0" data-tip="${esc(t("st.tip", { d: short(d.day), v: fmtNum(d.visitors), p: fmtNum(d.views) }))}"><i style="height:${(d.visitors / max) * 100}%"></i></div>`).join("")}
+              </div>
+            </div>
+            <div class="st-xlabels"><span>${short(days[0].day)}</span><span>${short(days[14].day)}</span><span>${short(days[29].day)}</span></div>
+            <details class="st-table">
+              <summary>${t("st.table")}</summary>
+              <table><thead><tr><th>${t("st.date")}</th><th>${t("st.visitors")}</th><th>${t("st.pages")}</th></tr></thead>
+              <tbody>${days.slice().reverse().map((d) => `<tr><td>${d.day}</td><td>${fmtNum(d.visitors)}</td><td>${fmtNum(d.views)}</td></tr>`).join("")}</tbody></table>
+            </details>
+            <small class="st-note">${t("st.note")}</small>
+          </div>
+          <div class="st-card">
+            <h3>${t("st.top")}</h3>
+            ${topItems.length ? `<ol class="st-top">${topItems.map(({ m, n }) => `
+              <li><a href="#/watch/${m.id}"><span class="st-name">${esc(titleOf(m))}</span><span class="st-meter"><i style="width:${(n / topMax) * 100}%"></i></span><b>${fmtNum(n)}</b></a></li>`).join("")}</ol>`
+              : `<p class="empty">${t("st.empty")}</p>`}
+          </div>
+        </section>`;
+    }, () => {
+      if (location.hash.startsWith("#/statistika")) app.innerHTML = `<section class="section"><p class="empty">${t("st.error")}</p></section>`;
+    });
+  }
+
+  /* ---------- Reklama sahifasi ---------- */
+  function renderAdsPage() {
+    document.title = t("ad.page.title") + " — AnimeFan";
+    const place = (title, text, icon) => `<div class="adp-place"><div class="adp-ico">${icon}</div><b>${title}</b><p>${text}</p><small>${t("ad.size")}</small></div>`;
+    app.innerHTML = `
+      <section class="section adp">
+        <div class="adp-hero">
+          <span class="ad-badge-inline">📢 ${t("ad.label")}</span>
+          <h1>${t("ad.page.title")}</h1>
+          <p>${t("ad.page.lead")}</p>
+          ${phoneLink("adp-phone")}
+        </div>
+        <div class="st-card">
+          <h3>${t("ad.page.stats")}</h3>
+          <div class="st-tiles" id="adStats">
+            ${tile(fmtNum(ALL.length), t("ad.page.videos"))}
+          </div>
+          ${ST.enabled ? `<a class="adp-link" href="#/statistika">${t("ad.statsLink")}</a>` : ""}
+        </div>
+        <div class="st-card">
+          <h3>${t("ad.page.who")}</h3>
+          <p class="adp-text">${t("ad.page.whoText")}</p>
+        </div>
+        <h3 class="adp-h">${t("ad.page.places")}</h3>
+        <div class="adp-places">
+          ${place(t("ad.place.home"), t("ad.place.homeText"), "🏠")}
+          ${place(t("ad.place.catalog"), t("ad.place.catalogText"), "🔎")}
+        </div>
+        <div class="st-card">
+          <h3>${t("ad.page.how")}</h3>
+          <ol class="adp-steps"><li>${t("ad.step1")}</li><li>${t("ad.step2")}</li><li>${t("ad.step3")}</li></ol>
+          <p class="adp-text">${t("ad.price")}</p>
+          ${phoneLink("adp-phone")}
+        </div>
+      </section>`;
+    if (ST.enabled) {
+      ST.lastDays(30).then((days) => {
+        const box = document.getElementById("adStats");
+        if (!box || !days.length) return;
+        box.insertAdjacentHTML("afterbegin", tile(fmtNum(sumOf(days, "visitors", 30)), t("st.month")) + tile(fmtNum(sumOf(days, "views", 30)), t("st.monthViews")));
+      }, () => {});
+    }
   }
 
   /* ---------- Katalog ---------- */
@@ -520,6 +715,7 @@
               ${infoRow(t("w.age"), m.age ? `<span class="age-pill">${esc(m.age)}</span>` : "")}
               ${infoRow(t("w.lang"), m.lang ? `<a href="#/katalog?til=${encodeURIComponent(m.lang)}">${esc(I.w(m.lang))}</a>` : "")}
               ${infoRow(t("w.studio"), esc(I.w(m.studio || "")))}
+              ${ST.enabled ? infoRow(t("w.views"), '<span id="viewsCount">…</span>') : ""}
             </dl>
             <p class="desc">${esc(I.desc(m))}</p>
             ${donateOn ? `
@@ -562,6 +758,13 @@
     if (social) {
       social.mountRating(document.getElementById("rateBox"), m.id, { toast });
       social.mountComments(document.getElementById("comments"), m.id, { toast, ep: many && m.format === "Serial" ? n : 0 });
+    }
+    if (ST.enabled) {
+      // route() oxirida ko'rish sanaladi, keyin o'qiymiz
+      setTimeout(() => ST.movieViews(m.id).then((v) => {
+        const el = document.getElementById("viewsCount");
+        if (el) el.textContent = v == null ? "—" : "👁 " + fmtNum(v);
+      }, () => {}), 0);
     }
 
     const source = ep ? Object.assign({ poster: m.poster, cc: m.cc }, ep, { id: epKey(m, n) }) : m;
@@ -642,16 +845,21 @@
     const path = parts.join("/");
     const samePage = path === lastPath;
     lastPath = path;
-    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === page));
+    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === (page === "maqola" ? "maqolalar" : page)));
     if (page === "katalog" && params.q) search.value = params.q; else if (page !== "katalog") search.value = "";
 
     if (page === "watch") renderWatch(parts[1] || "", parts[2]);
     else if (page === "katalog" || TYPE_KEYS.includes(page)) renderCatalog(page, params);
     else if (page === "search") location.replace(buildHash("katalog", { q: parts[1] || "" }));
     else if (page === "royxat") renderMyList(parts[1]);
-    else if (page === "tasodifiy" && M.length) location.replace("#/watch/" + M[Math.floor(Math.random() * M.length)].id);
+    else if (page === "maqolalar") renderArticles();
+    else if (page === "maqola") renderArticle(parts[1] || "");
+    else if (page === "statistika") renderStats();
+    else if (page === "reklama") renderAdsPage();
+    else if (page === "tasodifiy" && M.length) { location.replace("#/watch/" + M[Math.floor(Math.random() * M.length)].id); return; }
     else renderHome();
     if (page !== "watch" && !samePage) window.scrollTo(0, 0);
+    ST.pageview(page === "watch" && M.some((m) => m.id === parts[1]) ? parts[1] : null);
   }
   function rerender() { lastPath = null; const y = window.scrollY; route(); window.scrollTo(0, y); }
 

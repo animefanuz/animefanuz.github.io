@@ -38,14 +38,16 @@ window.SITE_CONFIG = {
   },
 
   /*
-    IZOHLAR VA REYTING — hamma tomoshabinlar bir-birining izohini ko'rishi uchun.
-    Firebase'dan olingan sozlamani shu yerga yozing (README.md → "Izohlar va reyting").
-    Bo'sh bo'lsa — izoh va baholar faqat har kimning o'z brauzerida saqlanadi.
+    IZOHLAR, REYTING VA STATISTIKA
+    Firebase'dan olingan sozlamani shu yerga yozing (README.md → "Izohlar, reyting va statistika").
+    Bo'sh bo'lsa — izoh va baholar faqat har kimning o'z brauzerida saqlanadi, statistika sanalmaydi.
+    measurementId ("G-...") — ixtiyoriy, Google Analytics uchun.
   */
   firebase: {
     apiKey: "",
     authDomain: "",
     projectId: "",
-    appId: ""
+    appId: "",
+    measurementId: ""
   }
 };

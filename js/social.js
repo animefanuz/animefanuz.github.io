@@ -26,7 +26,7 @@
       conn = (async () => {
         const [A, F, U] = await Promise.all([
           import(SDK + "firebase-app.js"),
-          import(SDK + "firebase-firestore.js"),
+          import(SDK + "firebase-firestore-lite.js"),
           import(SDK + "firebase-auth.js")
         ]);
         const app = A.initializeApp(FB);
@@ -107,7 +107,7 @@
     if (min < 60) return t("ago.min", { n: min });
     if (min < 1440) return t("ago.hour", { n: Math.floor(min / 60) });
     if (min < 1440 * 30) return t("ago.day", { n: Math.floor(min / 1440) });
-    return new Date(ts).toLocaleDateString(I.lang === "ru" ? "ru-RU" : "uz-UZ");
+    return new Date(ts).toLocaleDateString("ru-RU");
   }
   function avatar(name) {
     let h = 0;
@@ -259,5 +259,5 @@
     getComments(movie).then((l) => { list = l; drawList(); }, () => { failed = true; drawList(); });
   }
 
-  window.AnimeFanSocial = { shared, mountRating, mountComments };
+  window.AnimeFanSocial = { shared, connect, mountRating, mountComments };
 })();
