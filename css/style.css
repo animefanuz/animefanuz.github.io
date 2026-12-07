@@ -10,7 +10,7 @@
   --radius: 12px;
   --bg-rgb: 11,13,18;
   --text2: #cdd3de;
-  --topbar: linear-gradient(180deg, rgba(11,13,18,.98), rgba(11,13,18,.85));
+  --topbar: rgba(11,13,18,.97);
   --panel: rgba(17,20,28,.98);
   --warn: #f3d98b;
   color-scheme: dark;
@@ -25,7 +25,7 @@
   --muted: #5d6578;
   --bg-rgb: 244,245,249;
   --text2: #3b4255;
-  --topbar: linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,255,255,.9));
+  --topbar: rgba(255,255,255,.97);
   --panel: rgba(255,255,255,.98);
   --warn: #8a5a00;
   color-scheme: light;
@@ -48,7 +48,6 @@ main { flex: 1; }
   display: flex; align-items: center; gap: 18px;
   padding: 14px 4vw;
   background: var(--topbar);
-  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
 .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -127,7 +126,7 @@ main { flex: 1; }
 .poster .play-ico { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.4); opacity: 0; transition: .25s; }
 .card:hover .play-ico { opacity: 1; }
 .play-ico span { width: 50px; height: 50px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
-.tag { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(0,0,0,.72); backdrop-filter: blur(4px); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.tag { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(0,0,0,.78); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
 .tag.age { left: auto; right: 8px; background: rgba(255,46,99,.9); }
 .tag.eps { top: auto; bottom: 8px; }
 .tag.fav { top: auto; bottom: 8px; left: auto; right: 8px; color: var(--accent2); }
@@ -389,8 +388,7 @@ select:focus { border-color: var(--accent); }
   background:
     linear-gradient(120deg, rgba(var(--bg-rgb), .92), rgba(var(--bg-rgb), .86)) padding-box,
     linear-gradient(90deg, #ff2e63, #ffb400, #22c55e, #3b82f6, #a855f7, #ff2e63) border-box;
-  background-size: 100% 100%, 300% 100%;
-  animation: adBorder 6s linear infinite;
+  background-size: 100% 100%, 100% 100%;
   box-shadow: 0 10px 34px rgba(255,46,99,.18);
   transition: transform .2s;
   overflow: hidden;

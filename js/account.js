@@ -79,6 +79,7 @@
     const changed = (next && next.uid) !== (state.user && state.user.uid);
     state.user = next;
     state.ready = true;
+    origSet("animefan.acc.in", !!next);
     if (next && changed) await pull().catch(() => {});
     emit();
   }
@@ -153,7 +154,10 @@
     get user() { return state.user; },
     withGoogle, register, login, resetPassword, logout
   };
-  // Sahifa yuklanib bo'lgach ulanamiz — sayt sekinlashmasligi uchun
-  if (document.readyState === "complete") init();
-  else window.addEventListener("load", init, { once: true });
+  // Sahifa yuklanib, brauzer bo'sh qolgach ulanamiz — sayt sekinlashmasligi uchun.
+  // Oldin akkauntga kirgan bo'lsa — tezroq (tepadagi tugmada ismi chiqishi uchun).
+  const wasIn = store.get("animefan.acc.in", false);
+  const later = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(init, { timeout: 6000 }) : init()), wasIn ? 300 : 2500);
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later, { once: true });
 })();

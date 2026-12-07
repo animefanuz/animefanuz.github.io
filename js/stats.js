@@ -22,7 +22,8 @@
 
   // Sahifa yuklangandan keyin ulanamiz — sayt tezligiga ta'sir qilmasin
   const pageReady = new Promise((res) => {
-    const go = () => setTimeout(res, 1200);
+    // Brauzer bo'sh qolganda (foydalanuvchi hech narsa qilmayotganda) — telefon qotmasligi uchun
+    const go = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(res, { timeout: 6000 }) : res()), 2500);
     if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
   });
 

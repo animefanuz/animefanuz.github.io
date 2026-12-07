@@ -510,15 +510,25 @@
     const box = document.getElementById("heroBox");
     if (!box || list.length < 2) return;
     let cur = start;
+    // Faqat katta rasm va matn almashadi; pastdagi kichik rasmlar qayta chizilmaydi (telefonda yengil)
     const show = (k) => {
       cur = (k + list.length) % list.length;
-      box.innerHTML = hero(list[cur], list, cur);
+      const tmp = document.createElement("div");
+      tmp.innerHTML = hero(list[cur]);
+      const fresh = tmp.firstElementChild, old = box.querySelector(".hero");
+      if (!fresh || !old) return;
+      ["hero-bg", "hero-content"].forEach((cls) => {
+        const a = old.querySelector("." + cls), b = fresh.querySelector("." + cls);
+        if (a && b) a.replaceWith(b); else if (a) a.remove(); else if (b) old.prepend(b);
+      });
+      box.querySelectorAll(".hero-thumb").forEach((t, i) => { t.classList.toggle("on", i === cur); t.setAttribute("aria-selected", String(i === cur)); });
     };
     const restart = () => {
       clearInterval(heroTimer);
       heroTimer = setInterval(() => {
         if (!document.body.contains(box)) { clearInterval(heroTimer); return; }
-        if (!document.hidden) show(cur + 1);
+        // Sahifa yashirin bo'lsa yoki banner ko'rinmay qolgan bo'lsa (pastga tushilgan) — almashtirmaymiz
+        if (!document.hidden && box.getBoundingClientRect().bottom > 0) show(cur + 1);
       }, 8000);
     };
     box.addEventListener("click", (e) => {
