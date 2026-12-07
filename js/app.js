@@ -359,6 +359,64 @@
     });
   }
 
+  /* ---------- Ilova (PWA): Chrome / Safari orqali o'rnatish ---------- */
+  const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  async function installApp() {
+    const p = window.__installPrompt;
+    if (!p) {
+      // Brauzer o'zi taklif qilmasa — qo'lda o'rnatish yo'riqnomasini ko'rsatamiz
+      if (location.hash.startsWith("#/ilova")) {
+        const step = app.querySelector(".app-step.on") || app.querySelector(".app-step");
+        if (step) { step.scrollIntoView({ behavior: "smooth", block: "center" }); step.classList.add("flash"); setTimeout(() => step.classList.remove("flash"), 1600); }
+      } else location.hash = "#/ilova";
+      return;
+    }
+    p.prompt();
+    const r = await p.userChoice.catch(() => null);
+    window.__installPrompt = null;
+    if (r && r.outcome === "accepted") appInstalled();
+  }
+  function appInstalled() {
+    toast(t("app.installed"));
+    document.querySelectorAll(".app-banner-wrap").forEach((el) => el.remove());
+  }
+  window.addEventListener("appinstalled", () => { window.__installPrompt = null; appInstalled(); });
+  function appBanner() {
+    if (isStandalone() || store.get("animefan.appbanner.hide", false)) return "";
+    return `
+      <section class="section app-banner-wrap">
+        <div class="app-banner">
+          <img src="img/app/icon-192.png" alt="" width="52" height="52">
+          <div class="app-banner-body"><b>${t("app.bannerTitle")}</b><small>${t("app.bannerText")}</small></div>
+          <button type="button" class="btn btn-primary" data-install>📲 ${t("app.install")}</button>
+          <button type="button" class="app-banner-x" data-app-hide aria-label="${t("close")}" title="${t("close")}">×</button>
+        </div>
+      </section>`;
+  }
+  function renderAppPage() {
+    document.title = t("app.title") + " — AnimeFan";
+    const installed = isStandalone();
+    app.innerHTML = `
+      <section class="section app-page">
+        <div class="app-hero">
+          <img src="img/app/icon-512.png" alt="" width="112" height="112">
+          <div>
+            <h1>${t("app.title")}</h1>
+            <p>${t("app.sub")}</p>
+            ${installed ? `<p class="app-ok">✅ ${t("app.already")}</p>` : `<button type="button" class="btn btn-primary" data-install>📲 ${t("app.install")}</button>`}
+          </div>
+        </div>
+        <ul class="acc-perks app-perks"><li>${t("app.perk1")}</li><li>${t("app.perk2")}</li><li>${t("app.perk3")}</li></ul>
+        <div class="app-steps">
+          <div class="app-step${isIOS ? "" : " on"}"><h3>🤖 ${t("app.android")}</h3><ol>${t("app.androidSteps")}</ol></div>
+          <div class="app-step${isIOS ? " on" : ""}"><h3>🍏 ${t("app.ios")}</h3><ol>${t("app.iosSteps")}</ol></div>
+          <div class="app-step"><h3>💻 ${t("app.pc")}</h3><ol>${t("app.pcSteps")}</ol></div>
+        </div>
+        <p class="app-note">${t("app.note")}</p>
+      </section>`;
+  }
+
   /* ---------- Janrlar menyusi ---------- */
   function renderMegaMenu() {
     const decades = uniq(ALL_YEARS.map((y) => Math.floor(y / 10) * 10)).sort((a, b) => b - a);
@@ -539,6 +597,7 @@
     const others = sortList(M.filter((m) => m.type !== "anime"), "new").slice(0, 12);
     app.innerHTML =
       `<div id="heroBox">${hero(heroList[start] || M[0], heroList, start)}</div>` +
+      appBanner() +
       (anime.length ? `
       <section class="section anime-zone">
         <div class="section-head"><h2>🎌 ${t("home.anime")} <small>${anime.length}</small></h2><a class="more" href="#/anime">${t("home.all")}</a></div>
@@ -1032,6 +1091,9 @@
     if (e.target.closest("[data-donate]")) { e.preventDefault(); openDonate(); return; }
     if (e.target.closest("[data-settings]")) { openSettings(); return; }
     if (e.target.closest("[data-account]")) { openAccount(); return; }
+    if (e.target.closest("[data-install]")) { installApp(); return; }
+    const hideApp = e.target.closest("[data-app-hide]");
+    if (hideApp) { store.set("animefan.appbanner.hide", true); hideApp.closest(".app-banner-wrap")?.remove(); return; }
     if (e.target.closest("[data-lang-toggle]")) { I.setLang(I.lang === "uz" ? "ru" : "uz"); return; }
     const dd = e.target.closest("[data-dd]");
     if (dd) { ddPanel.hidden = !ddPanel.hidden; dd.setAttribute("aria-expanded", String(!ddPanel.hidden)); return; }
@@ -1084,6 +1146,7 @@
     else if (page === "maqola") renderArticle(parts[1] || "");
     else if (page === "statistika") renderStats();
     else if (page === "reklama") renderAdsPage();
+    else if (page === "ilova") renderAppPage();
     else if (page === "tasodifiy" && M.length) { location.replace("#/watch/" + M[Math.floor(Math.random() * M.length)].id); return; }
     else renderHome();
     if (page !== "watch" && !samePage) window.scrollTo(0, 0);
@@ -1092,6 +1155,11 @@
   function rerender() { lastPath = null; const y = window.scrollY; route(); window.scrollTo(0, y); }
 
   document.addEventListener("langchange", () => { applyLook(); rebuild(); renderMegaMenu(); drawAccountBtn(); rerender(); });
+
+  // Ilova (PWA) uchun service worker — internet uzilganda ham ochilishi uchun
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
 
   I.applyStatic();
   applyLook();

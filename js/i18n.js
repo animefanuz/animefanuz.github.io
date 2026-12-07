@@ -54,6 +54,33 @@
     "home.new": ["Yangi multfilm va kinolar", "Новые мультфильмы и фильмы"],
     "home.anime": ["Anime — rus tilida", "Аниме с русской озвучкой"],
     "home.animeEps": ["Barcha anime qismlari", "Все серии аниме"],
+    "app.link": ["📲 Ilova", "📲 Приложение"],
+    "app.title": ["AnimeFan ilovasi", "Приложение AnimeFan"],
+    "app.sub": ["Bepul. Google Play va App Store kerak emas — to'g'ridan-to'g'ri brauzerdan o'rnatiladi.", "Бесплатно. Google Play и App Store не нужны — устанавливается прямо из браузера."],
+    "app.install": ["O'rnatish", "Установить"],
+    "app.installed": ["Ilova o'rnatildi! Telefon ekranidagi AnimeFan belgisini bosing", "Приложение установлено! Нажмите на значок AnimeFan на экране"],
+    "app.already": ["Ilova o'rnatilgan — siz hozir uning ichidasiz.", "Приложение установлено — вы сейчас в нём."],
+    "app.bannerTitle": ["AnimeFan ilovasini o'rnating", "Установите приложение AnimeFan"],
+    "app.bannerText": ["Bepul, Google Play kerak emas. Telefoningiz ekranida AnimeFan belgisi paydo bo'ladi.", "Бесплатно, без Google Play. На экране телефона появится значок AnimeFan."],
+    "app.perk1": ["Telefon ekranida o'z belgisi bo'ladi — bir bosishda ochiladi", "Свой значок на экране телефона — открывается в одно касание"],
+    "app.perk2": ["To'liq ekranda, brauzer panellarisiz ochiladi", "Открывается на весь экран, без панелей браузера"],
+    "app.perk3": ["Yangilanishlar o'zi keladi — qayta yuklab olish shart emas", "Обновления приходят сами — ничего не нужно скачивать заново"],
+    "app.android": ["Android telefon (Chrome)", "Android (Chrome)"],
+    "app.androidSteps": [
+      "<li>Saytni <b>Chrome</b> brauzerida oching: animefanuz.github.io</li><li>Yuqoridagi <b>«O'rnatish»</b> tugmasini bosing. Tugma ishlamasa — o'ng yuqoridagi <b>⋮</b> menyusidan <b>«Ilovani o'rnatish»</b> yoki <b>«Bosh ekranga qo'shish»</b> ni tanlang</li><li><b>«O'rnatish»</b> ni tasdiqlang — ekranda AnimeFan belgisi paydo bo'ladi</li>",
+      "<li>Откройте сайт в браузере <b>Chrome</b>: animefanuz.github.io</li><li>Нажмите кнопку <b>«Установить»</b> выше. Если не сработает — в меню <b>⋮</b> справа вверху выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b></li><li>Подтвердите <b>«Установить»</b> — на экране появится значок AnimeFan</li>"
+    ],
+    "app.ios": ["iPhone / iPad (Safari)", "iPhone / iPad (Safari)"],
+    "app.iosSteps": [
+      "<li>Saytni <b>Safari</b> brauzerida oching: animefanuz.github.io</li><li>Pastdagi <b>«Ulashish»</b> tugmasini bosing (kvadrat va yuqoriga strelka ⬆️)</li><li>Ro'yxatdan <b>«Bosh ekranga»</b> (На экран «Домой») ni tanlang va <b>«Qo'shish»</b> ni bosing</li>",
+      "<li>Откройте сайт в <b>Safari</b>: animefanuz.github.io</li><li>Нажмите кнопку <b>«Поделиться»</b> внизу (квадрат со стрелкой ⬆️)</li><li>Выберите <b>«На экран «Домой»»</b> и нажмите <b>«Добавить»</b></li>"
+    ],
+    "app.pc": ["Kompyuter (Chrome yoki Edge)", "Компьютер (Chrome или Edge)"],
+    "app.pcSteps": [
+      "<li>Saytni <b>Chrome</b> yoki <b>Edge</b>da oching</li><li>Yuqoridagi <b>«O'rnatish»</b> tugmasini yoki manzil satrining o'ng tomonidagi o'rnatish belgisini bosing</li><li>AnimeFan alohida oynada ochiladi, ish stolida belgisi paydo bo'ladi</li>",
+      "<li>Откройте сайт в <b>Chrome</b> или <b>Edge</b></li><li>Нажмите кнопку <b>«Установить»</b> выше или значок установки справа в адресной строке</li><li>AnimeFan откроется в отдельном окне, а на рабочем столе появится значок</li>"
+    ],
+    "app.note": ["Ilova — bu saytning o'zi, shuning uchun u xavfsiz va hech qanday ruxsat so'ramaydi. Olib tashlash uchun belgini bosib turing va «O'chirish» ni tanlang.", "Приложение — это сам сайт, поэтому оно безопасно и не просит никаких разрешений. Чтобы удалить, зажмите значок и выберите «Удалить»."],
     "acc.login": ["Kirish", "Войти"],
     "acc.register": ["Ro'yxatdan o'tish", "Регистрация"],
     "acc.title": ["Akkaunt", "Аккаунт"],

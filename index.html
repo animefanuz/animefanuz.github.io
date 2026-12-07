@@ -7,16 +7,29 @@
   <meta name="description" content="Animelarni rus tilidagi ovoz bilan bepul onlayn tomosha qiling. Faqat rasmiy kanallardan.">
   <meta name="theme-color" content="#0b0d12">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
-  <link rel="apple-touch-icon" href="img/logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/app/icon-192.png">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <!-- Ilova (PWA): Chrome va Safari orqali telefonga o'rnatish uchun -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AnimeFan">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261210c">
+  <link rel="stylesheet" href="css/style.css?v=20261210d">
   <script>
     // Mavzuni sahifa chizilishidan oldin qo'yamiz (oq-qora "miltillash" bo'lmasin)
     try {
       document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("animefan.theme") || '"dark"');
       document.documentElement.dataset.cards = JSON.parse(localStorage.getItem("animefan.cards") || '"big"');
     } catch (e) {}
+    // Chrome "ilovani o'rnatish" taklifini ushlab qolamiz — o'z tugmamiz orqali ko'rsatamiz
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.__installPrompt = e;
+      document.dispatchEvent(new Event("installready"));
+    });
   </script>
 </head>
 <body>
@@ -61,6 +74,7 @@
   <footer class="footer">
     <p>© <span id="year"></span> AnimeFan. <span data-i18n="footer.rights">Videolar mualliflik huquqi egalariga tegishli.</span></p>
     <p class="footer-links">
+      <a href="#/ilova" data-i18n="app.link">📲 Ilova</a>
       <a href="#/maqolalar" data-i18n="nav.articles">Maqolalar</a>
       <a href="#/reklama" data-i18n="footer.ads">Reklama</a>
       <a href="#/statistika" data-stats-link hidden data-i18n="footer.stats">Statistika</a>
@@ -70,15 +84,15 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-  <script src="js/config.js?v=20261210c"></script>
-  <script src="js/data.js?v=20261210c"></script>
-  <script src="js/data-ru.js?v=20261210c"></script>
-  <script src="js/articles.js?v=20261210c"></script>
-  <script src="js/i18n.js?v=20261210c"></script>
-  <script src="js/player.js?v=20261210c"></script>
-  <script src="js/social.js?v=20261210c"></script>
-  <script src="js/stats.js?v=20261210c"></script>
-  <script src="js/account.js?v=20261210c"></script>
-  <script src="js/app.js?v=20261210c"></script>
+  <script src="js/config.js?v=20261210d"></script>
+  <script src="js/data.js?v=20261210d"></script>
+  <script src="js/data-ru.js?v=20261210d"></script>
+  <script src="js/articles.js?v=20261210d"></script>
+  <script src="js/i18n.js?v=20261210d"></script>
+  <script src="js/player.js?v=20261210d"></script>
+  <script src="js/social.js?v=20261210d"></script>
+  <script src="js/stats.js?v=20261210d"></script>
+  <script src="js/account.js?v=20261210d"></script>
+  <script src="js/app.js?v=20261210d"></script>
 </body>
 </html>

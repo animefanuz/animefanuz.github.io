@@ -75,6 +75,16 @@ Statistikani ko'rish: saytda `#/statistika` sahifasi (pastki menyuda "Statistika
 batafsilroq — https://analytics.google.com (Google Analytics yoqilgan bo'lsa).
 Kompyuteringizda (localhost) ochganingiz sanalmaydi.
 
+## Ilova (telefonga o'rnatish, bepul)
+Sayt PWA ilova sifatida ishlaydi: Google Play yoki App Store kerak emas.
+- **Android (Chrome):** saytdagi **«O'rnatish»** tugmasi yoki ⋮ menyu → **«Ilovani o'rnatish»**.
+- **iPhone (Safari):** «Ulashish» ⬆️ → **«Bosh ekranga»** (На экран «Домой»).
+- **Kompyuter (Chrome/Edge):** manzil satridagi o'rnatish belgisi.
+
+Batafsil yo'riqnoma saytning o'zida: `#/ilova` sahifasi (pastki menyuda "📲 Ilova").
+Fayllar: `manifest.webmanifest` (nomi, rangi, ikonkalari), `sw.js` (internet uzilganda ham ochilishi uchun), `img/app/` (ikonkalar).
+Ilova saytning o'zi, shuning uchun saytga kiritilgan har qanday o'zgarish ilovada ham avtomatik ko'rinadi.
+
 ## Ro'yxatdan o'tish
 Saytning tepasida **Kirish** tugmasi bor. Tomoshabin Google yoki email + parol bilan ro'yxatdan o'tsa,
 sevimlilari, ro'yxatlari va ko'rish tarixi akkauntida saqlanadi va boshqa qurilmada ham ko'rinadi (`js/account.js`).
