@@ -19,7 +19,7 @@ window.SITE_CONFIG = {
       // { name: "Click", url: "https://..." }
     ],
     card: "9860 2301 0238 2945",        // <-- karta raqamingizni shu qo'shtirnoq ichiga yozing
-    cardOwner: "Layloxon Anvarova"
+    cardOwner: ""                       // <-- karta egasining ismi (bo'sh qolsa — saytda ko'rinmaydi)
   },
 
   /*
