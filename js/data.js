@@ -7,7 +7,8 @@
   Maydonlar:
     id        lotin harflari va chiziqcha, takrorlanmasin: "naruto"
     title     asosiy nom
-    alt       boshqa nomi (ruscha yoki asl nomi) — ixtiyoriy
+    alt       ruscha nomi — ixtiyoriy
+    orig      asl (inglizcha/yaponcha) nomi — faqat qidiruv uchun, saytda ko'rinmaydi
     type      "anime" | "multfilm" | "kino"
     format    "Serial" | "Film"
     year      chiqqan yili: 2020
@@ -32,6 +33,9 @@
 
   DIQQAT: faqat RASMIY kanallardagi videolarni qo'ying.
   ANIME: faqat rus yoki o'zbek tilida ovozli (yaponcha ovoz + subtitr qo'yilmaydi).
+  INGLIZCHA va YAPONCHA ovozli videolar umuman qo'yilmaydi (anime, multfilm, kino — hammasi).
+  Bir nechta ovozli (multi-audio) videolar ham qo'yilmaydi: saytdagi pleyer ularda asl
+  (inglizcha) ovozni yoqadi. Masalan, Pokémon TV kanali shu sababli olib tashlangan.
 */
 const ytLink = (id) => "https://www.youtube.com/watch?v=" + id;
 // Qisqa yozuv: eps([["1-qism", "VIDEO_ID"], ["2-qism", "VIDEO_ID"]])
@@ -41,8 +45,9 @@ window.MOVIES = [
   /* ===================== ANIME ===================== */
   {
     id: "jujutsu-kaisen",
-    title: "Jujutsu Kaisen",
+    title: "Sehrli jang",
     alt: "Магическая битва",
+    orig: "Jujutsu Kaisen",
     type: "anime", format: "Serial",
     year: 2020, season: "kuz", status: "finished", total: 24,
     age: "16+", lang: "Rus tilida", studio: "MAPPA",
@@ -53,56 +58,10 @@ window.MOVIES = [
     episodes: [{ title: "1-qism", youtube: ytLink("DEqkukrLRYQ") }]
   },
   {
-    id: "pokemon-advanced",
-    title: "Pokémon: Advanced",
-    alt: "Покемон: Продвинутое поколение",
-    type: "anime", format: "Serial",
-    year: 2002, season: "kuz", status: "finished",
-    age: "6+", lang: "Rus tilida", studio: "OLM",
-    genres: ["Sarguzasht", "Komediya", "Fantastika", "Bolalar"],
-    desc: "Esh Hoenn mintaqasiga yo'l oladi va yangi do'stlari — May, Maks va Brok bilan birga yangi pokemonlarni uchratadi, sport zallarida jang qiladi. Pokémon'ning 6–9-mavsumlari.",
-    note: "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi",
-    featured: true, added: "2026-12-07",
-    episodes: [
-      ["6", "1", "zwDm6zeCw9w"], ["6", "2", "zdO7loiXnJc"], ["6", "4", "vr9r0_a_yFw"], ["6", "5", "YoEv8luV1JI"],
-      ["6", "12", "A11zz84OqWs"], ["6", "13", "lSXSbLi8KaI"], ["6", "22", "ULunh5gdl-8"], ["6", "30", "3ck-vtkfMU8"],
-      ["6", "37", "3LSWaU0Dzzg"], ["6", "38", "zggdwm9Vaqc"], ["6", "39", "zNbfIedhwbs"],
-      ["7", "1", "2pfoBYZuqNQ"], ["7", "10", "2VWgxqYZBsQ"], ["7", "11", "l8-iTLbvdPw"], ["7", "13", "76uXWax_zXI"],
-      ["7", "18", "shvDwmo3BGc"], ["7", "23", "9UycZ16xXq4"], ["7", "27", "rQFcpOZtK44"], ["7", "35", "Ml6QKFp0DvA"],
-      ["7", "48", "DMcsIpB14P4"],
-      ["8", "1", "gP1uHA39ksc"], ["8", "4", "3VLIapc3EHY"], ["8", "12", "jmc_ECxRw0g"], ["8", "13", "WDXyUZwoNf0"],
-      ["8", "21", "DZ9B04aWBsw"], ["8", "29", "aCVJPxVJmIo"], ["8", "34", "Uoy7eA9HYL4"], ["8", "36", "9zH0hV_eSmk"],
-      ["8", "37", "rJ-08x9gpIc"], ["8", "38", "cJjHFetMqn8"], ["8", "40", "6kZ6MqbfAP4"], ["8", "43", "RR0v4WO0ZGg"],
-      ["9", "1", "qXWhloLj2bM"], ["9", "7", "6mnFIdUFW8s"], ["9", "9", "PdI6KA1s60Y"], ["9", "12", "o1RGpdIuC4g"],
-      ["9", "18", "sHJnAa9KpBI"], ["9", "19", "go3Iq-uDH2I"], ["9", "20", "GfKyRqTx3EQ"], ["9", "30", "aUOQlOTO_pM"],
-      ["9", "34", "hhtshMGiLHM"], ["9", "41", "YMFSudkUOC4"]
-    ].map(([s, e, id]) => ({ title: s + "-mavsum, " + e + "-qism", youtube: ytLink(id) }))
-  },
-  {
-    id: "pokemon-diamond-pearl",
-    title: "Pokémon: Diamond and Pearl",
-    alt: "Покемон: Алмаз и Жемчуг",
-    type: "anime", format: "Serial",
-    year: 2006, season: "kuz", status: "finished",
-    age: "6+", lang: "Rus tilida", studio: "OLM",
-    genres: ["Sarguzasht", "Komediya", "Fantastika", "Bolalar"],
-    desc: "Esh Sinnoh mintaqasida yosh koordinator Dovn bilan tanishadi. Ular Brok bilan birga yangi musobaqalarda qatnashib, Raketa jamoasining hiyla-nayranglariga qarshi kurashadi. Pokémon'ning 10–11-mavsumlari.",
-    note: "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi",
-    added: "2026-12-08",
-    episodes: [
-      ["10", "1", "iPxSEVCvLLE"], ["10", "5", "avm4LtW5oGM"], ["10", "10", "MPJJDakkELM"], ["10", "12", "qHY8xKypgnc"],
-      ["10", "13", "W3HdbKEaPi8"], ["10", "27", "pOmYPJCcfRM"], ["10", "29", "pymxpFKNXOM"], ["10", "36", "g6Sw9ZqjFtU"],
-      ["10", "37", "ykb-X-ZKoow"], ["10", "38", "uojbAJ_1pWc"], ["10", "40", "rwlFHdTPi6w"],
-      ["11", "1", "oV5q1W-jrkg"], ["11", "2", "rxxfFhorkfM"], ["11", "3", "NZxRjlxoQVI"], ["11", "9", "WZN2SlCFZjg"],
-      ["11", "10", "c6kqy_0wnEg"], ["11", "11", "a7ahgooKun8"], ["11", "12", "zeB_Q0n5EXE"], ["11", "13", "6d1JfNLO5WI"],
-      ["11", "16", "G0fN3fRdNBs"], ["11", "20", "WSmk2pAZHtw"], ["11", "31", "6QyPTbqd5Xk"], ["11", "39", "mvDujyJ-XHc"],
-      ["11", "40", "cxISewZxMN4"], ["11", "42", "AMlq2BfHGoI"], ["11", "43", "5255YJFufIs"], ["11", "44", "dVptaGMFzVc"]
-    ].map(([s, e, id]) => ({ title: s + "-mavsum, " + e + "-qism", youtube: ytLink(id) }))
-  },
-  {
     id: "dr-stone",
-    title: "Dr. Stone",
+    title: "Doktor Stoun",
     alt: "Доктор Стоун",
+    orig: "Dr. Stone",
     type: "anime", format: "Serial",
     year: 2019, season: "yoz", status: "finished", total: 24,
     age: "12+", lang: "Rus tilida", studio: "TMS Entertainment",
@@ -114,8 +73,9 @@ window.MOVIES = [
   },
   {
     id: "slime",
-    title: "That Time I Got Reincarnated as a Slime",
+    title: "Shilimshiq bo'lib qayta tug'ilganim haqida",
     alt: "О моём перерождении в слизь",
+    orig: "That Time I Got Reincarnated as a Slime",
     type: "anime", format: "Serial",
     year: 2018, season: "kuz", status: "finished", total: 24,
     age: "12+", lang: "Rus tilida", studio: "8bit",
@@ -127,8 +87,9 @@ window.MOVIES = [
   },
   {
     id: "konosuba",
-    title: "KonoSuba",
+    title: "Bu ajoyib dunyoga xudolar marhamati",
     alt: "Да благословят боги этот прекрасный мир",
+    orig: "KonoSuba",
     type: "anime", format: "Serial",
     year: 2016, season: "qish", status: "finished", total: 10,
     age: "16+", lang: "Rus tilida", studio: "Studio Deen",
@@ -140,8 +101,9 @@ window.MOVIES = [
   },
   {
     id: "classroom-of-the-elite",
-    title: "Classroom of the Elite",
+    title: "Iqtidorlilar sinfiga xush kelibsiz",
     alt: "Добро пожаловать в класс превосходства",
+    orig: "Classroom of the Elite",
     type: "anime", format: "Serial",
     year: 2017, season: "yoz", status: "finished", total: 12,
     age: "16+", lang: "Rus tilida", studio: "Lerche",
@@ -153,8 +115,9 @@ window.MOVIES = [
   },
   {
     id: "hamefura",
-    title: "My Next Life as a Villainess",
+    title: "Otome-o'yindagi yovuz qiz bo'lib qayta tug'ildim",
     alt: "Моя реинкарнация в отомэ-игре в качестве главной злодейки",
+    orig: "My Next Life as a Villainess",
     type: "anime", format: "Serial",
     year: 2020, season: "bahor", status: "finished", total: 12,
     age: "12+", lang: "Rus tilida", studio: "Silver Link",
@@ -619,8 +582,9 @@ window.MOVIES = [
   /* ----- Anime ----- */
   {
     id: "nagatoro",
-    title: "Don't Toy with Me, Miss Nagatoro",
+    title: "Meni masxara qilma, Nagatoro",
     alt: "Не издевайся надо мной, Нагаторо",
+    orig: "Don't Toy with Me, Miss Nagatoro",
     type: "anime", format: "Serial",
     year: 2021, season: "bahor", status: "finished", total: 12,
     age: "16+", lang: "Rus tilida", studio: "Telecom Animation Film",

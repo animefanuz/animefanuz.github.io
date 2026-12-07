@@ -310,10 +310,15 @@
       </section>` : "";
 
   /* ---------- Bosh sahifa ---------- */
-  function hero(m) {
+  function hero(m, list, cur) {
+    const thumbs = list && list.length > 1 ? `
+        <div class="hero-thumbs" role="tablist">
+          ${list.map((x, k) => `<button type="button" class="hero-thumb${k === cur ? " on" : ""}" data-hero="${k}" role="tab" aria-selected="${k === cur}" title="${esc(titleOf(x))}" aria-label="${esc(titleOf(x))}">${x.poster ? `<img src="${x.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}</button>`).join("")}
+        </div>` : "";
     return `
-      <div class="hero">
+      <div class="hero${thumbs ? " hero-has-thumbs" : ""}">
         ${m.banner || m.poster ? `<img class="hero-bg" src="${m.banner || m.poster}" data-fb="${m.poster || ""}" alt="" onerror="retryImg(this)">` : ""}
+        ${thumbs}
         <div class="hero-content">
           <div class="badges"><span class="badge">${typeOne(m.type)}</span>${m.age ? `<span class="badge ghost">${esc(m.age)}</span>` : ""}${m.lang ? `<span class="badge ghost">${esc(I.w(m.lang))}</span>` : ""}</div>
           <h1>${esc(titleOf(m))}</h1>
@@ -326,6 +331,56 @@
       </div>`;
   }
 
+  // Banner har 8 soniyada keyingi animega o'tadi; pastdagi kichik rasmlar bilan tanlash mumkin
+  let heroTimer = 0;
+  function mountHeroCarousel(list, start) {
+    clearInterval(heroTimer);
+    const box = document.getElementById("heroBox");
+    if (!box || list.length < 2) return;
+    let cur = start;
+    const show = (k) => {
+      cur = (k + list.length) % list.length;
+      box.innerHTML = hero(list[cur], list, cur);
+    };
+    const restart = () => {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        if (!document.body.contains(box)) { clearInterval(heroTimer); return; }
+        if (!document.hidden) show(cur + 1);
+      }, 8000);
+    };
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-hero]");
+      if (!b) return;
+      show(+b.dataset.hero);
+      restart();
+    });
+    restart();
+  }
+
+  // Bosh sahifadagi katta anime kartochkasi (tavsifi bilan)
+  function animeCard(m) {
+    const pct = progressOf(m);
+    const sub = I.subtitle(m);
+    return `
+      <a class="acard" href="#/watch/${m.id}">
+        <div class="acard-img">
+          ${m.poster ? `<img src="${m.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}
+          ${m.age ? `<span class="tag age">${esc(m.age)}</span>` : ""}
+          ${m.lang ? `<span class="tag">🔊 ${esc(I.w(m.lang))}</span>` : ""}
+          ${isFav(m.id) ? '<span class="tag fav">♥</span>' : ""}
+          <div class="play-ico"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
+          ${pct > 0.01 && pct < 0.98 ? `<div class="progress-mini"><i style="width:${pct * 100}%"></i></div>` : ""}
+        </div>
+        <div class="acard-body">
+          <b class="acard-title">${esc(titleOf(m))}</b>
+          ${sub ? `<small class="acard-alt">${esc(sub)}</small>` : ""}
+          <span class="acard-meta">${esc([m.year, m.genres.slice(0, 3).map(I.w).join(", ")].filter(Boolean).join(" · "))}</span>
+          <p>${esc(I.desc(m))}</p>
+        </div>
+      </a>`;
+  }
+
   function renderHome() {
     if (!M.length) {
       app.innerHTML = `
@@ -336,20 +391,30 @@
         </div></div>`;
       return;
     }
-    const featured = M.filter((m) => m.featured);
-    const top = featured[Math.floor(Math.random() * featured.length)] || M[0];
+    // Bosh sahifaning asosiy qismini anime egallaydi: katta banner, anime kartochkalari, anime janrlari
+    const anime = M.filter((m) => m.type === "anime");
+    const heroList = anime.length ? anime : M.filter((m) => m.featured);
+    const start = Math.floor(Math.random() * heroList.length);
     const cont = M.filter((m) => { const p = progressOf(m); return p > 0.01 && p < 0.98; });
+    const animeGenres = uniq(anime.flatMap((m) => m.genres)).sort((a, b) => cmpText(I.w(a), I.w(b)));
+    const LIMIT = 12;
     app.innerHTML =
-      hero(top) +
-      adSlot("home") +
+      `<div id="heroBox">${hero(heroList[start] || M[0], heroList, start)}</div>` +
+      (anime.length ? `
+      <section class="section anime-zone">
+        <div class="section-head"><h2>🎌 ${t("home.anime")} <small>${anime.length}</small></h2><a class="more" href="#/anime">${t("home.all")}</a></div>
+        <p class="zone-sub">${t("home.anime.sub")}</p>
+        <div class="anime-grid">${sortList(anime.slice(), "new").map(animeCard).join("")}</div>
+        ${animeGenres.length ? `<div class="genre-cloud anime-genres">${animeGenres.map((g) => `<a href="#/anime?janr=${encodeURIComponent(g)}">${esc(I.w(g))}<small>${anime.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>` : ""}
+      </section>` : "") +
       section(t("home.continue"), cont, "#/royxat/history") +
-      section(t("home.new"), sortList(M.slice(), "new").slice(0, 12), "#/katalog?sort=new") +
-      `<div id="topViewed"></div>` +
-      section(t("home.uzbek"), M.filter((m) => m.lang === "O'zbek tilida"), "#/katalog?til=" + encodeURIComponent("O'zbek tilida")) +
       tgCta() +
-      section(typeMany("anime"), M.filter((m) => m.type === "anime"), "#/anime") +
-      section(typeMany("multfilm"), M.filter((m) => m.type === "multfilm"), "#/multfilm") +
-      section(typeMany("kino"), M.filter((m) => m.type === "kino"), "#/kino") +
+      adSlot("home") +
+      `<div id="topViewed"></div>` +
+      section(t("home.new"), sortList(M.filter((m) => m.type !== "anime"), "new").slice(0, LIMIT), "#/katalog?sort=new") +
+      section(t("home.uzbek"), M.filter((m) => m.lang === "O'zbek tilida").slice(0, LIMIT), "#/katalog?til=" + encodeURIComponent("O'zbek tilida")) +
+      section(typeMany("multfilm"), sortList(M.filter((m) => m.type === "multfilm"), "new").slice(0, LIMIT), "#/multfilm") +
+      section(typeMany("kino"), sortList(M.filter((m) => m.type === "kino"), "new").slice(0, LIMIT), "#/kino") +
       (ARTS.length ? `
       <section class="section">
         <div class="section-head"><h2>${t("art.title")}</h2><a class="more" href="#/maqolalar">${t("home.all")}</a></div>
@@ -359,6 +424,8 @@
         <div class="section-head"><h2>${t("home.genres")}</h2></div>
         <div class="genre-cloud">${ALL_GENRES.map((g) => `<a href="#/katalog?janr=${encodeURIComponent(g)}">${esc(I.w(g))}<small>${M.filter((m) => m.genres.includes(g)).length}</small></a>`).join("")}</div>
       </section>`;
+
+    mountHeroCarousel(heroList, start);
 
     // Eng ko'p ko'rilganlar (statistika ulangan bo'lsa)
     ST.topViews(16).then((top) => {
@@ -548,7 +615,7 @@
     }[sort] || (() => 0);
     return list.sort(cmp);
   }
-  const matches = (m, q) => [m.title, m.alt, m.studio, m.desc, I.desc(m), ...m.genres, ...m.genres.map(I.w)].join(" ").toLowerCase().includes(q);
+  const matches = (m, q) => [m.title, m.alt, m.orig, m.studio, m.desc, I.desc(m), ...m.genres, ...m.genres.map(I.w)].join(" ").toLowerCase().includes(q);
 
   function applyFilters(p) {
     const genres = p.janr ? p.janr.split(",").filter(Boolean) : [];

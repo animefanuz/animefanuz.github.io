@@ -40,7 +40,7 @@ window.ARTICLES = [
       {
         h: ["Yangi anime", "Новое аниме"],
         text: ["Saytdagi barcha anime rus tilida ovozli.", "Все аниме на сайте — с русской озвучкой."],
-        movies: ["nagatoro", "jujutsu-kaisen", "pokemon-advanced"]
+        movies: ["nagatoro", "jujutsu-kaisen", "dr-stone"]
       },
       {
         h: ["Klassik kinolar", "Классика кино"],
@@ -69,11 +69,6 @@ window.ARTICLES = [
         h: ["Kulgili va yengil", "Смешное и лёгкое"],
         text: ["Kayfiyatni ko'taradigan komediyalar.", "Комедии для хорошего настроения."],
         movies: ["konosuba", "slime", "hamefura", "nagatoro"]
-      },
-      {
-        h: ["Butun oila bilan", "Для всей семьи"],
-        text: ["Bolalar bilan birga ko'rish mumkin bo'lgan anime — ko'plab qismlar bilan.", "Аниме, которое можно смотреть вместе с детьми, — много серий."],
-        movies: ["pokemon-advanced", "pokemon-diamond-pearl"]
       },
       {
         h: ["Chuqurroq narsa izlayotganlarga", "Для тех, кто ищет что-то глубже"],
