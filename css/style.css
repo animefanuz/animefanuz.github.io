@@ -238,6 +238,8 @@ main { flex: 1; }
 .p-skip-row[hidden] { display: none; }
 .p-skip { padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; box-shadow: 0 4px 14px rgba(255,46,99,.35); transition: .15s; }
 .p-skip:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.p-cc { opacity: .55; }
+.p-cc.on { opacity: 1; background: #2f6fdf; }
 .player.yt:fullscreen, .player.yt.fake-fs { display: flex; flex-direction: column; border-radius: 0; border: 0; }
 .player.yt:fullscreen .yt-stage, .player.yt.fake-fs .yt-stage { flex: 1; aspect-ratio: auto; }
 .player.yt.fake-fs { position: fixed; inset: 0; z-index: 300; width: 100vw; height: 100vh; height: 100dvh; }

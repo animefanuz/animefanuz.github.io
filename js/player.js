@@ -89,6 +89,7 @@
             <input class="p-vol" type="range" min="0" max="100" step="5" aria-label="${L("p.volume")}">
             <span class="p-time">0:00 / 0:00</span>
             <span class="p-spacer"></span>
+            ${movie.cc ? `<button type="button" class="p-chip p-cc on" data-act="cc" title="${L("p.cc")}">${String(movie.cc).toUpperCase()} sub</button>` : ""}
             <button type="button" class="p-chip" data-act="speed" title="${L("p.speed")}">1x</button>
             <button type="button" class="p-btn" data-act="fs" title="${L("p.fs")}">${ICON.fs}</button>
           </div>
@@ -189,7 +190,7 @@
             onPlaybackRateChange: (e) => { speed = e.data; store.set("animefan.speed", speed); chipSpeed.textContent = speed + "x"; },
             onStateChange: (e) => {
               drawPlay();
-              if (e.data === YT.PlayerState.PLAYING) coverBtn.hidden = true;
+              if (e.data === YT.PlayerState.PLAYING) { coverBtn.hidden = true; if (!ccSet) { ccSet = true; setCc(ccOn); } }
               if (e.data === YT.PlayerState.ENDED) finish();
               else if (e.data === YT.PlayerState.PLAYING && segEnded && segPos() < segDur() - 1) segEnded = false; // qayta ko'rilyapti
               else if (e.data === YT.PlayerState.PAUSED) save();
@@ -206,6 +207,16 @@
     const toggle = () => { if (!started) { start(); return; } if (!ready) return; isPlaying() ? yt.pauseVideo() : yt.playVideo(); };
     const seekRel = (rel) => { segEnded = false; yt.seekTo(segFrom + Math.min(Math.max(0, rel), Math.max(0, segDur() - 1)), true); };
     const seekBy = (s) => { if (!ready) return; seekRel(segPos() + s); drawTime(); };
+    // Subtitr (YouTube'dagi rasmiy subtitr yo'lagi): yoqish/o'chirish
+    let ccOn = !!movie.cc, ccSet = false;
+    function setCc(on) {
+      if (!ready || !movie.cc) return;
+      try {
+        if (on) { yt.loadModule("captions"); yt.setOption("captions", "track", { languageCode: movie.cc }); }
+        else yt.unloadModule("captions");
+      } catch (e) {}
+      const chip = root.querySelector(".p-cc"); if (chip) chip.classList.toggle("on", on);
+    }
     // Openingni o'tkazib yuborish: opening tugaydigan joyga sakraymiz
     function skipOp() { if (!ready || !op) return; yt.seekTo(op[1], true); skipRow.hidden = true; }
     const isFs = () => (document.fullscreenElement || document.webkitFullscreenElement) === root || root.classList.contains("fake-fs");
@@ -232,6 +243,7 @@
       else if (act === "fwd") seekBy(10);
       else if (act === "fs") toggleFs();
       else if (act === "skipop") skipOp();
+      else if (act === "cc") { ccOn = !ccOn; setCc(ccOn); }
       else if (act === "mute") {
         if (!ready) return;
         if (yt.isMuted() || +vol.value === 0) { yt.unMute(); if (+vol.value === 0) { vol.value = 50; yt.setVolume(50); } }

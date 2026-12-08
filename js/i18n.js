@@ -58,7 +58,7 @@
     // Ruscha subtitrli anime (yaponcha ovoz) — alohida bo'lim #/subtitr
     "nav.sub": ["Subtitrli", "С субтитрами"],
     "home.sub": ["Anime — ruscha subtitr bilan", "Аниме с русскими субтитрами"],
-    "home.sub.sub": ["Yaponcha asl ovoz, pastida ruscha yozuv (subtitr). Faqat rasmiy Crunchyroll kanalidan.", "Оригинальная японская озвучка с русскими субтитрами. Только с официального канала Crunchyroll."],
+    "home.sub.sub": ["Yaponcha asl ovoz, pastida ruscha yozuv (subtitr). Faqat rasmiy kanallardan: Crunchyroll va Gundam.", "Оригинальная японская озвучка с русскими субтитрами. Только с официальных каналов: Crunchyroll и Gundam."],
     "sub.title": ["Ruscha subtitrli anime", "Аниме с русскими субтитрами"],
     "sub.link": ["Yaponcha ovozli, ruscha subtitrli anime — alohida bo'limda", "Аниме с японской озвучкой и русскими субтитрами — в отдельном разделе"],
     "sub.tag": ["Yaponcha ovoz, ruscha subtitr", "Японская озвучка, русские субтитры"],
@@ -343,6 +343,7 @@
     // Pleer
     "p.speed": ["Tezlik", "Скорость"],
     "p.skipOp": ["Openingni o'tkazib yuborish", "Пропустить опенинг"],
+    "p.cc": ["Subtitrni yoqish / o'chirish", "Включить / выключить субтитры"],
     "p.quality": ["Sifat", "Качество"],
     "p.auto": ["Avto", "Авто"],
     "p.normal": ["Oddiy (1x)", "Обычная (1x)"],
@@ -394,7 +395,11 @@
     "Rasmiy kanalda bepul faqat 1-qism. Rus subtitrlari avtomatik yoqiladi": "На официальном канале бесплатно только 1 серия. Русские субтитры включаются автоматически",
     "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi": "Официальный канал бесплатно показывает избранные серии",
     "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism": "Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия",
-    "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия (режиссёрская версия)"
+    "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия (режиссёрская версия)",
+    "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism": "Японская озвучка, русские субтитры (включаются сами). На официальном канале бесплатно только 1 серия",
+    "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 22 qismning hammasi bor": "Японская озвучка, русские субтитры (включаются сами). На официальном канале есть все 22 серии",
+    "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 1-qism va 2-mavsum boshlanishi bor": "Японская озвучка, русские субтитры (включаются сами). На официальном канале есть 1 серия и начало 2 сезона",
+    "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism (uzaytirilgan, ~58 daqiqa)": "Японская озвучка, русские субтитры (включаются сами). На официальном канале бесплатно только 1 серия (удлинённая, ~58 минут)"
   };
 
   // Qism nomlaridagi iboralar
