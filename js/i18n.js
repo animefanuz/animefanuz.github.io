@@ -386,6 +386,7 @@
     "Rasmiy kanalda 1 va 3-mavsumlarning 1-qismi bor": "На официальном канале есть 1 серия 1 и 3 сезонов",
     "Cartoon Network Rossiya kanalida 4 ta qism bor": "На канале Cartoon Network Россия доступны 4 серии",
     "Rasmiy kanalda 1-mavsum qismlari bitta uzun videoda": "На официальном канале серии 1 сезона собраны в одном длинном видео",
+    "Rasmiy kanalda 1-mavsumning 6–10-qismlari bor": "На официальном канале есть серии 6–10 первого сезона",
     "Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "На официальном канале бесплатно только 1 серия (режиссёрская версия)",
     "Rasmiy kanalda bepul faqat 1-qism. Rus subtitrlari avtomatik yoqiladi": "На официальном канале бесплатно только 1 серия. Русские субтитры включаются автоматически",
     "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi": "Официальный канал бесплатно показывает избранные серии",
@@ -422,6 +423,11 @@
     ["(to'liq)", "(полностью)"], ["(to'plam)", "(сборник)"],
     ["Maxsus son: 1-mavsum 20 daqiqada", "Спецвыпуск: 1 сезон за 20 минут"],
     ["(rejissyor versiyasi)", "(режиссёрская версия)"],
+    ["Tayyor bo'l! Tezkor saboq!", "Приготовься! Ускоренный курс!"],
+    ["Chaqmoq uchirish! Aqlbovar qilmas tezlik!", "Молниеносный запуск! Невероятная скорость!"],
+    ["Kuchli raqib! Giper Xorusud!", "Сильный соперник! Гипер Хорусуд!"],
+    ["Yo'limizda Vayvron!", "Вайврон на пути!"],
+    ["O'zingni qo'lga ol! Valtriyekka ishon!", "Соберись! Верь в Вальтриека!"],
     ["Kung-fu ustasi", "Мастер Кунг-Фу"], ["Mashhurlik uchun jang", "Битва за популярность"],
     ["Sirli qasoskor", "Таинственный мститель"], ["Uinton Liyaga qarshi", "Уинтон против Лии"]
   ];

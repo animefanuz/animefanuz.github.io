@@ -99,15 +99,26 @@
     const btnPlay = $('[data-act="play"]'), btnMute = $('[data-act="mute"]'), btnFs = $('[data-act="fs"]'), chipSpeed = $('[data-act="speed"]');
     const bar = $(".p-bar"), prog = $(".p-prog"), buf = $(".p-buf"), hoverT = $(".p-hover-time"), timeEl = $(".p-time"), vol = $(".p-vol");
     const posKey = "animefan.pos." + movie.id, pctKey = "animefan.pct." + movie.id;
-    let yt = null, ready = false, timer = null, tick = null, destroyed = false, started = false;
+    // Bitta uzun rasmiy videoning bir bo'lagi (qismi): from — boshlanish, to — tugash soniyasi.
+    // Pleyerdagi vaqt, chiziq va saqlangan joy shu bo'lakka nisbatan hisoblanadi.
+    const segFrom = Math.max(0, +movie.from || 0), segTo = +movie.to || 0;
+    const segDur = () => (segTo ? segTo - segFrom : Math.max(0, (yt.getDuration() || 0) - segFrom));
+    const segPos = () => Math.max(0, (yt.getCurrentTime() || 0) - segFrom);
+    let yt = null, ready = false, timer = null, tick = null, destroyed = false, started = false, segEnded = false;
     let speed = store.get("animefan.speed", 1);
     vol.value = store.get("animefan.volume", 100);
     chipSpeed.textContent = speed + "x";
 
     const save = () => {
-      if (!ready || !yt.getCurrentTime) return;
-      const t = yt.getCurrentTime(), d = yt.getDuration();
-      if (t > 0) { store.set(posKey, t); if (d) store.set(pctKey, t / d); }
+      if (!ready || !yt.getCurrentTime || segEnded) return;
+      const t = segPos(), d = segDur();
+      if (t > 0) { store.set(posKey, t); if (d) store.set(pctKey, Math.min(1, t / d)); }
+    };
+    const finish = () => {
+      if (segEnded) return;
+      segEnded = true;
+      store.set(posKey, 0); store.set(pctKey, 1);
+      if (opts.onEnded) opts.onEnded();
     };
     const fail = (text) => {
       msg.hidden = false;
@@ -127,15 +138,20 @@
     };
     const drawTime = () => {
       if (!ready) return;
-      const t = yt.getCurrentTime() || 0, d = yt.getDuration() || 0;
+      // Bo'lak oxiriga yetdi — to'xtatamiz (keyingi qismga o'tish shu yerdan boshlanadi)
+      if (segTo && (yt.getCurrentTime() || 0) >= segTo - 0.3 && !segEnded) { yt.pauseVideo(); finish(); }
+      const t = Math.min(segPos(), segDur()), d = segDur();
       prog.style.width = d ? (t / d) * 100 + "%" : "0";
-      buf.style.width = (yt.getVideoLoadedFraction() || 0) * 100 + "%";
+      const full = yt.getDuration() || 0, loaded = (yt.getVideoLoadedFraction() || 0) * full;
+      buf.style.width = (segFrom || segTo) && d ? Math.min(100, Math.max(0, (loaded - segFrom) / d) * 100) + "%" : (yt.getVideoLoadedFraction() || 0) * 100 + "%";
       timeEl.textContent = fmt(t) + " / " + fmt(d);
     };
 
     if (!id) { fail(L(YT_ERRORS[2])); return { destroy() {} }; }
 
-    const saved = store.get(posKey, 0);
+    const savedRaw = store.get(posKey, 0);
+    // Saqlangan joy bo'lak ichida bo'lmasa (masalan eski to'plam videosidan qolgan) — boshidan boshlaymiz
+    const saved = segTo && savedRaw >= segTo - segFrom - 5 ? 0 : savedRaw;
     function start() {
       if (started) return;
       started = true;
@@ -146,8 +162,9 @@
           host: "https://www.youtube-nocookie.com",
           videoId: id,
           playerVars: Object.assign(
-            { rel: 0, playsinline: 1, controls: 0, fs: 0, iv_load_policy: 3, autoplay: 1, start: saved > 5 ? Math.floor(saved) : 0,
+            { rel: 0, playsinline: 1, controls: 0, fs: 0, iv_load_policy: 3, autoplay: 1, start: segFrom + (saved > 5 ? Math.floor(saved) : 0),
               hl: (window.AF_I18N && window.AF_I18N.lang) || "uz" },
+            segTo ? { end: Math.ceil(segTo) } : {},
             movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc } : {} // subtitr tilini avtomatik yoqish
           ),
           events: {
@@ -162,7 +179,8 @@
             onStateChange: (e) => {
               drawPlay();
               if (e.data === YT.PlayerState.PLAYING) coverBtn.hidden = true;
-              if (e.data === YT.PlayerState.ENDED) { store.set(posKey, 0); store.set(pctKey, 1); if (opts.onEnded) opts.onEnded(); }
+              if (e.data === YT.PlayerState.ENDED) finish();
+              else if (e.data === YT.PlayerState.PLAYING && segEnded && segPos() < segDur() - 1) segEnded = false; // qayta ko'rilyapti
               else if (e.data === YT.PlayerState.PAUSED) save();
             },
             onError: (e) => fail(L(YT_ERRORS[e.data] || "p.loadFail"))
@@ -175,7 +193,8 @@
 
     /* ---------- Bizning tugmalar ---------- */
     const toggle = () => { if (!started) { start(); return; } if (!ready) return; isPlaying() ? yt.pauseVideo() : yt.playVideo(); };
-    const seekBy = (s) => { if (!ready) return; yt.seekTo(Math.max(0, (yt.getCurrentTime() || 0) + s), true); drawTime(); };
+    const seekRel = (rel) => { segEnded = false; yt.seekTo(segFrom + Math.min(Math.max(0, rel), Math.max(0, segDur() - 1)), true); };
+    const seekBy = (s) => { if (!ready) return; seekRel(segPos() + s); drawTime(); };
     const isFs = () => (document.fullscreenElement || document.webkitFullscreenElement) === root || root.classList.contains("fake-fs");
     function toggleFs() {
       if (isFs()) {
@@ -223,11 +242,11 @@
     // Vaqt chizig'i: bosib yoki surib kerakli joyga o'tish
     const ratioAt = (x) => { const r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
     let dragging = false;
-    const seekTo = (x) => { if (!ready) return; const d = yt.getDuration() || 0; yt.seekTo(ratioAt(x) * d, true); prog.style.width = ratioAt(x) * 100 + "%"; };
+    const seekTo = (x) => { if (!ready) return; seekRel(ratioAt(x) * segDur()); prog.style.width = ratioAt(x) * 100 + "%"; };
     bar.addEventListener("pointerdown", (e) => { dragging = true; bar.setPointerCapture(e.pointerId); seekTo(e.clientX); });
     bar.addEventListener("pointermove", (e) => {
       const r = bar.getBoundingClientRect();
-      if (ready) { hoverT.textContent = fmt(ratioAt(e.clientX) * (yt.getDuration() || 0)); hoverT.style.left = (e.clientX - r.left) + "px"; }
+      if (ready) { hoverT.textContent = fmt(ratioAt(e.clientX) * segDur()); hoverT.style.left = (e.clientX - r.left) + "px"; }
       if (dragging) seekTo(e.clientX);
     });
     bar.addEventListener("pointerup", () => { dragging = false; });

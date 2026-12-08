@@ -1105,7 +1105,9 @@
                 ${m.episodes.map((e, i) => {
                   const p = store.get("animefan.pct." + epKey(m, i + 1), 0);
                   const name = I.ep(e.title || i + 1 + "-qism");
-                  return `<a href="#/watch/${m.id}/${i + 1}" class="ep${i + 1 === n ? " on" : ""}${p >= 0.98 ? " seen" : ""}" title="${esc(name)}"><b>${i + 1}</b><span>${esc(name)}</span></a>`;
+                  // Nomi "6-qism. ..." bo'lsa — belgida haqiqiy qism raqami (6), nomda esa faqat sarlavha
+                  const real = String(e.title || "").match(/^(\d+)-qism\.\s*(.+)$/);
+                  return `<a href="#/watch/${m.id}/${i + 1}" class="ep${i + 1 === n ? " on" : ""}${p >= 0.98 ? " seen" : ""}" title="${esc(name)}"><b>${real ? real[1] : i + 1}</b><span>${esc(real ? I.ep(real[2]) : name)}</span></a>`;
                 }).join("")}
               </div>
             </div>` : ""}

@@ -48,6 +48,8 @@
 const ytLink = (id) => "https://www.youtube.com/watch?v=" + id;
 // Qisqa yozuv: eps([["1-qism", "VIDEO_ID"], ["2-qism", "VIDEO_ID"]])
 const eps = (list) => list.map(([title, id]) => ({ title, youtube: ytLink(id) }));
+// Bitta uzun rasmiy videoni alohida qismlarga bo'lish: clips("VIDEO_ID", [["1-qism", boshlanish_soniya, tugash_soniya], ...])
+const clips = (id, list) => list.map(([title, from, to]) => ({ title, youtube: ytLink(id), from, to }));
 
 window.MOVIES = [
   /* ===================== ANIME (saytning asosiy qismi) ===================== */
@@ -162,9 +164,17 @@ window.MOVIES = [
     age: "6+", lang: "Rus tilida", studio: "OLM",
     genres: ["Sport", "Jangari", "Sarguzasht", "Bolalar"],
     desc: "Valt Aoi beybleyd — jangovar pirildoqlar o'yinini juda yaxshi ko'radi. U o'zining Valtriyek pirildog'i bilan dunyodagi eng kuchli bleyder bo'lishni orzu qiladi va do'stlari bilan qiziqarli turnirlarda qatnashadi.",
-    note: "Rasmiy kanalda 1-mavsum qismlari bitta uzun videoda",
+    note: "Rasmiy kanalda 1-mavsumning 6–10-qismlari bor",
     added: "2026-12-10",
-    episodes: eps([["1-mavsum (to'plam)", "iXc5zP6Fz24"]])
+    // Rasmiy kanaldagi 5,5 soatlik jonli efir yozuvida 6–10-qismlar bir necha marta takrorlanadi.
+    // Har bir qismning bitta to'liq nusxasi olingan: from/to — videoning shu soniyasidan shu soniyasigacha.
+    episodes: clips("iXc5zP6Fz24", [
+      ["6-qism. Tayyor bo'l! Tezkor saboq!", 9915, 11215],
+      ["7-qism. Chaqmoq uchirish! Aqlbovar qilmas tezlik!", 895, 2185],
+      ["8-qism. Kuchli raqib! Giper Xorusud!", 6125, 7385],
+      ["9-qism. Yo'limizda Vayvron!", 7385, 8665],
+      ["10-qism. O'zingni qo'lga ol! Valtriyekka ishon!", 8665, 9915]
+    ])
   },
   {
     id: "bakugan-armored-alliance",
