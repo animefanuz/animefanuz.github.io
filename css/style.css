@@ -367,6 +367,12 @@ select:focus { border-color: var(--accent); }
 .icon-act.tg:hover { color: #2aabee; border-color: #2aabee; }
 .tag.uz { top: auto; bottom: 8px; left: auto; right: 8px; background: #1e9e6a; }
 .tag.uz + .tag.fav { right: 44px; }
+/* Ruscha subtitrli (yaponcha ovozli) anime belgisi va alohida bo'limga havola */
+.tag.sub { top: auto; bottom: 8px; left: auto; right: 8px; background: #2f6fdf; letter-spacing: .5px; }
+.tag.sub + .tag.fav { right: 52px; }
+.sub-link { display: block; margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 14px; transition: .2s; }
+.sub-link:hover { border-color: #2f6fdf; }
+.sub-link b { color: #6f9df0; }
 .list-tools { display: flex; justify-content: flex-end; margin: -6px 0 14px; }
 .list-tools .btn { margin: 0; padding: 8px 14px; font-size: 14px; }
 

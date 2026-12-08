@@ -3,7 +3,8 @@
 Anime, multfilm va kinolarni onlayn ko'rish uchun sayt.
 
 ## Imkoniyatlar
-- Bo'limlar: Bosh sahifa, Anime, Multfilmlar, Kinolar + qidiruv
+- Bo'limlar: Bosh sahifa, Anime (rus tilida ovozli), **Subtitrli** (`#/subtitr` — yaponcha ovoz + ruscha subtitr, alohida bo'lim), Katalog + qidiruv
+- Subtitrli anime `js/data.js` da `sub: true` belgisi bilan yoziladi — shunda ular asosiy anime ro'yxatiga aralashmaydi
 - Sayt tili: o'zbekcha / ruscha (tepadagi UZ/RU tugmasi), matnlar `js/i18n.js`, ruscha tavsiflar `js/data-ru.js`
 - Sozlamalar (⚙): til, tungi/kunduzgi mavzu, kartochka o'lchami, bolalar rejimi (16+/18+ yashirish), keyingi qismga avtomatik o'tish
 - Ko'rish tarixi, ulashish (Telegram), oldingi/keyingi qism tugmalari, qidiruv tavsiyalari ("/" tugmasi)

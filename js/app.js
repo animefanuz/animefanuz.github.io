@@ -455,7 +455,7 @@
       Object.entries(w).forEach(([g, v]) => (weights[g] = (weights[g] || 0) + v));
       Object.assign(flags, f || {});
     });
-    const pool = M.filter((m) => m.type === "anime")
+    const pool = M.filter((m) => m.type === "anime" && !m.sub)
       .filter((m) => !flags.kids || AGES.indexOf(m.age) <= 1)
       .filter((m) => !flags.soft || (m.age !== "18+" && !m.genres.includes("Dahshat")));
     return pool.map((m) => {
@@ -571,6 +571,7 @@
           ${m.age ? `<span class="tag age">${esc(m.age)}</span>` : ""}
           <span class="tag eps">${fmtLabel(m)}</span>
           ${m.lang === "O'zbek tilida" ? '<span class="tag uz" title="O\'zbek tilida">UZ</span>' : ""}
+          ${m.sub ? `<span class="tag sub" title="${esc(t("sub.tag"))}">SUB</span>` : ""}
           ${isFav(m.id) ? '<span class="tag fav">♥</span>' : ""}
           <div class="play-ico"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
         </div>
@@ -701,8 +702,10 @@
         </div></div>`;
       return;
     }
-    // Bosh sahifaning asosiy qismini anime egallaydi: katta banner, anime kartochkalari, anime janrlari
-    const anime = M.filter((m) => m.type === "anime");
+    // Bosh sahifaning asosiy qismini anime egallaydi: katta banner, anime kartochkalari, anime janrlari.
+    // Ruscha subtitrli (yaponcha ovozli) anime bu yerga aralashmaydi — ular pastda alohida bo'limda
+    const anime = M.filter((m) => m.type === "anime" && !m.sub);
+    const subs = sortList(M.filter((m) => m.sub), "new");
     const heroList = anime.length ? anime : M.filter((m) => m.featured);
     const start = Math.floor(Math.random() * heroList.length);
     const cont = M.filter((m) => { const p = progressOf(m); return p > 0.01 && p < 0.98; });
@@ -728,6 +731,12 @@
         <div class="section-head"><h2>📺 ${t("home.animeEps")} <small>${animeEps.length}</small></h2></div>
         <div class="row">${animeEps.join("")}</div>
       </section>` : "") +
+      (subs.length ? `
+      <section class="section sub-zone">
+        <div class="section-head"><h2>💬 ${t("home.sub")} <small>${subs.length}</small></h2><a class="more" href="#/subtitr">${t("home.all")}</a></div>
+        <p class="zone-sub">${t("home.sub.sub")}</p>
+        <div class="row">${subs.map((m) => card(m)).join("")}</div>
+      </section>` : "") +
       section(t("home.continue"), cont, "#/royxat/history") +
       `<div id="topViewed"></div>` +
       (animeArts.length ? `
@@ -748,7 +757,7 @@
     // Eng ko'p ko'rilganlar (statistika ulangan bo'lsa)
     ST.topViews(16).then((top) => {
       const box = document.getElementById("topViewed");
-      const items = top.map((x) => ({ m: M.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m && x.m.type === "anime").slice(0, 12);
+      const items = top.map((x) => ({ m: M.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m && x.m.type === "anime" && !x.m.sub).slice(0, 12);
       if (!box || items.length < 3) return;
       box.outerHTML = `
         <section class="section">
@@ -964,12 +973,17 @@
   }
 
   function renderCatalog(base, p) {
-    const fixedType = TYPE_KEYS.includes(base) ? base : "";
+    // #/subtitr — faqat ruscha subtitrli anime; #/anime — faqat ovozli anime (subtitrlilar alohida)
+    const subMode = base === "subtitr" ? "only" : base === "anime" ? "hide" : "";
+    const fixedType = TYPE_KEYS.includes(base) ? base : subMode === "only" ? "anime" : "";
     if (fixedType) p.tur = fixedType;
-    const list = applyFilters(p);
+    let list = applyFilters(p);
+    if (subMode === "only") list = list.filter((m) => m.sub);
+    else if (subMode === "hide") list = list.filter((m) => !m.sub);
+    const subCount = M.filter((m) => m.sub).length;
     const genres = p.janr ? p.janr.split(",").filter(Boolean) : [];
     const activeCount = ["janr", "yildan", "yilgacha", "fasl", "holat", "format", "yosh", "til", "q"].filter((k) => p[k]).length + (!fixedType && p.tur ? 1 : 0);
-    const title = p.q ? t("cat.search", { q: esc(p.q) }) : fixedType ? typeMany(fixedType) : t("cat.title");
+    const title = p.q ? t("cat.search", { q: esc(p.q) }) : subMode === "only" ? "💬 " + t("sub.title") : fixedType ? typeMany(fixedType) : t("cat.title");
     const yearOpts = (sel) => `<option value="">—</option>` + ALL_YEARS.map((y) => `<option value="${y}"${+sel === y ? " selected" : ""}>${y}</option>`).join("");
     const open = store.get("animefan.filtersOpen", false);
 
@@ -999,6 +1013,8 @@
               <select data-sel="sort">${SORT_KEYS.map((k) => `<option value="${k}"${(p.sort || "new") === k ? " selected" : ""}>${t("sort." + k)}</option>`).join("")}</select>
             </div>
           </div>
+          ${subMode === "only" ? `<p class="zone-sub">${t("home.sub.sub")}</p>` : ""}
+          ${subMode === "hide" && subCount ? `<a class="sub-link" href="#/subtitr">💬 ${t("sub.link")} <b>${subCount}</b> →</a>` : ""}
           ${adSlot("catalog")}
           ${list.length ? `<div class="grid">${list.map((m) => card(m)).join("")}</div>` : `<p class="empty">${t("cat.empty")} <a href="${buildHash(base, {})}">${t("cat.reset")}</a></p>`}
         </section>
@@ -1263,7 +1279,7 @@
     if (page === "katalog" && params.q) search.value = params.q; else if (page !== "katalog") search.value = "";
 
     if (page === "watch") renderWatch(parts[1] || "", parts[2]);
-    else if (page === "katalog" || TYPE_KEYS.includes(page)) renderCatalog(page, params);
+    else if (page === "katalog" || page === "subtitr" || TYPE_KEYS.includes(page)) renderCatalog(page, params);
     else if (page === "search") location.replace(buildHash("katalog", { q: parts[1] || "" }));
     else if (page === "royxat") renderMyList(parts[1]);
     else if (page === "maqolalar") renderArticles();

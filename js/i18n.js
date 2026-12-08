@@ -55,6 +55,13 @@
     "home.anime": ["Anime — rus tilida", "Аниме с русской озвучкой"],
     "home.animeEps": ["Barcha anime qismlari", "Все серии аниме"],
     "nav.test": ["Test", "Тест"],
+    // Ruscha subtitrli anime (yaponcha ovoz) — alohida bo'lim #/subtitr
+    "nav.sub": ["Subtitrli", "С субтитрами"],
+    "home.sub": ["Anime — ruscha subtitr bilan", "Аниме с русскими субтитрами"],
+    "home.sub.sub": ["Yaponcha asl ovoz, pastida ruscha yozuv (subtitr). Faqat rasmiy Crunchyroll kanalidan.", "Оригинальная японская озвучка с русскими субтитрами. Только с официального канала Crunchyroll."],
+    "sub.title": ["Ruscha subtitrli anime", "Аниме с русскими субтитрами"],
+    "sub.link": ["Yaponcha ovozli, ruscha subtitrli anime — alohida bo'limda", "Аниме с японской озвучкой и русскими субтитрами — в отдельном разделе"],
+    "sub.tag": ["Yaponcha ovoz, ruscha subtitr", "Японская озвучка, русские субтитры"],
     "quiz.title": ["Qaysi anime sizga mos?", "Какое аниме вам подходит?"],
     "quiz.ctaTitle": ["Qaysi anime sizga mos?", "Какое аниме вам подходит?"],
     "quiz.ctaText": ["5 ta savol — 30 soniya. Kayfiyatingizga mos animeni topamiz!", "5 вопросов — 30 секунд. Подберём аниме под ваше настроение!"],
@@ -381,7 +388,9 @@
     "Rasmiy kanalda 1-mavsum qismlari bitta uzun videoda": "На официальном канале серии 1 сезона собраны в одном длинном видео",
     "Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "На официальном канале бесплатно только 1 серия (режиссёрская версия)",
     "Rasmiy kanalda bepul faqat 1-qism. Rus subtitrlari avtomatik yoqiladi": "На официальном канале бесплатно только 1 серия. Русские субтитры включаются автоматически",
-    "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi": "Официальный канал бесплатно показывает избранные серии"
+    "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi": "Официальный канал бесплатно показывает избранные серии",
+    "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism": "Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия",
+    "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия (режиссёрская версия)"
   };
 
   // Qism nomlaridagi iboralar
@@ -412,6 +421,7 @@
     ["Toza qo'llar", "Чистые руки"], ["Ertaklar", "Сказки"], ["Qo'zichoq", "Ягнёнок"],
     ["(to'liq)", "(полностью)"], ["(to'plam)", "(сборник)"],
     ["Maxsus son: 1-mavsum 20 daqiqada", "Спецвыпуск: 1 сезон за 20 минут"],
+    ["(rejissyor versiyasi)", "(режиссёрская версия)"],
     ["Kung-fu ustasi", "Мастер Кунг-Фу"], ["Mashhurlik uchun jang", "Битва за популярность"],
     ["Sirli qasoskor", "Таинственный мститель"], ["Uinton Liyaga qarshi", "Уинтон против Лии"]
   ];

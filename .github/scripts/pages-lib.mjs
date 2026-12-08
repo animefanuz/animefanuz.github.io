@@ -27,7 +27,8 @@ export function animePage(indexHtml, m, ruDesc) {
   const url = pageUrl(m);
   const kind = TYPE[m.type] || "anime";
   const name = m.title + (m.alt ? ` (${m.alt})` : "");
-  const title = `${name} — rus tilida ${kind} | AnimeFan`;
+  // Yaponcha ovozli, ruscha subtitrli anime (sub: true) — sarlavhada shuni aniq yozamiz
+  const title = m.sub ? `${name} — ruscha subtitr bilan anime | AnimeFan` : `${name} — rus tilida ${kind} | AnimeFan`;
   const desc = cut(String(m.desc || ""), 190);
   const img = imageOf(m);
   const eps = m.episodes ? m.episodes.length : 1;
@@ -40,7 +41,8 @@ export function animePage(indexHtml, m, ruDesc) {
     description: m.desc || "",
     image: img,
     url,
-    inLanguage: "ru",
+    inLanguage: m.sub ? "ja" : "ru",
+    ...(m.sub ? { subtitleLanguage: "ru" } : {}),
     genre: m.genres || [],
     ...(m.year ? { datePublished: String(m.year) } : {}),
     ...(m.studio ? { productionCompany: { "@type": "Organization", name: m.studio } } : {}),

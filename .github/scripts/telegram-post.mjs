@@ -72,11 +72,11 @@ function movieCaption(m, headline) {
     m.alt ? `<i>${esc(m.alt)}</i>` : "",
     "",
     `🏷 ${esc(meta)}` + (m.age ? ` · ${esc(m.age)}` : ""),
-    m.lang ? `🗣 ${esc(m.lang)}` + eps : eps.trim(),
+    m.sub ? "🗣 Yaponcha ovoz, ruscha subtitr" + eps : m.lang ? `🗣 ${esc(m.lang)}` + eps : eps.trim(),
     "",
     esc(cut(m.desc || "", 420)),
     "",
-    `#${m.type || "video"} #animefan`
+    `#${m.type || "video"}${m.sub ? " #subtitr" : ""} #animefan`
   ];
   return lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n").trim();
 }
