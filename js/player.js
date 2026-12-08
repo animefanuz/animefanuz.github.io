@@ -79,6 +79,7 @@
           <div class="yt-msg" hidden></div>
         </div>
         <div class="yt-controls">
+          <div class="p-skip-row" hidden><button type="button" class="p-skip" data-act="skipop">⏭ ${L("p.skipOp")}</button></div>
           <div class="p-bar"><div class="p-buf"></div><div class="p-prog"></div><div class="p-hover-time"></div></div>
           <div class="p-row">
             <button type="button" class="p-btn" data-act="play" title="${L("p.play")}">${ICON.play}</button>
@@ -95,7 +96,7 @@
       </div>`;
     const root = container.querySelector(".player");
     const $ = (s) => root.querySelector(s);
-    const msg = $(".yt-msg"), coverBtn = $(".yt-cover");
+    const msg = $(".yt-msg"), coverBtn = $(".yt-cover"), skipRow = $(".p-skip-row");
     const btnPlay = $('[data-act="play"]'), btnMute = $('[data-act="mute"]'), btnFs = $('[data-act="fs"]'), chipSpeed = $('[data-act="speed"]');
     const bar = $(".p-bar"), prog = $(".p-prog"), buf = $(".p-buf"), hoverT = $(".p-hover-time"), timeEl = $(".p-time"), vol = $(".p-vol");
     const posKey = "animefan.pos." + movie.id, pctKey = "animefan.pct." + movie.id;
@@ -105,6 +106,10 @@
     const segDur = () => (segTo ? segTo - segFrom : Math.max(0, (yt.getDuration() || 0) - segFrom));
     const segPos = () => Math.max(0, (yt.getCurrentTime() || 0) - segFrom);
     let yt = null, ready = false, timer = null, tick = null, destroyed = false, started = false, segEnded = false;
+    // Opening vaqti (videoning o'z soniyalarida): data.js dagi OPENINGS ro'yxatidan.
+    // Kalit — video ID, uzun videodan kesilgan qism uchun esa "ID@boshlanish_soniyasi".
+    const op = (window.OPENINGS || {})[id + (segFrom ? "@" + segFrom : "")] || null;
+    let opAutoDone = false;
     let speed = store.get("animefan.speed", 1);
     vol.value = store.get("animefan.volume", 100);
     chipSpeed.textContent = speed + "x";
@@ -140,6 +145,12 @@
       if (!ready) return;
       // Bo'lak oxiriga yetdi — to'xtatamiz (keyingi qismga o'tish shu yerdan boshlanadi)
       if (segTo && (yt.getCurrentTime() || 0) >= segTo - 0.3 && !segEnded) { yt.pauseVideo(); finish(); }
+      if (op) {
+        const now = yt.getCurrentTime() || 0, inOp = now >= op[0] - 0.5 && now < op[1] - 1.5;
+        // Sozlamalarda "avtomatik o'tkazish" yoqilgan bo'lsa — openingga yetganda o'zi o'tib ketadi (bir marta)
+        if (inOp && !opAutoDone && store.get("animefan.skipop", false) && isPlaying()) { opAutoDone = true; skipOp(); return; }
+        if (skipRow.hidden === inOp) skipRow.hidden = !inOp;
+      }
       const t = Math.min(segPos(), segDur()), d = segDur();
       prog.style.width = d ? (t / d) * 100 + "%" : "0";
       const full = yt.getDuration() || 0, loaded = (yt.getVideoLoadedFraction() || 0) * full;
@@ -195,6 +206,8 @@
     const toggle = () => { if (!started) { start(); return; } if (!ready) return; isPlaying() ? yt.pauseVideo() : yt.playVideo(); };
     const seekRel = (rel) => { segEnded = false; yt.seekTo(segFrom + Math.min(Math.max(0, rel), Math.max(0, segDur() - 1)), true); };
     const seekBy = (s) => { if (!ready) return; seekRel(segPos() + s); drawTime(); };
+    // Openingni o'tkazib yuborish: opening tugaydigan joyga sakraymiz
+    function skipOp() { if (!ready || !op) return; yt.seekTo(op[1], true); skipRow.hidden = true; }
     const isFs = () => (document.fullscreenElement || document.webkitFullscreenElement) === root || root.classList.contains("fake-fs");
     function toggleFs() {
       if (isFs()) {
@@ -218,6 +231,7 @@
       else if (act === "back") seekBy(-10);
       else if (act === "fwd") seekBy(10);
       else if (act === "fs") toggleFs();
+      else if (act === "skipop") skipOp();
       else if (act === "mute") {
         if (!ready) return;
         if (yt.isMuted() || +vol.value === 0) { yt.unMute(); if (+vol.value === 0) { vol.value = 50; yt.setVolume(50); } }
@@ -260,6 +274,7 @@
       else if (k === "arrowright") { e.preventDefault(); seekBy(10); }
       else if (k === "f") toggleFs();
       else if (k === "m") btnMute.click();
+      else if (k === "s" && !skipRow.hidden) skipOp();
     });
 
     if (opts.autoplay) start(); // keyingi qismga avtomatik o'tganda muqovasiz darhol boshlanadi

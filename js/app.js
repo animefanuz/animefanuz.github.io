@@ -228,6 +228,7 @@
       <div class="set-row"><div class="set-label">${t("set.cards")}</div>${seg("cards", S.cards, [["big", t("set.cards.big")], ["small", t("set.cards.small")]])}</div>
       <div class="set-row"><div class="set-label">${t("set.kids")}<small>${t("set.kids.hint")}</small></div>${sw("kids", S.kids)}</div>
       <div class="set-row"><div class="set-label">${t("set.autonext")}<small>${t("set.autonext.hint")}</small></div>${sw("autonext", S.autonext)}</div>
+      <div class="set-row"><div class="set-label">${t("set.skipop")}<small>${t("set.skipop.hint")}</small></div>${sw("skipop", store.get("animefan.skipop", false))}</div>
       <div class="set-row"><div class="set-label">${t("set.data")}</div><button type="button" class="btn btn-ghost" data-set="clearHistory">${t("set.clearHistory")}</button></div>`,
     (e, draw) => {
       const b = e.target.closest("[data-set]");
@@ -238,10 +239,11 @@
       else if (key === "cards") store.set("animefan.cards", v);
       else if (key === "kids") { store.set("animefan.kids", v === "1"); rebuild(); renderMegaMenu(); }
       else if (key === "autonext") store.set("animefan.autonext", v === "1");
+      else if (key === "skipop") store.set("animefan.skipop", v === "1");
       else if (key === "clearHistory") { store.set("animefan.history", []); toast(t("set.cleared")); }
       applyLook();
       draw();
-      if (key !== "lang" && key !== "autonext" && key !== "clearHistory") rerender();
+      if (key !== "lang" && key !== "autonext" && key !== "skipop" && key !== "clearHistory") rerender();
     });
   }
 

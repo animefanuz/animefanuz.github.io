@@ -51,6 +51,34 @@ const eps = (list) => list.map(([title, id]) => ({ title, youtube: ytLink(id) })
 // Bitta uzun rasmiy videoni alohida qismlarga bo'lish: clips("VIDEO_ID", [["1-qism", boshlanish_soniya, tugash_soniya], ...])
 const clips = (id, list) => list.map(([title, from, to]) => ({ title, youtube: ytLink(id), from, to }));
 
+/*
+  OPENINGLAR — "Openingni o'tkazib yuborish" tugmasi uchun (video ostida chiqadi).
+  Kalit: YouTube video ID ("…@boshlanish_soniyasi" — uzun videodan kesilgan qism uchun).
+  Qiymat: [opening boshlanishi, opening tugashi] — videoning o'z soniyalarida.
+  Vaqtlar AniSkip ochiq bazasidan olingan va video kadrlari bilan tekshirilgan.
+  Tekshiruvdan o'tmagan videolar (opening o'rnida voqea yoki titr bo'lsa) bu yerga yozilmagan —
+  noto'g'ri vaqt bilan tomoshabin voqeaning bir qismini o'tkazib yuborishi mumkin.
+*/
+window.OPENINGS = {
+  "DEqkukrLRYQ": [54.7, 145.1],   // Sehrli jang
+  "OxHtMUentQ0": [112.4, 201.4],  // KonoSuba
+  "A37V3dNXGG4": [515.4, 594.6],  // Yovuz qiz bo'lib qayta tug'ildim
+  "9Civo6FgpX8": [1329.8, 1420],  // 300 yil shilimshiq (opening qism oxirida)
+  "S1844jEFWz0": [1314.3, 1405.3],// Nagatoro (opening qism oxirida)
+  "rthBScwx7jI": [158.2, 248.2],  // Overlord III
+  "b-8miQP75So": [87, 177.5],     // Fena
+  "_XhWjt8y2v4": [161, 251],      // Maktab xudosi
+  "CJIDae-DkUU": [67.9, 158.1],   // Besh kelin
+  "ZVV-dR_RpYw": [5.6, 95.6],     // Sehrgarning kelini
+  "IgjJTIyeh6w": [133, 221.8],    // Ajdaho-xizmatkor
+  "AZNJLYnq73Y": [52, 140],       // Dzyundzi Ito
+  "tS09AmLPyoE": [69.9, 159.9],   // Mumiya
+  "8RlHm9IpB3M": [134.7, 224.7],  // Koinotdan ham uzoqroq joy
+  "j3ll2swH_cE": [63.3, 155.2],   // Shinam lager
+  "9VH4rjTuLz4": [0, 90.2],       // Buyuk Jaxi
+  "xzi6xEdyz0s": [0, 90.1]        // G'alati taksi
+};
+
 window.MOVIES = [
   /* ===================== ANIME (saytning asosiy qismi) ===================== */
   {

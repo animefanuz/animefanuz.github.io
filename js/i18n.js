@@ -229,6 +229,8 @@
     "set.kids.hint": ["16+ va 18+ videolarni yashiradi", "Скрывает видео 16+ и 18+"],
     "set.autonext": ["Keyingi qismni avtomatik ochish", "Автопереход к следующей серии"],
     "set.autonext.hint": ["Qism tugagach, keyingisi o'zi boshlanadi", "После окончания серии включается следующая"],
+    "set.skipop": ["Openingni avtomatik o'tkazish", "Автоматически пропускать опенинг"],
+    "set.skipop.hint": ["Tugmani bosmasangiz ham opening o'zi o'tib ketadi", "Опенинг пропускается сам, без нажатия кнопки"],
     "set.cards": ["Kartochkalar o'lchami", "Размер карточек"],
     "set.cards.big": ["Katta", "Крупные"],
     "set.cards.small": ["Kichik", "Мелкие"],
@@ -340,6 +342,7 @@
 
     // Pleer
     "p.speed": ["Tezlik", "Скорость"],
+    "p.skipOp": ["Openingni o'tkazib yuborish", "Пропустить опенинг"],
     "p.quality": ["Sifat", "Качество"],
     "p.auto": ["Avto", "Авто"],
     "p.normal": ["Oddiy (1x)", "Обычная (1x)"],
