@@ -419,6 +419,103 @@
       </section>`;
   }
 
+  /* ---------- Ko'p beriladigan savollar (FAQ) ----------
+     Har bir savol: k — kalit, q — [o'zbekcha, ruscha], a — [o'zbekcha, ruscha].
+     Javobda {tg} — Telegram kanal havolasiga, {app} — "Ilova" sahifasiga aylanadi. */
+  const FAQ = [
+    { k: "eps",
+      q: ["Nega bu animening qolgan qismlari yo'q?", "Почему здесь нет остальных серий?"],
+      a: ["Saytdagi barcha videolar anime egalarining <b>rasmiy YouTube kanallaridan</b> olinadi (Crunchyroll, WAKANIM, Gundam va boshqalar). Ular ko'pincha bepul faqat 1–3-qismni joylaydi, qolgan qismlarni esa pullik saytlarda ko'rsatadi. Biz o'g'irlangan videolarni qo'ymaymiz — shuning uchun saytda faqat rasmiy kanal bepul bergan qismlar bor.",
+          "Все видео на сайте берутся с <b>официальных YouTube-каналов</b> правообладателей (Crunchyroll, WAKANIM, Gundam и другие). Обычно они бесплатно выкладывают только 1–3 серии, а остальные показывают на платных сервисах. Мы не размещаем пиратские видео — поэтому на сайте есть только те серии, которые официальный канал выложил бесплатно."] },
+    { k: "when",
+      q: ["Qolgan qismlar qachon qo'shiladi?", "Когда добавят остальные серии?"],
+      a: ["Rasmiy kanal yangi qismni bepul joylashi bilan saytga qo'shamiz. Ba'zi animelar uchun bu umuman bo'lmasligi ham mumkin — bu kanal egasining qarori. Yangi qismlar haqida {tg} xabar beramiz.",
+          "Как только официальный канал бесплатно выложит новую серию, мы сразу её добавим. Для некоторых аниме этого может и не случиться — это решение владельца канала. О новых сериях сообщаем {tg}."] },
+    { k: "source",
+      q: ["Videolar qayerdan olingan? Bu qonuniymi?", "Откуда видео? Это законно?"],
+      a: ["Ha, qonuniy. Biz videolarni o'zimiz yuklamaymiz va saqlamaymiz: ular YouTube pleyeri orqali to'g'ridan-to'g'ri rasmiy kanallardan ko'rsatiladi. Videolarning mualliflik huquqi ularning egalariga tegishli.",
+          "Да, законно. Мы не загружаем и не храним видео: они показываются через плеер YouTube прямо с официальных каналов. Авторские права на видео принадлежат их владельцам."] },
+    { k: "sub",
+      q: ["Nega ba'zi animelar yaponcha ovozda?", "Почему некоторые аниме на японском?"],
+      a: ["Agar anime uchun rasmiy ruscha ovoz bo'lmasa, uni yaponcha asl ovozda, <b>rasmiy ruscha subtitr</b> bilan qo'yamiz. Bunday animelar alohida «💬 Subtitrli» bo'limida turadi va kartochkasida <b>SUB</b> belgisi bor. Ruscha ovozli animelar — «Anime» bo'limida.",
+          "Если у аниме нет официальной русской озвучки, мы добавляем его с японской озвучкой и <b>официальными русскими субтитрами</b>. Такие аниме находятся в отдельном разделе «💬 С субтитрами», на их карточках есть значок <b>SUB</b>. Аниме с русской озвучкой — в разделе «Аниме»."] },
+    { k: "cc",
+      q: ["Subtitr chiqmayapti. Nima qilay?", "Не видно субтитров. Что делать?"],
+      a: ["Video ostidagi <b>«RU sub»</b> tugmasini bosing — u subtitrni yoqadi va o'chiradi. Ba'zi animelarda subtitr videoning o'ziga yozilgan: ularda bu tugma bo'lmaydi, subtitr esa doim ko'rinib turadi.",
+          "Нажмите кнопку <b>«RU sub»</b> под видео — она включает и выключает субтитры. В некоторых аниме субтитры вшиты в само видео: там этой кнопки нет, а субтитры видны всегда."] },
+    { k: "uzbek",
+      q: ["Nega o'zbek tilida emas?", "Почему нет на узбекском?"],
+      a: ["YouTube'da anime egalari ruxsat bergan rasmiy o'zbekcha ovoz hozircha yo'q. Internetdagi o'zbekcha animelar ko'pincha ruxsatsiz joylangan bo'ladi va tez o'chirib yuboriladi. Rasmiy o'zbekcha ovozli anime paydo bo'lishi bilan birinchi bo'lib qo'shamiz.",
+          "Официальной узбекской озвучки аниме с разрешения правообладателей на YouTube пока нет. Узбекские версии в интернете обычно выложены без разрешения и быстро удаляются. Как только появится официальная озвучка, мы добавим её первыми."] },
+    { k: "notopen",
+      q: ["Video ochilmayapti yoki «video mavjud emas» deb chiqyapti", "Видео не открывается или пишет «видео недоступно»"],
+      a: ["1) Sahifani yangilang. 2) Internetni tekshiring; VPN yoqilgan bo'lsa, o'chirib ko'ring. 3) Ba'zan kanal egasi videoni o'chiradi yoki boshqa saytlarda ko'rsatishni taqiqlaydi — bunda «Asl manbada ochish» tugmasi orqali YouTube'ning o'zida ko'rishingiz mumkin. Bunday video haqida {tg} yozsangiz, tezda tuzatamiz.",
+          "1) Обновите страницу. 2) Проверьте интернет; если включён VPN — попробуйте его выключить. 3) Иногда владелец канала удаляет видео или запрещает показ на других сайтах — тогда его можно посмотреть на самом YouTube через кнопку «Открыть в источнике». Напишите нам о таком видео {tg}, и мы быстро всё исправим."] },
+    { k: "ads",
+      q: ["Video oldidan reklama chiqyapti. Uni olib tashlab bo'ladimi?", "Перед видео показывается реклама. Можно её убрать?"],
+      a: ["Bu reklamani YouTube o'zi ko'rsatadi va undan tushgan pul video egasiga boradi — shu evaziga ular animeni bepul ko'rsatadi. Biz uni o'chira olmaymiz.",
+          "Эту рекламу показывает сам YouTube, и доход от неё получает владелец видео — благодаря этому аниме доступно бесплатно. Убрать её мы не можем."] },
+    { k: "skipop",
+      q: ["Openingni qanday o'tkazib yuboraman?", "Как пропустить опенинг?"],
+      a: ["Opening boshlanganda video ostida <b>«⏭ Openingni o'tkazib yuborish»</b> tugmasi chiqadi. ⚙ Sozlamalarda «Openingni avtomatik o'tkazish»ni yoqsangiz, tugmani bosish ham shart emas. Bu tugma opening vaqti aniq tekshirilgan animelarda bor.",
+          "Когда начинается опенинг, под видео появляется кнопка <b>«⏭ Пропустить опенинг»</b>. Если в ⚙ Настройках включить «Автоматически пропускать опенинг», нажимать её даже не нужно. Кнопка есть в аниме, где время опенинга точно проверено."] },
+    { k: "download",
+      q: ["Animeni yuklab olsa bo'ladimi?", "Можно ли скачать аниме?"],
+      a: ["Yo'q. Videolar YouTube'dagi rasmiy kanallarda turadi va ularni faqat internet orqali ko'rish mumkin.",
+          "Нет. Видео находятся на официальных каналах YouTube, и смотреть их можно только онлайн."] },
+    { k: "resume",
+      q: ["To'xtagan joyimdan davom etsa bo'ladimi?", "Можно продолжить с того места, где я остановился?"],
+      a: ["Ha. Sayt qaysi qismda va qayerda to'xtaganingizni eslab qoladi — bosh sahifadagi «Davom ettirish» qatorida chiqadi. Yoqqan animelarni ♥ bosib sevimlilarga yoki «Mening ro'yxatim»ga qo'shishingiz ham mumkin.",
+          "Да. Сайт запоминает, на какой серии и на каком месте вы остановились, — это видно в разделе «Продолжить просмотр» на главной. Понравившиеся аниме можно добавить в избранное ♥ или в «Мой список»."] },
+    { k: "app",
+      q: ["Telefonga ilova bormi?", "Есть ли приложение для телефона?"],
+      a: ["Ha, bepul. Saytni telefonga ilova sifatida o'rnatish mumkin — Play Market yoki App Store kerak emas. Qanday qilish kerakligi {app} sahifasida yozilgan.",
+          "Да, бесплатно. Сайт можно установить на телефон как приложение — без Play Market и App Store. Как это сделать, написано на странице {app}."] },
+    { k: "request",
+      q: ["O'zim xohlagan animeni qo'shishni so'rasam bo'ladimi?", "Можно попросить добавить аниме?"],
+      a: ["Ha! {tg} yozing. Agar o'sha anime rasmiy kanalda ruscha ovoz yoki ruscha subtitr bilan bepul bo'lsa, albatta qo'shamiz.",
+          "Да! Напишите нам {tg}. Если это аниме бесплатно доступно на официальном канале с русской озвучкой или субтитрами, обязательно добавим."] },
+    { k: "free",
+      q: ["Sayt pullikmi?", "Сайт платный?"],
+      a: ["Yo'q, sayt butunlay bepul va ro'yxatdan o'tish shart emas.", "Нет, сайт полностью бесплатный, регистрация не обязательна."] },
+    { k: "kids",
+      q: ["Bolalarim ham ko'rsa bo'ladimi?", "Можно ли смотреть детям?"],
+      a: ["Har bir animeda yosh chegarasi (6+, 12+, 16+…) yozilgan. ⚙ Sozlamalarda «Bolalar rejimi»ni yoqsangiz, 16+ va 18+ animelar saytdan yashiriladi.",
+          "У каждого аниме указано возрастное ограничение (6+, 12+, 16+…). Если в ⚙ Настройках включить «Детский режим», аниме 16+ и 18+ будут скрыты."] },
+    { k: "new",
+      q: ["Yangi anime qo'shilganini qanday bilaman?", "Как узнать о новых аниме?"],
+      a: ["{tg} obuna bo'ling — har bir yangi anime va yangi qism u yerda avtomatik e'lon qilinadi.", "Подпишитесь {tg} — о каждом новом аниме и новой серии там сообщается автоматически."] }
+  ];
+  const faqText = (s) => s
+    .replace("{tg}", TG_URL ? `<a href="${TG_URL}" target="_blank" rel="noopener">${I.lang === "ru" ? "в нашем Telegram-канале" : "Telegram kanalimizda"}</a>` : (I.lang === "ru" ? "в Telegram" : "Telegram'da"))
+    .replace("{app}", `<a href="#/ilova">${t("app.link")}</a>`);
+  const faqItem = (f, open) => `
+    <details class="faq-item" data-faq="${f.k}"${open ? " open" : ""}>
+      <summary>${esc(f.q[I.lang === "ru" ? 1 : 0])}</summary>
+      <div class="faq-a">${faqText(f.a[I.lang === "ru" ? 1 : 0])}</div>
+    </details>`;
+  // Video sahifasining pastidagi qisqa savollar bloki (shu animega mosini birinchi qo'yamiz)
+  function faqBlock(m) {
+    const keys = ["eps", "when", "source"].concat(m.sub ? ["sub", "cc"] : ["uzbek"], ["notopen", "ads"]);
+    if (window.OPENINGS) keys.push("skipop");
+    const items = keys.map((k) => FAQ.find((f) => f.k === k)).filter(Boolean);
+    return `
+      <section class="faq-box" id="faqBox">
+        <h3>❓ ${t("faq.title")}</h3>
+        ${items.map((f) => faqItem(f, false)).join("")}
+        <a class="faq-more" href="#/savollar">${t("faq.all")} →</a>
+      </section>`;
+  }
+  function renderFaqPage() {
+    document.title = t("faq.title") + " — AnimeFan";
+    app.innerHTML = `
+      <section class="section faq-page">
+        <div class="section-head"><h2>❓ ${t("faq.title")}</h2></div>
+        <p class="zone-sub">${t("faq.sub")}</p>
+        ${FAQ.map((f, i) => faqItem(f, i === 0)).join("")}
+      </section>`;
+  }
+
   /* ---------- "Qaysi anime menga mos?" testi ---------- */
   // Har bir javob janrlarga ball beradi; ba'zilari cheklov qo'yadi (bolalar bilan — faqat 0+/6+, qo'rqinchlisiz — 18+ va Dahshat yo'q)
   const QUIZ = [
@@ -1130,6 +1227,7 @@
               </div>
             </div>
             ${m.note ? `<div class="note">ℹ ${esc(I.w(m.note))}</div>` : ""}
+            ${m.format !== "Film" && m.total && m.total > epCount(m) ? `<button type="button" class="faq-hint" data-faq-go="eps">❓ ${t("faq.why", { n: epCount(m), total: m.total })}</button>` : ""}
             <div class="rate" id="rateBox"></div>
             <dl class="info">
               ${infoRow(t("w.type"), typeOne(m.type) + (m.format ? " · " + t("format." + m.format) : ""))}
@@ -1148,6 +1246,7 @@
                 <div><b>${t("donate.box.title")}</b><span>${t("donate.box.text")}</span></div>
                 <button class="btn btn-primary" data-donate>❤ ${t("donate.btn")}</button>
               </div>` : ""}
+            ${faqBlock(m)}
             <section class="comments" id="comments"></section>
           </div>
         </div>
@@ -1173,6 +1272,14 @@
       e.currentTarget.classList.toggle("on", on);
       e.currentTarget.setAttribute("aria-pressed", on);
       toast(on ? t("fav.added") : t("fav.removed"));
+    });
+    // "Nega qolgan qismlar yo'q?" — pastdagi savollar blokiga tushib, javobni ochadi
+    app.querySelector("[data-faq-go]")?.addEventListener("click", (e) => {
+      const d = app.querySelector(`.faq-item[data-faq="${e.currentTarget.dataset.faqGo}"]`);
+      if (!d) return;
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "center" });
+      d.classList.add("flash"); setTimeout(() => d.classList.remove("flash"), 1600);
     });
     app.querySelector("[data-share]").addEventListener("click", () => {
       if (navigator.share) navigator.share({ title: titleOf(m) + " — AnimeFan", url: shareUrl }).catch(() => {});
@@ -1292,6 +1399,7 @@
     else if (page === "reklama") renderAdsPage();
     else if (page === "ilova") renderAppPage();
     else if (page === "test") renderQuiz();
+    else if (page === "savollar") renderFaqPage();
     else if (page === "tasodifiy" && M.length) { location.replace("#/watch/" + M[Math.floor(Math.random() * M.length)].id); return; }
     else renderHome();
     if (page !== "watch" && !samePage) window.scrollTo(0, 0);

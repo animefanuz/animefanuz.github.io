@@ -238,6 +238,25 @@ main { flex: 1; }
 .p-skip-row[hidden] { display: none; }
 .p-skip { padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; box-shadow: 0 4px 14px rgba(255,46,99,.35); transition: .15s; }
 .p-skip:hover { filter: brightness(1.1); transform: translateY(-1px); }
+/* Ko'p beriladigan savollar (video ostida va #/savollar sahifasida) */
+.faq-box { margin: 26px 0 8px; padding: 16px 18px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
+.faq-box h3 { margin: 0 0 10px; font-size: 18px; }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-box .faq-item:first-of-type { border-top: 0; }
+.faq-item summary { cursor: pointer; padding: 12px 26px 12px 0; font-weight: 600; list-style: none; position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 4px; top: 9px; font-size: 20px; color: var(--muted); transition: .2s; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-a { padding: 0 0 14px; color: var(--muted); line-height: 1.6; font-size: 14.5px; }
+.faq-a b { color: var(--text); }
+.faq-a a { color: var(--accent); text-decoration: underline; }
+.faq-item.flash { animation: faqFlash 1.6s ease; border-radius: 8px; }
+@keyframes faqFlash { 0%, 60% { background: rgba(255,46,99,.14); } 100% { background: transparent; } }
+.faq-more { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--accent); }
+.faq-hint { display: inline-block; margin: 8px 0 4px; padding: 7px 12px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); color: var(--text); font-size: 13.5px; font-weight: 600; }
+.faq-hint:hover { border-color: var(--accent); }
+.faq-page { max-width: 860px; }
+.faq-page .faq-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin-bottom: 10px; }
 .p-cc { opacity: .55; }
 .p-cc.on { opacity: 1; background: #2f6fdf; }
 .player.yt:fullscreen, .player.yt.fake-fs { display: flex; flex-direction: column; border-radius: 0; border: 0; }
