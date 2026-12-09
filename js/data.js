@@ -941,9 +941,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Gekkou",
     genres: ["Isekai", "Komediya", "Romantika", "Fantastika"],
     desc: "O'rta darajadagi iblis bo'lib qayta tug'ilgan Yukining bitta vazifasi bor — qahramonlar jamoasini yo'q qilish. Lekin u jamoadagi ruhoniy qiz Sesiliyani ko'rib, unga butun qalbi bilan oshiq bo'lib qoladi. Endi bu sevib qolgan iblis, Iblislar qiroliga xiyonat qilish evaziga bo'lsa ham, unga sevgisini izhor qilmoqchi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-14",
-    episodes: eps([["1-qism", "ZIeZ1FQqk24"]])
+    episodes: eps([["1-qism", "ZIeZ1FQqk24"], ["2-qism", "gjsqZu9Vmgc"], ["3-qism", "B4yha4Iboqg"]])
   },
   {
     id: "worlds-strongest-witch", sub: true, cc: "ru",
@@ -955,9 +955,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Bridge",
     genres: ["Jangari", "Komediya", "Fantastika"],
     desc: "Oilasi undan voz kechgan Lorna o'zining noyob SSS darajali «Internet» qobiliyati yordamida ozodlikka chiqadi va dunyo bo'ylab sayohatga otlanadi. Uning qobiliyati boshqa dunyodagi internetdan foydalanish va xudolar bilan «yozishish» imkonini beradi — bu esa har qanday muammoni hal qila oladi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-14",
-    episodes: eps([["1-qism", "rafBEhZQDxc"]])
+    episodes: eps([["1-qism", "rafBEhZQDxc"], ["2-qism", "83QiS_Aay_8"], ["3-qism", "hv8VhmgItCg"]])
   },
   {
     id: "black-cat-witch-classroom", sub: true, cc: "ru",
@@ -985,7 +985,35 @@ window.MOVIES = [
     desc: "1874-yil, samuraylar davri tugaganiga yetti yil bo'ldi. Sobiq samuray Shizuma Tokioda rikshachi bo'lib ishlaydi va urushda bedarak yo'qolgan qallig'ini qidiradi. Bir kuni u suiqasdning oldini oladi va yangi tuzilgan politsiyaga qo'shilib, hukumatni ag'darmoqchi bo'lgan qorong'u kuchlarga qarshi kurashadi.",
     note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-14",
-    episodes: eps([["1-qism", "Y9gBGIX1rOE"], ["2-qism", "L1Ac0tw2N90"]])
+    episodes: eps([["1-qism", "Y9gBGIX1rOE"], ["2-qism", "L1Ac0tw2N90"], ["3-qism", "FgSevFLEXok"]])
+  },
+  {
+    id: "nyaight-living-cat", sub: true, cc: "ru",
+    title: "Mushuklar bosqini",
+    alt: "Ночь живых котов",
+    orig: "Nyaight of the Living Cat",
+    type: "anime", format: "Serial",
+    year: 2025, season: "yoz", status: "finished", total: 12,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "OLM",
+    genres: ["Komediya", "Jangari", "Dahshat"],
+    desc: "Yaqin kelajakda butun dunyoga g'alati kasallik tarqaladi: virus odamlarni mushukka aylantiradi! Agar yoqimtoy mushuk odamga erkalansa, u ham mushukka aylanib qoladi. Mushuklarni jonidan ortiq sevadigan bir guruh tirik qolganlar bu «dahshat»dan qochishga urinadi — lekin silagingiz kelib turgan xavfdan qanday himoyalanish mumkin?",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-15",
+    episodes: eps([["1-qism", "f-8ZaR61MUw"]])
+  },
+  {
+    id: "lycoris-recoil-friends", sub: true, cc: "ru",
+    title: "Likoris Rekoyl: Do'stlar — vaqt o'g'rilari",
+    alt: "Ликорис Рекойл: Друзья — воры времени",
+    orig: "Lycoris Recoil -Friends are thieves of time.-",
+    type: "anime", format: "Serial",
+    year: 2025, season: "bahor", status: "finished", total: 6,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "A-1 Pictures",
+    genres: ["Komediya", "Kundalik hayot"],
+    desc: "Mashhur «Likoris Rekoyl» animesi qahramonlari — quvnoq Chisato, jiddiy Takina va «LikoReko» kafesining boshqa xodimlari haqidagi qisqa kulgili hikoyalar. Bu safar otishmalar emas, kafedagi oddiy, lekin qiziqarli kundalik hayot.",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 6 ta qisqa qismning hammasi bitta videoda",
+    added: "2026-12-15",
+    episodes: eps([["Barcha qismlar ketma-ket", "Er8gI7WK1wA"]])
   },
   {
     id: "beginning-after-the-end", sub: true, cc: "ru",
@@ -1069,7 +1097,7 @@ window.MOVIES = [
     desc: "Tiararoza to'y arafasida birdan o'tgan hayotini eslaydi va sevimli o'yinidagi baxtsiz taqdirli «yovuz qiz» bo'lib qayta tug'ilganini tushunadi. U umidini yo'qotay deganda, qo'shni Akvastid qirolligining valiahd shahzodasi unga kutilmaganda qo'l so'raydi.",
     note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "GB620v7eU6c"], ["3-qism", "_36BbVsJJUk"]])
+    episodes: eps([["1-qism", "GB620v7eU6c"], ["2-qism", "V_DyZ00ve5Q"], ["3-qism", "_36BbVsJJUk"]])
   },
   {
     id: "exiled-heavy-knight", sub: true, cc: "ru",
@@ -1139,7 +1167,7 @@ window.MOVIES = [
     desc: "Zombilar vayron qilgan shahar Aki va do'stlari uchun qo'rqinchli emas, balki qiziqarli sarguzasht maydoni. Eski dunyo va insoniyatni yo'q qilgan sirli kasallik haqidagi hikoyalarni eshitib o'sgan Aki bedarak yo'qolgan otasini qidirib, xavfsiz qishlog'idan tashqariga chiqadi.",
     note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "9NH6l_pKlYM"], ["3-qism", "MWKDq4bH2OA"]])
+    episodes: eps([["1-qism", "9NH6l_pKlYM"], ["2-qism", "JtJegycxF3w"], ["3-qism", "MWKDq4bH2OA"]])
   },
   {
     id: "sentenced-to-be-a-hero", sub: true, cc: "ru",

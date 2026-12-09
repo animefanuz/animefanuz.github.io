@@ -402,7 +402,8 @@
     "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism (uzaytirilgan, ~58 daqiqa)": "Японская озвучка, русские субтитры (включаются сами). На официальном канале бесплатно только 1 серия (удлинённая, ~58 минут)",
     "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor": "Японская озвучка, русские субтитры (включаются сами). На официальном канале бесплатно только первые серии",
     "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor (1-qism uzaytirilgan, ~58 daqiqa)": "Японская озвучка, русские субтитры (включаются сами). На официальном канале бесплатно только первые серии (1 серия удлинённая, ~58 минут)",
-    "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 1-qism va 3-mavsum boshlanishi bor": "Японская озвучка, русские субтитры (включаются сами). На официальном канале есть 1 серия и начало 3 сезона"
+    "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 1-qism va 3-mavsum boshlanishi bor": "Японская озвучка, русские субтитры (включаются сами). На официальном канале есть 1 серия и начало 3 сезона",
+    "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 6 ta qisqa qismning hammasi bitta videoda": "Японская озвучка, русские субтитры (включаются сами). На официальном канале все 6 коротких серий в одном видео"
   };
 
   // Qism nomlaridagi iboralar
