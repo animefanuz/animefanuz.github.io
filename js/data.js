@@ -829,9 +829,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "TOHO animation Studio, OLM",
     genres: ["Detektiv", "Tarixiy", "Drama"],
     desc: "Dorishunosning qizi Maomaoni o'g'irlab, imperator saroyining ichki qismiga xizmatkor qilib sotib yuborishadi. U ko'zga tashlanmay yashamoqchi, lekin dori va zaharlarni juda yaxshi bilgani uchun saroydagi sirli kasalliklar va jinoyatlarni ochishga majbur bo'ladi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 1-qism va 3-mavsum boshlanishi bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "EHRmWyzIpSw"]])
+    episodes: eps([["1-qism", "EHRmWyzIpSw"], ["3-mavsum, 1-qism", "iCi9g9ieMYA"]])
   },
   {
     id: "black-clover", sub: true, cc: "ru",
@@ -857,9 +857,9 @@ window.MOVIES = [
     age: "16+", lang: "Yaponcha, rus subtitrli", studio: "CloverWorks",
     genres: ["Romantika", "Komediya", "Maktab"],
     desc: "Kamgap o'quvchi Vakana Godjo an'anaviy yapon qo'g'irchoqlari yasashni yaxshi ko'radi, lekin buni hammadan yashiradi. Bir kuni sinfning eng mashhur qizi Marin Kitagava uning sirini bilib qoladi va kosplay uchun libos tikib berishni so'raydi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "L76gVFxtfi8"]])
+    episodes: eps([["1-qism", "L76gVFxtfi8"], ["2-qism", "aIqSI-cYtjM"], ["3-qism", "cUtNbkuJbmI"]])
   },
   {
     id: "darling-in-the-franxx", sub: true, cc: "ru",
@@ -885,9 +885,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "TMS Entertainment",
     genres: ["Fantastika", "Sarguzasht", "Mexa"],
     desc: "Tokio minorasiga sayohatga kelgan uch o'quvchi qiz — Xikaru, Umi va Fuu — bir lahzada sehrli Sefiro dunyosiga tushib qoladi. Ular afsonaviy Sehrli ritsarlarga aylanib, malika Emeraudni qutqarishi kerak. CLAMP mualliflarining mashhur klassik animesi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "zL3ZY2cTsl0"]])
+    episodes: eps([["1-qism", "zL3ZY2cTsl0"], ["2-qism", "Lzncql2NAYY"], ["3-qism", "73k_5FNpWvU"]])
   },
   {
     id: "gachiakuta", sub: true, cc: "ru",
@@ -899,9 +899,93 @@ window.MOVIES = [
     age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Bones Film",
     genres: ["Jangari", "Fantastika"],
     desc: "Osmondagi shaharning kambag'al chekkasida yashovchi Rudo qilmagan qotillikda ayblanib, «Tubsizlik»ka — chiqindilar tashlanadigan dahshatli quyi dunyoga uloqtiriladi. U yerda Rudo eski buyumlarga kuch bera olish qobiliyatini topadi va axlatdan tug'ilgan maxluqlarga qarshi kurashadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "D261aPLKOuk"], ["2-qism", "RzEr05A7vqM"]])
+    episodes: eps([["1-qism", "D261aPLKOuk"], ["2-qism", "RzEr05A7vqM"], ["3-qism", "ZrviaMNxnBk"]])
+  },
+  {
+    id: "psyren", sub: true, cc: "ru",
+    title: "Sayren",
+    alt: "Сайрен",
+    orig: "PSYREN",
+    type: "anime", format: "Serial",
+    year: 2026, season: "kuz", status: "ongoing", total: 24,
+    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Satelight",
+    genres: ["Jangari", "Sarguzasht", "Ilmiy-fantastika", "Mistika"],
+    desc: "O'quvchi Ageha Yoshina telefon budkasida sirli qizil telefon kartasini topib oladi. Bir necha kundan so'ng xuddi shunday kartasi bo'lgan bolalikdagi do'sti Sakurako izsiz yo'qoladi. Uni qidirgan Ageha butun mamlakatdagi sirli yo'qolishlar ortida turgan «Psyren» tashkilotiga duch keladi va o'limli o'yin boshlanadi.",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-14",
+    episodes: eps([["1-qism", "9zK-on2SSd8"]])
+  },
+  {
+    id: "onmyo-kaiten", sub: true, cc: "ru",
+    title: "Onmyo Kayten: Qayta tug'ilish",
+    alt: "Онмё Кайтэн: Перерождение",
+    orig: "Onmyo Kaiten Re:Birth Verse",
+    type: "anime", format: "Serial",
+    year: 2025, season: "yoz", status: "finished", total: 12,
+    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "david production",
+    genres: ["Jangari", "Fantastika", "Tarixiy"],
+    desc: "Bezori o'quvchi Takeru baxtsiz hodisadan so'ng qadimiy Kioto — Xeyan poytaxtining g'ayrioddiy, texnologik variantiga tushib qoladi. U yerda tushlarida ko'p ko'rgan Tsukimiya ismli qiz bilan uchrashadi, ammo ikkalasi ham jin-maxluq qo'lida halok bo'ladi. Takeru uyg'onib, vaqtni orqaga qaytara olishini tushunadi va Tsukimiyani qutqarish uchun onmyo sehrini o'rganadi.",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-14",
+    episodes: eps([["1-qism", "SUDs7eXMnp0"]])
+  },
+  {
+    id: "cute-girl-heros-party", sub: true, cc: "ru",
+    title: "Qahramonlar jamoasidagi go'zal qizga sevgi izhor qildim",
+    alt: "В отряде героя была милая девушка, и я признался ей в любви",
+    orig: "There was a Cute Girl in the Hero's Party, so I Tried Confessing to Her",
+    type: "anime", format: "Serial",
+    year: 2026, season: "qish", status: "finished", total: 13,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Gekkou",
+    genres: ["Isekai", "Komediya", "Romantika", "Fantastika"],
+    desc: "O'rta darajadagi iblis bo'lib qayta tug'ilgan Yukining bitta vazifasi bor — qahramonlar jamoasini yo'q qilish. Lekin u jamoadagi ruhoniy qiz Sesiliyani ko'rib, unga butun qalbi bilan oshiq bo'lib qoladi. Endi bu sevib qolgan iblis, Iblislar qiroliga xiyonat qilish evaziga bo'lsa ham, unga sevgisini izhor qilmoqchi.",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-14",
+    episodes: eps([["1-qism", "ZIeZ1FQqk24"]])
+  },
+  {
+    id: "worlds-strongest-witch", sub: true, cc: "ru",
+    title: "Dunyodagi eng kuchli sehrgar qiz",
+    alt: "Сильнейшая ведьма в мире",
+    orig: "The World's Strongest Witch (Sekai Saikyou no Majo, Hajimemashita)",
+    type: "anime", format: "Serial",
+    year: 2026, season: "kuz", status: "ongoing", total: 12,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Bridge",
+    genres: ["Jangari", "Komediya", "Fantastika"],
+    desc: "Oilasi undan voz kechgan Lorna o'zining noyob SSS darajali «Internet» qobiliyati yordamida ozodlikka chiqadi va dunyo bo'ylab sayohatga otlanadi. Uning qobiliyati boshqa dunyodagi internetdan foydalanish va xudolar bilan «yozishish» imkonini beradi — bu esa har qanday muammoni hal qila oladi.",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-14",
+    episodes: eps([["1-qism", "rafBEhZQDxc"]])
+  },
+  {
+    id: "black-cat-witch-classroom", sub: true, cc: "ru",
+    title: "Qora mushuk va sehrgar qiz sinfi",
+    alt: "Класс чёрного кота и ведьмы",
+    orig: "The Classroom of a Black Cat and a Witch (Kuroneko to Majo no Kyoushitsu)",
+    type: "anime", format: "Serial",
+    year: 2026, season: "bahor", status: "finished", total: 24,
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "LIDENFILMS",
+    genres: ["Fantastika", "Komediya", "Jangari"],
+    desc: "Shogird sehrgar qiz Spika Virgo hech qanday sehr qila olmaydi. Orzusidagi akademiyaga kirish uchun ustoz kerak, lekin uning na puli, na tanishi bor. Shunda uning oldida sehr qila oladigan, gapiradigan sirli qora mushuk paydo bo'ladi — Spika sehr o'rganmoqchi, mushuk esa la'natdan qutulmoqchi.",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-14",
+    episodes: eps([["1-qism", "kH1j8j5Fuuw"]])
+  },
+  {
+    id: "meiji-gekken-1874", sub: true, cc: "ru",
+    title: "Meydzi qilichlari: 1874",
+    alt: "Мэйдзи Гэккэн: 1874",
+    orig: "Meiji Gekken: 1874",
+    type: "anime", format: "Serial",
+    year: 2024, season: "qish", status: "finished", total: 10,
+    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Tsumugi Akita Anime Lab",
+    genres: ["Jangari", "Drama", "Tarixiy", "Detektiv"],
+    desc: "1874-yil, samuraylar davri tugaganiga yetti yil bo'ldi. Sobiq samuray Shizuma Tokioda rikshachi bo'lib ishlaydi va urushda bedarak yo'qolgan qallig'ini qidiradi. Bir kuni u suiqasdning oldini oladi va yangi tuzilgan politsiyaga qo'shilib, hukumatni ag'darmoqchi bo'lgan qorong'u kuchlarga qarshi kurashadi.",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
+    added: "2026-12-14",
+    episodes: eps([["1-qism", "Y9gBGIX1rOE"], ["2-qism", "L1Ac0tw2N90"]])
   },
   {
     id: "beginning-after-the-end", sub: true, cc: "ru",
@@ -913,9 +997,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "studio A-CAT",
     genres: ["Isekai", "Fantastika", "Jangari", "Sarguzasht"],
     desc: "Qudratli qirol Grey sirli o'limdan so'ng sehrli Dikaten qit'asida Artur Leyvin ismli chaqaloq bo'lib qayta tug'iladi. Oldingi hayotining bilimi va tajribasi o'zida qolgan Artur sehrni o'rganadi va o'tmishdagi xatolarini takrorlamaslikka harakat qiladi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "UGnH_Yzmemw"]])
+    episodes: eps([["1-qism", "UGnH_Yzmemw"], ["2-qism", "_V5y6INNhtM"], ["3-qism", "FbSWnXSKKas"]])
   },
   {
     id: "witch-hat-atelier", sub: true, cc: "ru",
@@ -941,9 +1025,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Tsumugi Akita Anime Lab",
     genres: ["Isekai", "Fantastika", "Jangari", "Komediya"],
     desc: "Sehrni jonidan ortiq sevgan, lekin oddiy xalqdan bo'lgani uchun iqtidorsiz deb hisoblangan sehrgar o'limidan so'ng qirollikning yettinchi shahzodasi Lloyd bo'lib qayta tug'iladi. Endi uning qonida ham, iste'dodida ham kamchilik yo'q — u sehrni xohlagancha o'rganishga kirishadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "Lc4dnoC1huE"]])
+    episodes: eps([["1-qism", "Lc4dnoC1huE"], ["2-qism", "QkYZe31szII"], ["3-qism", "FZHQ7kgfiVU"]])
   },
   {
     id: "one-final-thing", sub: true, cc: "ru",
@@ -955,9 +1039,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "LIDENFILMS",
     genres: ["Jangari", "Komediya", "Fantastika", "Romantika"],
     desc: "Zodagon qiz Skarlet uzoq vaqt kuyovi — takabbur ikkinchi shahzodaning haqoratlariga chidab keldi. Bal paytida shahzoda unashuvni bekor qilib, uni qilmagan jinoyatda ayblaganida, Skarlet «oxirgi bitta iltimos» so'raydi — va shahzoda bilan uning do'stlarini mushtlari bilan jazolaydi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "TLyUUgBKnr8"]])
+    episodes: eps([["1-qism", "TLyUUgBKnr8"], ["2-qism", "jVTbtzu-HkI"], ["3-qism", "sC5I-ixonDE"]])
   },
   {
     id: "monster-meat-milady", sub: true, cc: "ru",
@@ -969,9 +1053,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Asahi Production",
     genres: ["Fantastika", "Romantika", "Komediya"],
     desc: "Zodagon qiz Melfiyera g'alati odati bilan mashhur: u maxluqlarning go'shtini yeyishni yaxshi ko'radi, shuning uchun jamiyat uni «ochko'z yovuz qiz» deb ataydi. Bir kuni bazmda maxluq hujum qilganda, uni hamma qo'rqadigan «Qonxo'r gersog» qutqarib qoladi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "XLDkMqui_HY"]])
+    episodes: eps([["1-qism", "XLDkMqui_HY"], ["2-qism", "d_idtmlZh0I"], ["3-qism", "l8GtOl3CyUw"]])
   },
   {
     id: "villainess-neighbor-prince", sub: true, cc: "ru",
@@ -983,9 +1067,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Studio DEEN",
     genres: ["Isekai", "Romantika", "Fantastika"],
     desc: "Tiararoza to'y arafasida birdan o'tgan hayotini eslaydi va sevimli o'yinidagi baxtsiz taqdirli «yovuz qiz» bo'lib qayta tug'ilganini tushunadi. U umidini yo'qotay deganda, qo'shni Akvastid qirolligining valiahd shahzodasi unga kutilmaganda qo'l so'raydi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "GB620v7eU6c"]])
+    episodes: eps([["1-qism", "GB620v7eU6c"], ["3-qism", "_36BbVsJJUk"]])
   },
   {
     id: "exiled-heavy-knight", sub: true, cc: "ru",
@@ -1011,9 +1095,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Studio Massket",
     genres: ["Sarguzasht", "Fantastika", "Jangari"],
     desc: "Shafqatsiz urushdan so'ng sehrli qilichboz Kayl Iblislar qirolini yengadi, lekin o'zi o'lim to'shagida qoladi. Sirli qizil kristall uni to'rt yil orqaga — vayron bo'lmagan ona qishlog'iga qaytaradi. Kelajakni bilgan Kayl yaqinlarini qutqarish va taqdirni o'zgartirishga ahd qiladi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "0MHRPs9RwFc"]])
+    episodes: eps([["1-qism", "0MHRPs9RwFc"], ["2-qism", "gWAqC762wt8"], ["3-qism", "3wZA2YJqXuw"]])
   },
   {
     id: "kaya-chan", sub: true, cc: "ru",
@@ -1025,9 +1109,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "East Fish Studio",
     genres: ["Komediya", "Dahshat", "Kundalik hayot", "Mistika"],
     desc: "Bog'chaga qatnaydigan kichkina Kaya-chan arvohlarni ko'ra oladi va do'stlari hamda oilasini ta'qib qilgan yovuz ruhlarni yashirincha mushtlab haydaydi. Hech kim uni tushunmaydi va sho'x bola deb o'ylaydi — toki tarbiyachisi Chie uning sirini bilib qolguncha.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "pot5jSMfUZQ"]])
+    episodes: eps([["1-qism", "pot5jSMfUZQ"], ["2-qism", "coqPApag-sc"], ["3-qism", "RuVXPOXt4nk"]])
   },
   {
     id: "goodbye-lara", sub: true, cc: "ru",
@@ -1053,9 +1137,9 @@ window.MOVIES = [
     age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Studio Comet",
     genres: ["Jangari", "Komediya", "Dahshat", "Mistika"],
     desc: "Zombilar vayron qilgan shahar Aki va do'stlari uchun qo'rqinchli emas, balki qiziqarli sarguzasht maydoni. Eski dunyo va insoniyatni yo'q qilgan sirli kasallik haqidagi hikoyalarni eshitib o'sgan Aki bedarak yo'qolgan otasini qidirib, xavfsiz qishlog'idan tashqariga chiqadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "9NH6l_pKlYM"]])
+    episodes: eps([["1-qism", "9NH6l_pKlYM"], ["3-qism", "MWKDq4bH2OA"]])
   },
   {
     id: "sentenced-to-be-a-hero", sub: true, cc: "ru",
@@ -1067,9 +1151,9 @@ window.MOVIES = [
     age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Studio KAI",
     genres: ["Jangari", "Drama", "Fantastika"],
     desc: "Bu dunyoda «qahramon» bo'lish — jazo. Ma'budani o'ldirishda ayblangan Kisilo jazo bo'linmasida cheksiz maxluqlar to'dasiga qarshi kurashadi: u o'lsa ham qayta tiriltirilib, yana jangga yuboriladi. Bir kuni u sirli yangi ma'buda bilan uchrashadi va bu ittifoq hamma narsani o'zgartiradi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism (uzaytirilgan, ~58 daqiqa)",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor (1-qism uzaytirilgan, ~58 daqiqa)",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "JWkxvaR3AhU"]])
+    episodes: eps([["1-qism", "JWkxvaR3AhU"], ["2-qism", "zu-ZeAFzUIg"], ["3-qism", "QWPXtuJFT4g"]])
   },
   {
     id: "overgeared", sub: true, cc: "ru",
@@ -1095,9 +1179,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "WIT STUDIO",
     genres: ["Drama", "Fantastika", "Romantika"],
     desc: "Bahor elchisi Xinagiku o'g'irlab ketilgach, dunyodan bahor yo'qoladi va tugamas qish boshlanadi. Uning sodiq qo'riqchisi Sakura yillar davomida uni qidiradi. Bir kuni Xinagiku birdan qaytib keladi va ikkovi yo'qolgan faslni qaytarish uchun yo'lga chiqadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "4twoCzTQiF0"]])
+    episodes: eps([["1-qism", "4twoCzTQiF0"], ["2-qism", "Z8NMnn5dG2g"], ["3-qism", "bQ2R6DRauKg"]])
   },
   {
     id: "dark-moon", sub: true, cc: "ru",
@@ -1109,9 +1193,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "TROYCA",
     genres: ["Mistika", "Fantastika", "Romantika", "Maktab"],
     desc: "Dengiz bo'yidagi Riverfild shahridagi Desellis akademiyasida yettita sirli yigit o'qiydi — ularning barchasi vampir. Vampirlarni yomon ko'radigan Suxa ismli qiz akademiyaga ko'chib kelgach, yigitlar unga talpina boshlaydi, shaharda esa g'alati voqealar ro'y beradi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "0sOvKASEtPo"]])
+    episodes: eps([["1-qism", "0sOvKASEtPo"], ["2-qism", "ykyDk6I4-Qs"], ["3-qism", "OD_hBjwtik8"]])
   },
   {
     id: "black-torch", sub: true, cc: "ru",
@@ -1137,9 +1221,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Signal.MD",
     genres: ["Romantika", "Komediya", "Maktab"],
     desc: "Mizuki Ashiya o'zining sevimli sportchisi — balandlikka sakrovchi Izumi Sanoni ko'rish uchun yigit qiyofasiga kirib, faqat o'g'il bolalar o'qiydigan internatga o'qishga kiradi. Lekin Sano sportni tashlab qo'ygan ekan! Endi Mizuki sirini saqlab, uni yana sportga qaytarishga urinadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "LZXMo7xMNRs"]])
+    episodes: eps([["1-qism", "LZXMo7xMNRs"], ["2-qism", "YuObbWJKdJo"], ["3-qism", "ZQ7DfPNDSJU"]])
   },
   {
     id: "kaiju-girl-caramelise", sub: true, cc: "ru",
@@ -1165,9 +1249,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "HORNETS",
     genres: ["Sarguzasht", "Fantastika", "Kundalik hayot"],
     desc: "Bolaligi xarobalarda o'tgan Xadjime endi Komay qishlog'ida osoyishta yashaydigan 29 yoshli sarguzashtchi. Bir kuni zindonda u ota-onasi tashlab ketgan Lirui ismli qizchani qutqaradi va uni o'z uyiga olib keladi. Ota va qizning iliq kundalik hayoti haqida.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "CKKJl9D1y0w"]])
+    episodes: eps([["1-qism", "CKKJl9D1y0w"], ["2-qism", "gbw-VS0S2Ps"], ["3-qism", "ENGgN5QgAJA"]])
   },
 
   /* ===================== MULTFILM VA KINO (faqat eng mashhurlari) ===================== */

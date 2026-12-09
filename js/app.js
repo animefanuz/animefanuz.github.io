@@ -737,7 +737,7 @@
       <section class="section sub-zone">
         <div class="section-head"><h2>💬 ${t("home.sub")} <small>${subs.length}</small></h2><a class="more" href="#/subtitr">${t("home.all")}</a></div>
         <p class="zone-sub">${t("home.sub.sub")}</p>
-        <div class="row">${subs.map((m) => card(m)).join("")}</div>
+        <div class="row">${subs.slice(0, 24).map((m) => card(m)).join("")}</div>
       </section>` : "") +
       section(t("home.continue"), cont, "#/royxat/history") +
       `<div id="topViewed"></div>` +
