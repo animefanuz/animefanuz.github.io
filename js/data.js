@@ -988,6 +988,20 @@ window.MOVIES = [
     episodes: eps([["1-qism", "Y9gBGIX1rOE"], ["2-qism", "L1Ac0tw2N90"], ["3-qism", "FgSevFLEXok"]])
   },
   {
+    id: "dr-stone-stone-wars-special", sub: true,
+    title: "Doktor Stoun: Tosh urushlari (maxsus son)",
+    alt: "Доктор Стоун: Каменные войны (спецвыпуск)",
+    orig: "Dr. STONE: Stone Wars Special",
+    type: "anime", format: "Film",
+    year: 2021, season: "qish", status: "finished",
+    age: "12+", lang: "Yaponcha, rus subtitrli", studio: "TMS Entertainment",
+    genres: ["Sarguzasht", "Ilmiy-fantastika", "Komediya"],
+    desc: "«Doktor Stoun» 2-mavsumi — «Tosh urushlari»ning qisqacha mazmuni bitta maxsus sonda. Senku va uning ilm-fan qirolligi kuchli Tsukasa imperiyasiga qarshi qurolsiz, faqat aql va ixtirolar bilan kurashadi: telefon, tank va boshqa mo‘jizalar.",
+    note: "Yaponcha ovoz, ruscha subtitr (videoning o'ziga yozilgan). Rasmiy kanaldagi maxsus son",
+    added: "2026-12-16",
+    youtube: ytLink("9ia_JMgRwJA")
+  },
+  {
     id: "nyaight-living-cat", sub: true, cc: "ru",
     title: "Mushuklar bosqini",
     alt: "Ночь живых котов",
