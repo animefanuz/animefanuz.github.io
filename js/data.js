@@ -658,7 +658,7 @@ window.MOVIES = [
     episodes: eps([["1-qism", "ElVTTZjehbI"]])
   },
   {
-    id: "dragon-maid", sub: true,
+    id: "dragon-maid", sub: true, ruAudio: true,
     title: "Kobayashi xonimning ajdaho-xizmatkori",
     alt: "Дракониха-горничная госпожи Кобаяси",
     orig: "Miss Kobayashi's Dragon Maid",
@@ -667,9 +667,9 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Kyoto Animation",
     genres: ["Komediya", "Fantastika", "Kundalik hayot"],
     desc: "Dasturchi Kobayashi bir kecha tog'da yaralangan ajdahoni qutqaradi. Ertasi kuni uning eshigi oldida qiz qiyofasidagi ajdaho Toru paydo bo'ladi va minnatdorchilik uchun unga xizmatkor bo'lishni so'raydi. Odamlar va ajdaholar birga yashaydigan iliq va kulgili hikoya.",
-    note: "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism",
+    note: "Yaponcha ovoz, ruscha subtitr. Rasmiy ruscha ovozli variant ham bor: «1-qism (rasmiy ruscha ovoz)», ovoz «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism",
     added: "2026-12-12",
-    episodes: eps([["1-qism", "IgjJTIyeh6w"]])
+    episodes: [{ title: "1-qism", youtube: ytLink("IgjJTIyeh6w"), ruAudio: false }, { title: "1-qism (rasmiy ruscha ovoz)", youtube: ytLink("o_kSDQGYPmM") }]
   },
   {
     id: "reride-derrida", sub: true,
