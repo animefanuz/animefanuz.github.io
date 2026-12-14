@@ -66,6 +66,8 @@
   function createYouTube(container, movie, opts) {
     const id = ytId(movie.youtube);
     const cover = id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : "";
+    // Tomoshabin avval «⚙ Ovozni tanlash» orqali ruscha ovozni tanlagan bo'lsa — ruscha ovozli videoda subtitrni majburan yoqmaymiz
+    const ruChosen = !!movie.ruAudio && store.get("animefan.ruAudioSet", false);
     const coverFb = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "";
     container.innerHTML = `
       <div class="player yt" tabindex="-1">
@@ -90,7 +92,7 @@
             <input class="p-vol" type="range" min="0" max="100" step="5" aria-label="${L("p.volume")}">
             <span class="p-time">0:00 / 0:00</span>
             <span class="p-spacer"></span>
-            ${movie.cc ? `<button type="button" class="p-chip p-cc on" data-act="cc" title="${L("p.cc")}">${String(movie.cc).toUpperCase()} sub</button>` : ""}
+            ${movie.cc ? `<button type="button" class="p-chip p-cc${ruChosen ? "" : " on"}" data-act="cc" title="${L("p.cc")}">${String(movie.cc).toUpperCase()} sub</button>` : ""}
             <button type="button" class="p-chip" data-act="speed" title="${L("p.speed")}">1x</button>
             <button type="button" class="p-btn" data-act="fs" title="${L("p.fs")}">${ICON.fs}</button>
           </div>
@@ -195,7 +197,7 @@
             { rel: 0, playsinline: 1, controls: ytUi ? 1 : 0, fs: 0, iv_load_policy: 3, autoplay: 1, start: Math.floor(at),
               hl: movie.ruAudio ? "ru" : (window.AF_I18N && window.AF_I18N.lang) || "uz" },
             segTo ? { end: Math.ceil(segTo) } : {},
-            movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc } : {} // subtitr tilini avtomatik yoqish
+            movie.cc && ccOn ? { cc_load_policy: 1, cc_lang_pref: movie.cc } : {} // subtitr tilini avtomatik yoqish
           ),
           events: {
             onReady: (e) => {
@@ -229,12 +231,15 @@
     function setYtUi(on) {
       ytUi = on;
       drawAudioHint();
+      if (!on) {
+        store.set("animefan.ruAudioSet", true);
+        if (movie.cc) ccOn = false; // ruscha ovoz tanlandi — subtitr shart emas («RU sub» bilan qayta yoqsa bo'ladi)
+      }
       if (!started) { start(); return; }
       if (!yt) return;
       const at = yt.getCurrentTime ? yt.getCurrentTime() || 0 : 0;
       try { yt.destroy(); } catch (e) {}
       makeYT(at > 1 ? at : segFrom + (saved > 5 ? saved : 0));
-      if (!on) store.set("animefan.ruAudioSet", true);
     }
     function drawAudioHint() {
       const box = root.querySelector(".p-audio-hint");
@@ -249,7 +254,7 @@
     const seekRel = (rel) => { segEnded = false; yt.seekTo(segFrom + Math.min(Math.max(0, rel), Math.max(0, segDur() - 1)), true); };
     const seekBy = (s) => { if (!ready) return; seekRel(segPos() + s); drawTime(); };
     // Subtitr (YouTube'dagi rasmiy subtitr yo'lagi): yoqish/o'chirish
-    let ccOn = !!movie.cc, ccSet = false;
+    let ccOn = !!movie.cc && !ruChosen, ccSet = false;
     function setCc(on) {
       if (!ready || !movie.cc) return;
       try {

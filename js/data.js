@@ -837,7 +837,7 @@ window.MOVIES = [
     episodes: eps([["1-qism", "EHRmWyzIpSw"], ["3-mavsum, 1-qism", "iCi9g9ieMYA"]])
   },
   {
-    id: "black-clover", sub: true, cc: "ru",
+    id: "black-clover", sub: true, cc: "ru", ruAudio: true,
     title: "Qora beda",
     alt: "Чёрный клевер",
     orig: "Black Clover",
@@ -846,9 +846,10 @@ window.MOVIES = [
     age: "12+", lang: "Yaponcha, rus subtitrli", studio: "Pierrot",
     genres: ["Jangari", "Fantastika", "Sarguzasht", "Komediya"],
     desc: "Hamma sehrga ega bo'lgan dunyoda yetim bola Asta umuman sehrsiz tug'iladi. Shunga qaramay u do'sti va raqibi, iste'dodli Yuno bilan birga mamlakatdagi eng kuchli sehrgar — Sehrgar qirol bo'lishni orzu qiladi. Bir kuni Asta qo'liga sirli besh bargli bedali sehr kitobi tushadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 1-qism va 2-mavsum boshlanishi bor",
+    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). 1-qismda rasmiy ruscha ovoz ham bor: «⚙ Ovozni tanlash» tugmasi. Rasmiy kanalda 1-qism va 2-mavsum boshlanishi bor",
     added: "2026-12-13",
-    episodes: eps([["1-qism", "JxpVIn26nfk"], ["2-mavsum, 1-qism", "Y3gDKzPTtpY"]])
+    // 2-mavsum videosida ruscha ovoz yo'lagi yo'q — shu qismda tugma chiqmaydi
+    episodes: [{ title: "1-qism", youtube: ytLink("JxpVIn26nfk") }, { title: "2-mavsum, 1-qism", youtube: ytLink("Y3gDKzPTtpY"), ruAudio: false }]
   },
   {
     id: "dress-up-darling", sub: true, cc: "ru",
@@ -865,16 +866,16 @@ window.MOVIES = [
     episodes: eps([["1-qism", "L76gVFxtfi8"], ["2-qism", "aIqSI-cYtjM"], ["3-qism", "cUtNbkuJbmI"]])
   },
   {
-    id: "darling-in-the-franxx", sub: true, cc: "ru",
+    id: "darling-in-the-franxx", cc: "ru", ruAudio: true,
     title: "Franksdagi sevgilim",
     alt: "Милый во Франксе",
     orig: "DARLING in the FRANXX",
     type: "anime", format: "Serial",
     year: 2018, season: "qish", status: "finished", total: 24,
-    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Trigger, CloverWorks",
+    age: "16+", lang: "Rus tilida", studio: "Trigger, CloverWorks",
     genres: ["Mexa", "Ilmiy-fantastika", "Romantika", "Drama"],
     desc: "Uzoq kelajakda bolalar «Franks» deb ataluvchi ulkan robotlarni juft bo'lib boshqarib, insoniyatni dahshatli maxluqlardan himoya qiladi. Uchuvchilikka yaramay qolgan Xiro shoxli sirli qiz Zero Tu bilan tanishadi va u bilan birga yana jangga qaytadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism",
+    note: "Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Yaponcha ovozda ruscha subtitr ham bor. Rasmiy kanalda bepul faqat 1-qism",
     added: "2026-12-13",
     episodes: eps([["1-qism", "UA-WsGa8TmQ"]])
   },
@@ -893,16 +894,16 @@ window.MOVIES = [
     episodes: eps([["1-qism", "zL3ZY2cTsl0"], ["2-qism", "Lzncql2NAYY"], ["3-qism", "73k_5FNpWvU"]])
   },
   {
-    id: "gachiakuta", sub: true, cc: "ru",
+    id: "gachiakuta", cc: "ru", ruAudio: true,
     title: "Gachiakuta",
     alt: "Гачиакута",
     orig: "Gachiakuta",
     type: "anime", format: "Serial",
     year: 2025, season: "yoz", status: "finished", total: 24,
-    age: "16+", lang: "Yaponcha, rus subtitrli", studio: "Bones Film",
+    age: "16+", lang: "Rus tilida", studio: "Bones Film",
     genres: ["Jangari", "Fantastika"],
     desc: "Osmondagi shaharning kambag'al chekkasida yashovchi Rudo qilmagan qotillikda ayblanib, «Tubsizlik»ka — chiqindilar tashlanadigan dahshatli quyi dunyoga uloqtiriladi. U yerda Rudo eski buyumlarga kuch bera olish qobiliyatini topadi va axlatdan tug'ilgan maxluqlarga qarshi kurashadi.",
-    note: "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat dastlabki qismlar bor",
+    note: "Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Yaponcha ovozda ruscha subtitr ham bor. Rasmiy kanalda bepul faqat dastlabki qismlar bor",
     added: "2026-12-13",
     episodes: eps([["1-qism", "D261aPLKOuk"], ["2-qism", "RzEr05A7vqM"], ["3-qism", "ZrviaMNxnBk"]])
   },
