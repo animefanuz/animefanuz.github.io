@@ -43,6 +43,15 @@
   const lastEp = (m) => store.get("animefan.lastep." + m.id, 1);
   const progressOf = (m) => store.get("animefan.pct." + (m.episodes ? epKey(m, lastEp(m)) : m.id), 0);
   const epCount = (m) => (m.episodes ? m.episodes.length : 1);
+  // Rus tilidagi ovozi bor anime: oddiy anime, yoki subtitrli bo'lsa-yu rasmiy ruscha ovozli qismi bor (ruAudio).
+  // Ikkinchisi ikkala bo'limda ham ko'rinadi: «Anime — rus tilida» va «Subtitrli».
+  const ruVoice = (m) => !m.sub || !!m.ruAudio;
+  // «Rus tilida» bo'limidan bosilganda subtitrli animening ruscha ovozli qismi ochiladi
+  const ruHref = (m) => {
+    const i = m.sub && m.ruAudio && m.episodes ? m.episodes.findIndex((e) => e.ruAudio !== false) : -1;
+    return "#/watch/" + m.id + (i > 0 ? "/" + (i + 1) : "");
+  };
+  const ruLang = (m) => (m.sub && m.ruAudio ? "Rus tilida" : m.lang);
   const titleOf = (m) => I.title(m);
   const typeOne = (k) => t("type." + k);
   const typeMany = (k) => t("types." + k);
@@ -558,7 +567,7 @@
       Object.entries(w).forEach(([g, v]) => (weights[g] = (weights[g] || 0) + v));
       Object.assign(flags, f || {});
     });
-    const pool = M.filter((m) => m.type === "anime" && !m.sub)
+    const pool = M.filter((m) => m.type === "anime" && ruVoice(m))
       .filter((m) => !flags.kids || AGES.indexOf(m.age) <= 1)
       .filter((m) => !flags.soft || (m.age !== "18+" && !m.genres.includes("Dahshat")));
     return pool.map((m) => {
@@ -598,7 +607,7 @@
               ${top ? `
                 <p class="quiz-lead">${t("quiz.yours")}</p>
                 ${animeCard(top)}
-                ${picks.length > 1 ? `<h3>${t("quiz.also")}</h3><div class="quiz-more">${picks.slice(1).map((m) => card(m)).join("")}</div>` : ""}
+                ${picks.length > 1 ? `<h3>${t("quiz.also")}</h3><div class="quiz-more">${picks.slice(1).map((m) => card(m, "", true)).join("")}</div>` : ""}
               ` : `<p class="quiz-lead">${t("quiz.none")}</p>`}
               <div class="quiz-actions">
                 ${top ? `<a class="btn btn-primary" href="#/watch/${top.id}">▶ ${t("watch.btn")}</a>` : ""}
@@ -664,17 +673,18 @@
   function subLine(m) {
     return [m.year ? m.year + (m.season ? " " + seasonName(m.season).toLowerCase() : "") : "", m.genres.slice(0, 2).map(I.w).join(", ")].filter(Boolean).join(" · ");
   }
-  function card(m, extra) {
+  // ru = kartochka «Anime — rus tilida» bo'limida: subtitrli animening ruscha ovozli qismiga olib boradi
+  function card(m, extra, ru) {
     const pct = progressOf(m);
     return `
-      <a class="card" href="#/watch/${m.id}">
+      <a class="card" href="${ru ? ruHref(m) : "#/watch/" + m.id}">
         <div class="poster">
           ${m.poster ? `<img src="${m.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}
           <span class="tag">${typeOne(m.type)}</span>
           ${m.age ? `<span class="tag age">${esc(m.age)}</span>` : ""}
           <span class="tag eps">${fmtLabel(m)}</span>
           ${m.lang === "O'zbek tilida" ? '<span class="tag uz" title="O\'zbek tilida">UZ</span>' : ""}
-          ${m.sub ? `<span class="tag sub" title="${esc(t("sub.tag"))}">SUB</span>` : ""}
+          ${m.sub && !ru ? `<span class="tag sub" title="${esc(t("sub.tag"))}">SUB</span>` : ""}
           ${isFav(m.id) ? '<span class="tag fav">♥</span>' : ""}
           <div class="play-ico"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
         </div>
@@ -703,12 +713,12 @@
         ${m.banner || m.poster ? `<img class="hero-bg" src="${m.banner || m.poster}" data-fb="${m.poster || ""}" alt="" onerror="retryImg(this)">` : ""}
         ${thumbs}
         <div class="hero-content">
-          <div class="badges"><span class="badge">${typeOne(m.type)}</span>${m.age ? `<span class="badge ghost">${esc(m.age)}</span>` : ""}${m.lang ? `<span class="badge ghost">${esc(I.w(m.lang))}</span>` : ""}</div>
+          <div class="badges"><span class="badge">${typeOne(m.type)}</span>${m.age ? `<span class="badge ghost">${esc(m.age)}</span>` : ""}${ruLang(m) ? `<span class="badge ghost">${esc(I.w(ruLang(m)))}</span>` : ""}</div>
           <h1>${esc(titleOf(m))}</h1>
           ${I.subtitle(m) ? `<div class="hero-alt">${esc(I.subtitle(m))}</div>` : ""}
           <div class="meta">${m.year ? `<span>${m.year}</span>` : ""}${m.season ? `<span>${seasonName(m.season)}</span>` : ""}<span>${fmtLabel(m)}</span><span>${esc(m.genres.slice(0, 3).map(I.w).join(", "))}</span></div>
           <p>${esc(I.desc(m))}</p>
-          <a class="btn btn-primary" href="#/watch/${m.id}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> ${t("watch.btn")}</a>
+          <a class="btn btn-primary" href="${ruHref(m)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg> ${t("watch.btn")}</a>
           <a class="btn btn-ghost" href="#/${m.type}">${typeMany(m.type)}</a>
         </div>
       </div>`;
@@ -756,11 +766,11 @@
     const pct = progressOf(m);
     const sub = I.subtitle(m);
     return `
-      <a class="acard" href="#/watch/${m.id}">
+      <a class="acard" href="${ruHref(m)}">
         <div class="acard-img">
           ${m.poster ? `<img src="${m.poster}" alt="" loading="lazy" onerror="retryImg(this)">` : ""}
           ${m.age ? `<span class="tag age">${esc(m.age)}</span>` : ""}
-          ${m.lang ? `<span class="tag">🔊 ${esc(I.w(m.lang))}</span>` : ""}
+          ${ruLang(m) ? `<span class="tag">🔊 ${esc(I.w(ruLang(m)))}</span>` : ""}
           ${isFav(m.id) ? '<span class="tag fav">♥</span>' : ""}
           <div class="play-ico"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
           ${pct > 0.01 && pct < 0.98 ? `<div class="progress-mini"><i style="width:${pct * 100}%"></i></div>` : ""}
@@ -807,7 +817,7 @@
     }
     // Bosh sahifaning asosiy qismini anime egallaydi: katta banner, anime kartochkalari, anime janrlari.
     // Ruscha subtitrli (yaponcha ovozli) anime bu yerga aralashmaydi — ular pastda alohida bo'limda
-    const anime = M.filter((m) => m.type === "anime" && !m.sub);
+    const anime = M.filter((m) => m.type === "anime" && ruVoice(m));
     const subs = sortList(M.filter((m) => m.sub), "new");
     const heroList = anime.length ? anime : M.filter((m) => m.featured);
     const start = Math.floor(Math.random() * heroList.length);
@@ -815,7 +825,7 @@
     const animeGenres = uniq(anime.flatMap((m) => m.genres)).sort((a, b) => cmpText(I.w(a), I.w(b)));
     const isAnimeId = (id) => anime.some((m) => m.id === id);
     const animeArts = ARTS.filter((a) => isAnimeId(a.cover) || (a.blocks || []).some((b) => (b.movies || []).some(isAnimeId)));
-    const animeEps = sortList(anime.slice(), "new").flatMap((m) => (m.episodes || [m]).map((_, i) => epCard(m, i)));
+    const animeEps = sortList(anime.slice(), "new").flatMap((m) => (m.episodes || [m]).map((e, i) => (m.sub && e.ruAudio === false ? "" : epCard(m, i))).filter(Boolean));
     // Multfilm va kinolar bosh sahifada faqat bitta qatorda; qolgani katalogda
     const others = sortList(M.filter((m) => m.type !== "anime"), "new").slice(0, 12);
     app.innerHTML =
@@ -860,12 +870,12 @@
     // Eng ko'p ko'rilganlar (statistika ulangan bo'lsa)
     ST.topViews(16).then((top) => {
       const box = document.getElementById("topViewed");
-      const items = top.map((x) => ({ m: M.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m && x.m.type === "anime" && !x.m.sub).slice(0, 12);
+      const items = top.map((x) => ({ m: M.find((m) => m.id === x.id), n: x.n })).filter((x) => x.m && x.m.type === "anime" && ruVoice(x.m)).slice(0, 12);
       if (!box || items.length < 3) return;
       box.outerHTML = `
         <section class="section">
           <div class="section-head"><h2>🔥 ${t("home.popularAnime")}</h2></div>
-          <div class="row">${items.map(({ m, n }) => card(m, "👁 " + t("st.views", { n: fmtNum(n) }))).join("")}</div>
+          <div class="row">${items.map(({ m, n }) => card(m, "👁 " + t("st.views", { n: fmtNum(n) }), true)).join("")}</div>
         </section>`;
     }, () => {});
   }
@@ -1082,7 +1092,7 @@
     if (fixedType) p.tur = fixedType;
     let list = applyFilters(p);
     if (subMode === "only") list = list.filter((m) => m.sub);
-    else if (subMode === "hide") list = list.filter((m) => !m.sub);
+    else if (subMode === "hide") list = list.filter(ruVoice);
     const subCount = M.filter((m) => m.sub).length;
     const genres = p.janr ? p.janr.split(",").filter(Boolean) : [];
     const activeCount = ["janr", "yildan", "yilgacha", "fasl", "holat", "format", "yosh", "til", "q"].filter((k) => p[k]).length + (!fixedType && p.tur ? 1 : 0);
@@ -1119,7 +1129,7 @@
           ${subMode === "only" ? `<p class="zone-sub">${t("home.sub.sub")}</p>` : ""}
           ${subMode === "hide" && subCount ? `<a class="sub-link" href="#/subtitr">💬 ${t("sub.link")} <b>${subCount}</b> →</a>` : ""}
           ${adSlot("catalog")}
-          ${list.length ? `<div class="grid">${list.map((m) => card(m)).join("")}</div>` : `<p class="empty">${t("cat.empty")} <a href="${buildHash(base, {})}">${t("cat.reset")}</a></p>`}
+          ${list.length ? `<div class="grid">${list.map((m) => card(m, "", subMode === "hide")).join("")}</div>` : `<p class="empty">${t("cat.empty")} <a href="${buildHash(base, {})}">${t("cat.reset")}</a></p>`}
         </section>
       </div>`;
 
