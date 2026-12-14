@@ -72,7 +72,9 @@ function movieCaption(m, headline) {
     m.alt ? `<i>${esc(m.alt)}</i>` : "",
     "",
     `🏷 ${esc(meta)}` + (m.age ? ` · ${esc(m.age)}` : ""),
-    m.sub ? "🗣 Yaponcha ovoz, ruscha subtitr" + eps : m.lang ? `🗣 ${esc(m.lang)}` + eps : eps.trim(),
+    m.sub ? "🗣 Yaponcha ovoz, ruscha subtitr" + eps
+      : m.ruAudio ? "🗣 Rasmiy ruscha ovoz (saytda «⚙ Ovozni tanlash» tugmasi bilan yoqiladi)" + eps
+      : m.lang ? `🗣 ${esc(m.lang)}` + eps : eps.trim(),
     "",
     esc(cut(m.desc || "", 420)),
     "",

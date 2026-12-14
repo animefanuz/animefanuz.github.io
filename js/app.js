@@ -443,6 +443,10 @@
       q: ["Subtitr chiqmayapti. Nima qilay?", "Не видно субтитров. Что делать?"],
       a: ["Video ostidagi <b>«RU sub»</b> tugmasini bosing — u subtitrni yoqadi va o'chiradi. Ba'zi animelarda subtitr videoning o'ziga yozilgan: ularda bu tugma bo'lmaydi, subtitr esa doim ko'rinib turadi.",
           "Нажмите кнопку <b>«RU sub»</b> под видео — она включает и выключает субтитры. В некоторых аниме субтитры вшиты в само видео: там этой кнопки нет, а субтитры видны всегда."] },
+    { k: "voice",
+      q: ["Video inglizcha gapiryapti. Ruscha ovozni qanday yoqaman?", "Видео на английском. Как включить русскую озвучку?"],
+      a: ["Ba'zi animelar rasmiy kanalda bir nechta tilda chiqqan, ular orasida <b>rasmiy ruscha ovoz</b> ham bor, lekin YouTube asl (inglizcha) ovozni yoqadi. Video ostidagi <b>«⚙ Ovozni tanlash»</b> tugmasini bosing, video ustida chiqqan <b>⚙</b> → <b>«Звуковая дорожка»</b> → <b>«Русский»</b> ni tanlang va <b>«✅ Tayyor»</b> ni bosing. Buni bir marta qilish kifoya — keyingi videolarda ruscha ovoz o'zi yoqiladi.",
+          "Некоторые аниме на официальном канале выложены сразу на нескольких языках, среди них есть и <b>официальная русская озвучка</b>, но YouTube включает оригинальную (английскую) дорожку. Нажмите под видео <b>«⚙ Выбрать озвучку»</b>, затем на видео <b>⚙</b> → <b>«Звуковая дорожка»</b> → <b>«Русский»</b> и <b>«✅ Готово»</b>. Достаточно сделать это один раз — дальше русская озвучка будет включаться сама."] },
     { k: "uzbek",
       q: ["Nega o'zbek tilida emas?", "Почему нет на узбекском?"],
       a: ["YouTube'da anime egalari ruxsat bergan rasmiy o'zbekcha ovoz hozircha yo'q. Internetdagi o'zbekcha animelar ko'pincha ruxsatsiz joylangan bo'ladi va tez o'chirib yuboriladi. Rasmiy o'zbekcha ovozli anime paydo bo'lishi bilan birinchi bo'lib qo'shamiz.",
@@ -496,7 +500,7 @@
     </details>`;
   // Video sahifasining pastidagi qisqa savollar bloki (shu animega mosini birinchi qo'yamiz)
   function faqBlock(m) {
-    const keys = ["eps", "when", "source"].concat(m.sub ? ["sub", "cc"] : ["uzbek"], ["notopen", "ads"]);
+    const keys = (m.ruAudio ? ["voice"] : []).concat(["eps", "when", "source"], m.sub ? ["sub", "cc"] : ["uzbek"], ["notopen", "ads"]);
     if (window.OPENINGS) keys.push("skipop");
     const items = keys.map((k) => FAQ.find((f) => f.k === k)).filter(Boolean);
     return `
@@ -1299,7 +1303,7 @@
       }, () => {}), 0);
     }
 
-    const source = ep ? Object.assign({ poster: m.poster, cc: m.cc }, ep, { id: epKey(m, n) }) : m;
+    const source = ep ? Object.assign({ poster: m.poster, cc: m.cc, ruAudio: m.ruAudio }, ep, { id: epKey(m, n) }) : m;
     // Oldingi qism tugab, avtomatik shu qismga o'tilgan bo'lsa — muqovasiz darhol boshlanadi
     const autoNow = window.__afAutoNext === m.id;
     window.__afAutoNext = null;

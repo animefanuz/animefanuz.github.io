@@ -28,6 +28,9 @@
               [ { title: "1-qism", youtube: "https://youtu.be/..." }, ... ]
     versions  true — "episodes" qismlar emas, balki bitta filmning turli tildagi variantlari
     sub       true — yaponcha ovoz + ruscha subtitr; saytda alohida "Subtitrli" bo'limida chiqadi
+    ruAudio   true — videoda RASMIY ruscha ovoz yo'lagi bor (Crunchyroll'ning ko'p ovozli videolari).
+              YouTube uni o'zi yoqmaydi. Pleyer odatda YouTube tugmalarisiz; video ostidagi «⚙ Ovozni tanlash» bosilganda
+              vaqtincha YouTube tugmalari chiqadi: ⚙ → Звуковая дорожка → Русский, keyin «Tayyor» (2026-12-14).
 
   Ruscha tavsifni js/data-ru.js fayliga yozing (kalit — shu yerdagi "id").
   Ruscha nom "alt" maydonidan olinadi.
@@ -1000,6 +1003,76 @@ window.MOVIES = [
     note: "Yaponcha ovoz, ruscha subtitr (videoning o'ziga yozilgan). Rasmiy kanaldagi maxsus son",
     added: "2026-12-16",
     youtube: ytLink("9ia_JMgRwJA")
+  },
+  {
+    id: "shikimori", ruAudio: true,
+    title: "Shikimori faqat yoqimtoy emas",
+    alt: "Моя девушка не только милая",
+    orig: "Shikimori's Not Just a Cutie / Kawaii dake ja Nai Shikimori-san",
+    type: "anime", format: "Serial",
+    year: 2022, season: "bahor", status: "finished", total: 12,
+    age: "12+", lang: "Rus tilida", studio: "Doga Kobo",
+    genres: ["Komediya", "Romantika", "Maktab", "Kundalik hayot"],
+    desc: "Izumi — doim omadi yurmaydigan o'quvchi: unga har kuni biror falokat yopishadi. Uning qiz do'sti Shikimori esa juda shirin va mehribon. Lekin Izumi xavf ostida qolsa, u bir zumda jasur va «salqin» qahramonga aylanadi.",
+    note: "Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-16",
+    episodes: eps([["1-qism", "WCZkYw0d0WY"]])
+  },
+  {
+    id: "shield-hero-2", ruAudio: true,
+    title: "Qalqon qahramonining yuksalishi (2-mavsum)",
+    alt: "Восхождение героя щита 2",
+    orig: "The Rising of the Shield Hero Season 2 / Tate no Yuusha no Nariagari",
+    type: "anime", format: "Serial",
+    year: 2022, season: "bahor", status: "finished", total: 13,
+    age: "16+", lang: "Rus tilida", studio: "Kinema Citrus",
+    genres: ["Fantastika", "Isekai", "Jangari", "Sarguzasht"],
+    desc: "Boshqa dunyoga chaqirilgan Naofumi — Qalqon qahramoni. Navbatdagi «To'lqin» falokatiga bir hafta qolganda qishloqqa sirli ko'rshapalaklar hujum qiladi. Uyg'ongan qadimiy maxluq — Ruh toshbaqasini to'xtatish kerak, lekin to'rt qahramondan faqat Naofumi yordamga rozi bo'ladi.",
+    note: "2-mavsum. Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-16",
+    episodes: eps([["1-qism", "0APqHPwZf-M"]])
+  },
+  {
+    id: "noblesse", ruAudio: true,
+    title: "Noblesse",
+    alt: "Дворянство",
+    orig: "Noblesse",
+    type: "anime", format: "Serial",
+    year: 2020, season: "kuz", status: "finished", total: 13,
+    age: "16+", lang: "Rus tilida", studio: "Production I.G",
+    genres: ["Jangari", "Mistika", "Maktab"],
+    desc: "Qudratli zodagon Rai 820 yil uxlab, zamonaviy dunyoda uyg'onadi va hech narsani tushunmaydi. U sodiq xizmatkori Frankenshteyn direktor bo'lgan maktabga o'quvchi bo'lib kiradi. Ammo yangi do'stlarining tinch hayotiga xavfli sirli tashkilot tahdid sola boshlaydi.",
+    note: "Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-16",
+    episodes: eps([["1-qism", "eaavz51l87g"]])
+  },
+  {
+    id: "sabikui-bisco", ruAudio: true,
+    title: "Zangxo'r Bisko",
+    alt: "Биско-ржавоед",
+    orig: "Sabikui Bisco",
+    type: "anime", format: "Serial",
+    year: 2022, season: "qish", status: "finished", total: 12,
+    age: "12+", lang: "Rus tilida", studio: "OZ",
+    genres: ["Jangari", "Sarguzasht", "Fantastika"],
+    desc: "Yaponiya hamma narsani yemiradigan zang bilan qoplangan cho'lga aylangan. Qidiruvdagi mohir kamonchi Bisko har qanday zangni yo'q qiladigan afsonaviy «Sabikui» qo'ziqorinini izlaydi. Unga ulkan qisqichbaqa va yosh shifokor Milo hamroh bo'ladi.",
+    note: "Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-16",
+    episodes: eps([["1-qism", "DP0RnPp9gNA"]])
+  },
+  {
+    id: "tomodachi-game", ruAudio: true,
+    title: "Do'stlar o'yini",
+    alt: "Игра друзей",
+    orig: "Tomodachi Game",
+    type: "anime", format: "Serial",
+    year: 2022, season: "bahor", status: "finished", total: 12,
+    age: "16+", lang: "Rus tilida", studio: "Okuruto Noboru",
+    genres: ["Psixologik", "Drama", "Detektiv"],
+    desc: "Yuichi uchun do'stlik hamma narsadan qimmat. Bir kuni u va to'rt yaqin do'sti katta qarzni to'lash uchun g'alati «Do'stlar o'yini»ga majburan olib kelinadi. G'alaba qozonishning yagona yo'li — bir-biriga ishonish. Lekin ular orasida kimdir xoin bo'lib chiqadi.",
+    note: "Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism",
+    added: "2026-12-16",
+    episodes: eps([["1-qism", "JIDZmRtmmWI"]])
   },
   {
     id: "nyaight-living-cat", sub: true, cc: "ru",

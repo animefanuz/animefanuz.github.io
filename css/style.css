@@ -257,6 +257,16 @@ main { flex: 1; }
 .faq-hint:hover { border-color: var(--accent); }
 .faq-page { max-width: 860px; }
 .faq-page .faq-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin-bottom: 10px; }
+/* Ruscha ovoz yo'lagi bor videolar: video OSTIDA ko'rsatma (YouTube'ning ⚙ menyusidan tanlanadi) */
+.p-audio-hint { display: flex; gap: 10px; align-items: center; margin: 10px 12px 0; padding: 10px 12px; border-radius: 10px; background: rgba(47,111,223,.14); border: 1px solid rgba(47,111,223,.45); color: #e8eaf0; font-size: 13.5px; line-height: 1.5; }
+.p-audio-hint.on { background: rgba(255,46,99,.12); border-color: rgba(255,46,99,.5); }
+.p-audio-ico { font-size: 18px; line-height: 1.2; align-self: flex-start; }
+.p-audio-text { flex: 1; }
+.p-audio-btn { flex: none; padding: 8px 14px; border-radius: 9px; background: #2f6fdf; color: #fff; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.p-audio-hint.on .p-audio-btn { background: var(--accent); }
+.p-audio-btn:hover { filter: brightness(1.1); }
+@media (max-width: 520px) { .p-audio-hint { flex-wrap: wrap; } .p-audio-btn { margin-left: 28px; } }
+.player.yt:fullscreen .p-audio-hint, .player.yt.fake-fs .p-audio-hint { display: none; }
 .p-cc { opacity: .55; }
 .p-cc.on { opacity: 1; background: #2f6fdf; }
 .player.yt:fullscreen, .player.yt.fake-fs { display: flex; flex-direction: column; border-radius: 0; border: 0; }

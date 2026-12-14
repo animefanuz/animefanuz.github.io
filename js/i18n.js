@@ -349,6 +349,16 @@
     "p.speed": ["Tezlik", "Скорость"],
     "p.skipOp": ["Openingni o'tkazib yuborish", "Пропустить опенинг"],
     "p.cc": ["Subtitrni yoqish / o'chirish", "Включить / выключить субтитры"],
+    "p.ruAudio": [
+      "<b>Bu videoda rasmiy ruscha ovoz bor.</b> Ovoz ruscha bo'lmasa, o'ngdagi tugmani bosing. Bir marta tanlash kifoya, keyin o'zi eslab qoladi.",
+      "<b>В этом видео есть официальная русская озвучка.</b> Если звучит не русский, нажмите кнопку справа. Выбрать нужно один раз — дальше запомнится."
+    ],
+    "p.ruAudio.steps": [
+      "Video ustida <b>⚙</b> tugmasi chiqdi: <b>⚙</b> → <b>«Звуковая дорожка»</b> → <b>«Русский»</b> ni tanlang, keyin <b>«Tayyor»</b> ni bosing.",
+      "На видео появилась кнопка <b>⚙</b>: нажмите <b>⚙</b> → <b>«Звуковая дорожка»</b> → <b>«Русский»</b>, затем <b>«Готово»</b>."
+    ],
+    "p.ruAudio.pick": ["⚙ Ovozni tanlash", "⚙ Выбрать озвучку"],
+    "p.ruAudio.done": ["✅ Tayyor", "✅ Готово"],
     "p.quality": ["Sifat", "Качество"],
     "p.auto": ["Avto", "Авто"],
     "p.normal": ["Oddiy (1x)", "Обычная (1x)"],
@@ -399,7 +409,9 @@
     "Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "На официальном канале бесплатно только 1 серия (режиссёрская версия)",
     "Rasmiy kanalda bepul faqat 1-qism. Rus subtitrlari avtomatik yoqiladi": "На официальном канале бесплатно только 1 серия. Русские субтитры включаются автоматически",
     "Rasmiy kanal tanlangan qismlarni bepul ko'rsatadi": "Официальный канал бесплатно показывает избранные серии",
-    "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism": "Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия",
+    "2-mavsum. Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism": "2 сезон. Есть официальная русская озвучка: включается кнопкой «⚙ Выбрать озвучку» под видео. На официальном канале бесплатно только 1 серия",
+    "Rasmiy ruscha ovoz bor: video ostidagi «⚙ Ovozni tanlash» tugmasi bilan yoqiladi. Rasmiy kanalda bepul faqat 1-qism":"Есть официальная русская озвучка: включается кнопкой «⚙ Выбрать озвучку» под видео. На официальном канале бесплатно только 1 серия",
+    "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism":"Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия",
     "Yaponcha ovoz, ruscha subtitr. Rasmiy kanalda bepul faqat 1-qism (rejissyor versiyasi)": "Японская озвучка, русские субтитры. На официальном канале бесплатно только 1 серия (режиссёрская версия)",
     "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda bepul faqat 1-qism": "Японская озвучка, русские субтитры (включаются сами). На официальном канале бесплатно только 1 серия",
     "Yaponcha ovoz, ruscha subtitr (o'zi yoqiladi). Rasmiy kanalda 22 qismning hammasi bor": "Японская озвучка, русские субтитры (включаются сами). На официальном канале есть все 22 серии",

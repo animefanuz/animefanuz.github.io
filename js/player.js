@@ -78,6 +78,7 @@
           </button>
           <div class="yt-msg" hidden></div>
         </div>
+        ${movie.ruAudio ? `<div class="p-audio-hint"></div>` : ""}
         <div class="yt-controls">
           <div class="p-skip-row" hidden><button type="button" class="p-skip" data-act="skipop">⏭ ${L("p.skipOp")}</button></div>
           <div class="p-bar"><div class="p-buf"></div><div class="p-prog"></div><div class="p-hover-time"></div></div>
@@ -170,12 +171,29 @@
       root.classList.add("started");
       loadYT().then(() => {
         if (destroyed) return;
-        yt = new YT.Player($(".yt-frame"), {
+        makeYT(segFrom + (saved > 5 ? Math.floor(saved) : 0));
+        timer = setInterval(save, 3000);
+        tick = setInterval(drawTime, 250);
+      });
+    }
+    /*
+      ruAudio: videoda rasmiy ruscha ovoz yo'lagi bor, lekin YouTube uni o'zi yoqmaydi va API orqali ham tanlab bo'lmaydi.
+      Odatda pleyer boshqa videolardagidek YouTube tugmalarisiz (controls: 0) ishlaydi.
+      Tomoshabin video ostidagi «⚙ Ovozni tanlash» ni bossa — pleyer o'sha joyidan YouTube'ning o'z tugmalari bilan
+      qayta ochiladi (ytUi), u ⚙ → «Звуковая дорожка» → «Русский» ni tanlaydi va «Tayyor» ni bosadi —
+      pleyer yana tugmalarsiz holatga qaytadi. YouTube tanlovni eslab qoladi. Menyu ko'rsatmadagidek ruscha bo'lsin: hl=ru.
+    */
+    let ytUi = false;
+    function makeYT(at) {
+      let host = $(".yt-frame");
+      if (!host) { host = document.createElement("div"); host.className = "yt-frame"; $(".yt-stage").prepend(host); }
+      ready = false; ccSet = false;
+      yt = new YT.Player(host, {
           host: "https://www.youtube-nocookie.com",
           videoId: id,
           playerVars: Object.assign(
-            { rel: 0, playsinline: 1, controls: 0, fs: 0, iv_load_policy: 3, autoplay: 1, start: segFrom + (saved > 5 ? Math.floor(saved) : 0),
-              hl: (window.AF_I18N && window.AF_I18N.lang) || "uz" },
+            { rel: 0, playsinline: 1, controls: ytUi ? 1 : 0, fs: 0, iv_load_policy: 3, autoplay: 1, start: Math.floor(at),
+              hl: movie.ruAudio ? "ru" : (window.AF_I18N && window.AF_I18N.lang) || "uz" },
             segTo ? { end: Math.ceil(segTo) } : {},
             movie.cc ? { cc_load_policy: 1, cc_lang_pref: movie.cc } : {} // subtitr tilini avtomatik yoqish
           ),
@@ -190,7 +208,15 @@
             onPlaybackRateChange: (e) => { speed = e.data; store.set("animefan.speed", speed); chipSpeed.textContent = speed + "x"; },
             onStateChange: (e) => {
               drawPlay();
-              if (e.data === YT.PlayerState.PLAYING) { coverBtn.hidden = true; if (!ccSet) { ccSet = true; setCc(ccOn); } }
+              if (e.data === YT.PlayerState.PLAYING) {
+                coverBtn.hidden = true;
+                if (!ccSet) {
+                  ccSet = true;
+                  // Ruscha ovozli videoda YouTube o'zi inglizcha subtitrni yoqib qo'yadi — o'chiramiz (kerak bo'lsa CC tugmasi bor)
+                  if (movie.ruAudio && !movie.cc) { try { yt.unloadModule("captions"); } catch (er) {} }
+                  else setCc(ccOn);
+                }
+              }
               if (e.data === YT.PlayerState.ENDED) finish();
               else if (e.data === YT.PlayerState.PLAYING && segEnded && segPos() < segDur() - 1) segEnded = false; // qayta ko'rilyapti
               else if (e.data === YT.PlayerState.PAUSED) save();
@@ -198,9 +224,24 @@
             onError: (e) => fail(L(YT_ERRORS[e.data] || "p.loadFail"))
           }
         });
-        timer = setInterval(save, 3000);
-        tick = setInterval(drawTime, 250);
-      });
+    }
+    // «⚙ Ovozni tanlash» / «Tayyor»: pleyerni shu joyidan YouTube tugmalari bilan yoki ularsiz qayta ochadi
+    function setYtUi(on) {
+      ytUi = on;
+      drawAudioHint();
+      if (!started) { start(); return; }
+      if (!yt) return;
+      const at = yt.getCurrentTime ? yt.getCurrentTime() || 0 : 0;
+      try { yt.destroy(); } catch (e) {}
+      makeYT(at > 1 ? at : segFrom + (saved > 5 ? saved : 0));
+      if (!on) store.set("animefan.ruAudioSet", true);
+    }
+    function drawAudioHint() {
+      const box = root.querySelector(".p-audio-hint");
+      if (!box) return;
+      box.classList.toggle("on", ytUi);
+      box.innerHTML = `<span class="p-audio-ico">🔊</span><span class="p-audio-text">${L(ytUi ? "p.ruAudio.steps" : "p.ruAudio")}</span>` +
+        `<button type="button" class="p-audio-btn" data-act="${ytUi ? "audio-done" : "audio-pick"}">${L(ytUi ? "p.ruAudio.done" : "p.ruAudio.pick")}</button>`;
     }
 
     /* ---------- Bizning tugmalar ---------- */
@@ -233,6 +274,7 @@
     document.addEventListener("fullscreenchange", onFsChange);
     document.addEventListener("webkitfullscreenchange", onFsChange);
 
+    drawAudioHint();
     coverBtn.addEventListener("click", start);
     root.addEventListener("click", (e) => {
       const b = e.target.closest("[data-act]");
@@ -243,6 +285,8 @@
       else if (act === "fwd") seekBy(10);
       else if (act === "fs") toggleFs();
       else if (act === "skipop") skipOp();
+      else if (act === "audio-pick") setYtUi(true);
+      else if (act === "audio-done") setYtUi(false);
       else if (act === "cc") { ccOn = !ccOn; setCc(ccOn); }
       else if (act === "mute") {
         if (!ready) return;
